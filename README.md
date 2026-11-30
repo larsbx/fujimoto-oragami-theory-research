@@ -8,8 +8,14 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 
 | Path | What |
 | --- | --- |
-| `FujimotoOrigami/TwistOrigami.lean` | Definitions and theorems (no `sorry`; axioms: `propext`, `Classical.choice`, `Quot.sound`) |
+| `FujimotoOrigami/TwistOrigami.lean` | The booklet's constructions: division methods, convergent method, √2 and √3 families, side division |
+| `FujimotoOrigami/FoldChain.lean` | The fold chain: Fibonacci ratios, error law, and convergence to the golden section |
+| `FujimotoOrigami/BinaryFolds.lean` | Finite-regime normal form of fold programs: reachability, cycle limits, odd-denominator completeness, cycle-length lower bound |
+| `FujimotoOrigami/AngleErrors.lean` | The side-division angle errors proved in ℝ with no trigonometric hypotheses |
+| `research/finite-regime.md` | Research scaffold: the approximations compared after finitely many folds, with open obligations |
 | `lab/fold-lab.html` | Standalone interactive page: division methods, convergent method, fold chain, side-division angles |
+
+No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Results
 
@@ -32,7 +38,23 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 
 **5. Side-division method (辺分割法, pp. 45–46).**
 - `side_tan`, `side_points`: the fold angles have exact tangents 1, 3, 5/3, 9/7, matching Fujimoto's table.
-- `pentagon_under`, `hexagon_under`: the signs of the approximation errors.
+- `pentagon_under`, `hexagon_under`: the signs of the approximation errors, given the ideal tangents as hypotheses.
+- `pentagon_angle`, `hexagon_angle`, `heptagon_angle` (`AngleErrors.lean`): the same signs proved outright in ℝ.
+  - arctan 3 < 2π/5, arctan(5/3) < π/3 and 2π/7 < arctan(9/7).
+  - The minimal polynomials of cos 2π/5 and cos 2π/7 are derived inside the proofs.
+
+**6. Fold chain** (`FoldChain.lean`).
+- `phi_iterate_zero`: chaining φ from an edge gives Fₙ/Fₙ₊₁.
+- `phi_iterate_error`, `fib_ratio_error`: with g = (√5 − 1)/2, the error after n steps is at most gⁿ·|a₀ − g|, so |Fₙ/Fₙ₊₁ − g| ≤ gⁿ⁺¹.
+- `phi_alternates`, `phi_tendsto`: the marks alternate sides of g and converge to it from every a₀ ≥ 0.
+
+**7. Finite regime** (`BinaryFolds.lean`; see `research/finite-regime.md`).
+- `run_normal`: a program of L end-onto-mark folds is the map y ↦ (N + y)/2^L. That is exactly one bit per fold.
+- `exists_program`: L folds reach exactly the dyadic marks N/2^L.
+- `cycle_error`: repeating a cycle converges to N/(2^L − 1), with the error multiplied by 2^(−L) per cycle.
+- `odd_denominator_complete`: every p/q with q odd is the limit of a cycle of length φ(q).
+- `cycle_length_dvd`: such a cycle needs q ∣ 2^L − 1.
+- `thirds_is_binary`, `fifths_binary`, `fifths_comparison`: Fujimoto's thirds round is a binary cycle. His fifths round is not, and over 12 folds the binary fifths cycle is 81× sharper.
 
 ## Reading of the source
 
@@ -41,9 +63,13 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
   - Hexagon questions (a) and (b) on p. 4: the figures are too ambiguous to state.
   - The pentagon/heptagon/nonagon/decagon approximations on pp. 39–51.
 
-## Open (exploration)
+## Open
 
-φ is the Möbius map `[[0,1],[1,1]]`. Chaining the division from an edge therefore gives Fₙ/Fₙ₊₁ and converges to the golden section (√5 − 1)/2. This is not yet formalized.
+The open obligations are listed in `research/finite-regime.md` §4:
+- the normal form for general midpoint programs, which would make "binary is optimal" a theorem;
+- the exact fold cost of p/q;
+- angle errors bounded in degrees;
+- the figure-dependent methods on pp. 4 and 39–51.
 
 ## Build
 
