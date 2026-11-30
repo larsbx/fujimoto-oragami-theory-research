@@ -5,7 +5,10 @@ public import FujimotoOrigami.FoldChain
 public import FujimotoOrigami.BinaryFolds
 public import FujimotoOrigami.MidpointFolds
 public import FujimotoOrigami.ExactRegime
+public import FujimotoOrigami.ExactCost
 public import FujimotoOrigami.AngleErrors
 public import FujimotoOrigami.AngleDegrees
 public import FujimotoOrigami.LineMethod
 public import FujimotoOrigami.LineMethodSigns
+public import FujimotoOrigami.LineMethodDegrees
+public import FujimotoOrigami.RectangleMethods

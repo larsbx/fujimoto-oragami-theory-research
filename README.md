@@ -13,10 +13,13 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/BinaryFolds.lean` | Finite-regime normal form of fold programs: reachability, cycle limits, odd-denominator completeness, cycle-length lower bound |
 | `FujimotoOrigami/MidpointFolds.lean` | Midpoint folds: normal form, completeness, optimality of binary cycles, rate/length trade-off |
 | `FujimotoOrigami/ExactRegime.lean` | Division folds reach every rational exactly, in at most q − 1 constructions |
+| `FujimotoOrigami/ExactCost.lean` | Exact costs: division count = Σ partial quotients − 1; halving plus division costs Θ(log q) for 1/q |
 | `FujimotoOrigami/AngleErrors.lean` | The side-division angle errors proved in ℝ with no trigonometric hypotheses |
 | `FujimotoOrigami/AngleDegrees.lean` | The same errors bounded in degrees |
 | `FujimotoOrigami/LineMethod.lean` | The 22.5°-line method (pp. 39–43) and the windmill questions (p. 4) |
 | `FujimotoOrigami/LineMethodSigns.lean` | Error signs of the 22.5°-line pentagon and heptagon |
+| `FujimotoOrigami/LineMethodDegrees.lean` | The same errors bounded in degrees |
+| `FujimotoOrigami/RectangleMethods.lean` | Polygons from rectangles (pp. 48–51) and the nonagon from a square (p. 44) |
 | `research/finite-regime.md` | Research scaffold: the approximations compared after finitely many folds, with open obligations |
 | `lab/fold-lab.html` | Standalone interactive page: division methods, convergent method, fold chain, side-division angles |
 
@@ -82,20 +85,30 @@ No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quo
   - (b) ∠EOG = 30°, with O, E, G, C concyclic.
   - (c) BG = (√3 − 1)/2 · a.
 
+**11. Exact cost** (`ExactCost.lean`).
+- `phiReach_unique`, `phiReach_count`, `subLen_add_one`: the division count is unique and equals Σaᵢ − 1, the sum of the partial quotients of q/p minus one.
+- `phiReach_unit_iff`: in particular, 1/q costs exactly q − 1 constructions.
+- `mixReach_unit`, `chainCost_le`, `mixReach_unit_lower`: with halving, 1/q costs between log₂ q and 2 log₂ q steps.
+- `costReach_unit`: the paper cost with weighted folds.
+
+**12. Rectangles and the nonagon** (`RectangleMethods.lean`, `LineMethodDegrees.lean`).
+- `corner_fold`: folding a corner onto the opposite edge makes an angle of 2·arctan(d/w).
+- `pentagon_rect`, `heptagon_rect`, `nonagon_rect`, `decagon_rect`, `hendecagon_rect`, `nonagon_square`: the error signs of every polygon on pp. 44 and 48–51, matching Fujimoto's tables.
+- `line_five_error`, `line_seven_error`: the 22.5°-line errors are under 0.3° and 0.4°.
+
 ## Reading of the source
 
 - **Fifths, convergent method:** "fold in half" is read as halving the flap onto B₁. This is the only reading whose limit is 1/5.
 - **Windmill figures 6–7 (p. 3):** figure 6 folds B onto the vertical centre line with the crease through C, and E is where that crease meets the diagonal BD. Figure 7 folds B onto E. This reading reproduces Fujimoto's hint that O, E, G, C are concyclic.
 - **22.5°-line method:** line n is the ray from O at (n − 6)·22.5° from the vertical, with line 5 mirrored to the right of line 6 as in the footnote on p. 39. This reading reproduces Fujimoto's 35.85°.
-- **Not formalized:** the rectangle methods on pp. 48–51 and the nonagon on p. 44.
+- **Nonagon (p. 44):** step 5 is read as bisecting ∠COE at O. With this reading Fujimoto's ∠DGE = 19.47° is exactly arcsin ⅓ and his 20.07° follows.
+- **Not formalized:** the paper-strip pentagon (p. 48) and the paper-strip hexagon (p. 49).
 
 ## Open
 
-The open obligations are listed in `research/finite-regime.md` §5:
-- the minimal mixed (halving plus division) exact cost of p/q;
-- a physical fold-cost model across the regimes;
-- the rectangle methods and the nonagon;
-- degree bounds for the 22.5°-line method.
+`research/finite-regime.md` §5 lists what remains open:
+- the conjecture that 1/q costs exactly ⌊log₂ q⌋ + popcount(q) − 1 mixed steps (bounds proved; checked for q ≤ 127);
+- the two paper-strip constructions on pp. 48–49.
 
 ## Build
 

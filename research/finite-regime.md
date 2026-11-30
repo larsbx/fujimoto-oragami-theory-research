@@ -80,6 +80,21 @@ Midpoint folds reach only dyadic marks exactly; division folds reach every ratio
 
 1/q is the worst case of the q − 1 bound. Mixing halving with division is much cheaper: 1/4 → 4/5 → 1/5 takes 2 halvings and 1 construction. That is Fujimoto's own usage on p. 53.
 
+### 2c. The exact cost (`ExactCost.lean`)
+
+| Statement | Lean |
+| --- | --- |
+| The number of division constructions that reach a mark is unique | `phiReach_unique` |
+| It equals the subtractive-Euclid length of (p, q) | `phiReach_subLen`, `phiReach_count` |
+| That length is Σaᵢ − 1, the sum of the partial quotients of q/p minus one | `subLen_add_one` |
+| So 1/q costs exactly q − 1 division constructions | `phiReach_unit_iff` |
+| With halving allowed, 1/q is reached in `chainCost q` steps: halve for each binary digit after the first, divide for each further 1 | `mixReach_unit` |
+| `chainCost q ≤ 2k` when q < 2^(k+1) | `chainCost_le` |
+| Any mixed construction in n steps has denominator ≤ 2ⁿ, so 1/q needs at least log₂ q steps | `mixReach_den`, `mixReach_unit_lower` |
+| Paper cost with division = d folds and halving = h folds is at most h·⌊log₂ q⌋ + d·(popcount q − 1) | `costReach_unit`, `foldCost_one_one` |
+
+So for 1/q, division alone costs exactly q − 1 constructions, while halving plus division costs between log₂ q and 2 log₂ q steps: an exponential gap. With Fujimoto's 45°-line method (d = 3), the paper cost of 1/q is at most ⌊log₂ q⌋ + 3(popcount q − 1) folds.
+
 ## 3. Angle approximations: a fixed-resolution regime
 
 ### Side division (pp. 45–46)
@@ -106,7 +121,24 @@ Lines through O at 22.5° steps, pivot ウ, fold イ onto line n to land at I' =
 | 5 | pentagon | ≈ 71.71° (Fujimoto: 35.85° × 2) | 72° | under (`line_five_under`) |
 | 7 | heptagon | ≈ 51.80° | 51.43° | over (`line_seven_over`) |
 
+Sizes (`LineMethodDegrees.lean`): line 5 is off by less than 0.3° (`line_five_error`) and line 7 by less than 0.4° (`line_seven_error`), both in the central angle.
+
 The 22.5°-line method is more accurate than side division for the pentagon (0.29° against 0.43° off) and for the heptagon (0.37° against 0.70° off), and both methods are exact for the octagon.
+
+### Polygons from rectangles (pp. 48–51) and the nonagon (p. 44; `RectangleMethods.lean`)
+
+Almost all of these end by folding the corner (0,0) onto a point (w, d) of the right edge. The angle at the crease's foot is then 2·arctan(d/w) (`corner_fold`), so each construction reduces to one value of d/w.
+
+| Page | Polygon | Paper | Fold angle | Fujimoto | Ideal | Sign proved |
+| --- | --- | --- | --- | --- | --- | --- |
+| 48 | pentagon | 1:√2 | 2 arctan(½ − √2/8) | 35.82° | 36° | under (`pentagon_rect`) |
+| 50 | heptagon | 2:1 | 2 arctan(√5 − 2) = arctan ½ | 26.57° | 25.71° | over (`heptagon_rect`) |
+| 50 | nonagon | 1:√2 | 2 arctan(√2/8) | 20.05° | 20° | over (`nonagon_rect`) |
+| 51 | decagon | 1:√2 | ½ arctan(1/√2) | 17.63° | 18° | under (`decagon_rect`) |
+| 51 | 11-gon | 2:1 | 2 arctan(√3/12) | 16.43° | 16.36° | over (`hendecagon_rect`) |
+| 44 | nonagon | square | (π − arcsin ⅓)/8 | 20.07° | 20° | over (`nonagon_square`) |
+
+On p. 44, Fujimoto's ∠DGE = 19.47° is exactly arcsin ⅓: G is the centre O, and sin∠DOE = ⅓ (`nonagon_square`).
 
 ## 4. The windmill questions (p. 4)
 
@@ -120,12 +152,13 @@ Figures 6–7 of the windmill are the line-6 construction. Figure 6 folds B onto
 
 ## 5. Open obligations
 
-1. **Mixed exact cost.** Find the minimal number of constructions (halvings plus divisions) that reach p/q exactly.
-   - *Conjecture:* it is governed by the continued fraction of p/q, with each halving shortcutting a run of identical partial quotients.
-   - The pure-division count is the subtractive-Euclid length Σaᵢ − 1. Only the bound q − 1 is proved so far.
-2. **Physical fold cost.** Assign each construction its paper folds (the 45°-line method takes about 3) to put §2b and §1 on one scale.
-3. **Rectangle methods (pp. 48–51).** The 5-, 7-, 10- and 11-gons from rectangles, and the nonagon (p. 44, sin θ = 1/3).
-4. **Degree bounds for the 22.5° line method.** The signs are proved; sizes in degrees would follow the §3 pattern.
+The formal gaps listed in the previous round are closed. Two items remain open:
+
+1. **Exact mixed optimum.**
+   - *Conjecture:* the minimal number of halving and division steps to reach 1/q is exactly ⌊log₂ q⌋ + popcount(q) − 1 = `chainCost q`.
+   - Proved: the upper bound `chainCost q` and the lower bound log₂ q.
+   - Exhaustive search confirms equality for every q ≤ 127. The general p/q case is open.
+2. **Two constructions not decoded:** the paper-strip pentagon on p. 48 (∠ウFG = 35.26°, apparently arctan(1/√2)) and the paper-strip hexagon on p. 49.
 
 ## Reproducing
 
@@ -133,4 +166,4 @@ Figures 6–7 of the windmill are the line-6 construction. Figure 6 folds B onto
 lake exe cache get && lake build
 ```
 
-All statements above, except those in §5 and the values marked computed or ≈, are theorems in `FujimotoOrigami/`. None uses `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+All statements above, except the conjecture in §5 and the values marked computed or ≈, are theorems in `FujimotoOrigami/`. None uses `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`.
