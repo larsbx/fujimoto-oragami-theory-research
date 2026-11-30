@@ -112,7 +112,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
   <header>
     <div class="eyebrow">Shuzo Fujimoto · Twist Origami I · pp. 39–55</div>
     <h1>Fujimoto Fold Lab<span class="jp">折り紙の基礎</span></h1>
-    <p class="lede">Benches for the folding constructions behind the twist patterns. Three of Fujimoto's division methods turn out to be the same map, <span class="formula">φ(a) = 1/(1+a)</span>, so a fold at <b>k/n</b> lands on <b>n/(n+k)</b>. Benches marked <b>proved</b> match theorems in <span class="lean">TwistOrigami.lean</span>. The <b>exploration</b> bench is a new observation and hasn't been formalized yet.</p>
+    <p class="lede">Benches for the folding constructions behind the twist patterns. Three of Fujimoto's division methods turn out to be the same map, <span class="formula">φ(a) = 1/(1+a)</span>, so a fold at <b>k/n</b> lands on <b>n/(n+k)</b>. Every bench is marked with the Lean theorems behind it, in the <span class="lean">FujimotoOrigami</span> library.</p>
   </header>
 
   <!-- Bench 1: division -->
@@ -203,11 +203,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
     </div>
   </section>
 
-  <!-- Bench 3: fold chain (exploration) -->
+  <!-- Bench 3: fold chain -->
   <section class="bench" aria-labelledby="b3">
     <div class="bench-head">
       <h2 id="b3">Chaining the division<span class="jp">折り連鎖</span></h2>
-      <span class="status explore">exploration · not yet in Lean</span>
+      <span class="status ok">proved · phi_iterate_zero, phi_iterate_error, phi_tendsto</span>
     </div>
     <p class="bench-desc">Feed each new division back in as the next <i>a</i>. Starting from an edge (a = 0), the chain runs 1, 1/2, 2/3, 3/5, 5/8, …, consecutive Fibonacci ratios, and closes in on the golden section <span class="formula">(√5 − 1)/2</span>, the fixed point of φ. Near it, each step multiplies the error by about −0.382, so the marks alternate sides as they converge.</p>
     <div class="grid">
@@ -220,7 +220,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
           <label for="steps">Steps · <span class="val" id="steps-val">8</span></label>
           <input type="range" id="steps" min="2" max="14" step="1" value="8">
         </div>
-        <p class="note">Conjecture to formalize next: φ<sup>[n]</sup>(0) = F<sub>n</sub>/F<sub>n+1</sub>, and the chain converges to (√5 − 1)/2 from any a₀ ≥ 0. Both follow from φ being the Möbius map [[0,1],[1,1]].</p>
+        <p class="note">Proved: φ<sup>[n]</sup>(0) = F<sub>n</sub>/F<sub>n+1</sub>. From any a₀ ≥ 0 the error after n steps is at most gⁿ·|a₀ − g|, so |F<sub>n</sub>/F<sub>n+1</sub> − g| ≤ gⁿ⁺¹.</p>
       </div>
       <div class="figure">
         <svg id="chain-svg" viewBox="0 0 640 230" role="img" aria-label="Chain of divisions converging to the golden section"></svg>
@@ -238,7 +238,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
   <section class="bench" aria-labelledby="b4">
     <div class="bench-head">
       <h2 id="b4">Polygons by side division<span class="jp">辺分割法</span></h2>
-      <span class="status ok">proved · side_points, pentagon_under, hexagon_under</span>
+      <span class="status ok">proved · side_points, pentagon_angle, hexagon_angle, heptagon_angle</span>
     </div>
     <p class="bench-desc">Fold the square diagonally. O is the midpoint of the long edge. Halve the leg repeatedly toward its midpoint C and fold through each mark. The point at fraction f along the leg makes an angle with tan = f/(1−f). The angles in Fujimoto's table on p. 46 are exactly these arctangents. Hover or tap a row to see its ray.</p>
     <div class="grid even">
