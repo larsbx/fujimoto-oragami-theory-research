@@ -23,7 +23,24 @@ A *fold program* lays one end of the strip onto the newest mark, over and over. 
 | Fujimoto's thirds round is the binary cycle `AB` | `thirds_is_binary` |
 | The binary fifths cycle `AABB` has limit 4/5 | `fifths_binary` |
 
-**Normalization of the booklet's fifths.** Fujimoto's fifths round (p. 55) folds A onto B₁, halves that flap onto B₁, then folds B. The halving step lays a mark onto another mark rather than an end onto a mark, so the round falls outside the binary normal form. It is affine with ratio 3/8 over 3 folds, which gives β = log₂(8/3)/3 ≈ 0.47. Over 12 folds the binary cycle `AABB` is 81× sharper (`fifths_comparison`).
+### 1b. Midpoint programs (`MidpointFolds.lean`)
+
+Now allow each crease to be the midpoint of *any* two marks: the ends, the guess, or earlier creases. Fujimoto's fifths round (p. 55) is such a program, since one of its folds lays a mark onto a mark. A construction is a tree of midpoints, and its **depth** is at most the number of folds made (`depth_le_card`).
+
+| Statement | Lean |
+| --- | --- |
+| A mark of depth d is y ↦ (c·y + N)/2^d with c + N ≤ 2^d | `eval_normal` |
+| Conversely, every such map is realized at depth ≤ d | `realize` |
+| So c + N ≤ 2^d is exactly the constructibility condition | `midpoint_iff` |
+| **Binary is optimal:** a guess-dependent round of depth d contracts the error by c/2^d ≥ 2^(−d), with equality iff c = 1 | `rate_ge`, `binary_mark` |
+| **Rate/length trade-off:** every p/q with q < 2^d is the limit of a depth-d round with contraction 1 − q/2^d | `cycle_complete` |
+| Fujimoto's fifths round is (3y + 4)/8: the case q = 5, d = 3 | `fujimotoFifths_eval`, `fujimotoFifths_eq_fifthsRound` |
+
+So the finite regime has two extremes:
+- **Binary cycles** contract at the optimal 1 bit per fold, but their length is forced to a multiple of ord_q(2).
+- **Midpoint rounds** reach any denominator q < 2^d within depth d, at the slower rate 1 − q/2^d.
+
+Fujimoto's fifths round sits on the second branch: 3 folds at 3/8 per round, against 4 folds at 1/16 for `AABB`. Over 12 folds the binary cycle is 81× sharper (`fifths_comparison`).
 
 ## 2. The fold chain: a Möbius regime
 
@@ -39,31 +56,109 @@ The division methods realise φ(a) = 1/(1+a). This map is Möbius, not affine, s
 
 The guaranteed rate is β ≥ −log₂ g ≈ 0.69 bits per chain step. This undercounts the paper cost, because one chain step is a whole division construction, not a single fold.
 
+### 2b. The exact regime (`ExactRegime.lean`)
+
+A single division construction on a mark a gives *both* coordinates of the crossing point, 1/(1+a) and a/(1+a) (`phiReach_step_is_innerPoint`). Starting from the full edge, these two moves form a binary tree, and its parent map is the subtractive Euclidean algorithm.
+
+| Statement | Lean |
+| --- | --- |
+| Every reduced p/q ∈ (0,1] is reached **exactly** in at most q − 1 constructions | `phiReach_of_coprime` |
+| Everything reached lies in (0,1] | `phiReach_mem` |
+| 1 → 1/2 → 1/3: thirds in two constructions | `phiReach_third` |
+
+Midpoint folds reach only dyadic marks exactly; division folds reach every rational. The cost of the three regimes for 1/q (computed):
+
+| p/q | division constructions (exact) | binary cycle length L (limit; ratio 2^(−L) per cycle) | midpoint depth d (limit; ratio per round) |
+| --- | --- | --- | --- |
+| 1/3 | 2 | 2 | 2 (1/4) |
+| 1/5 | 4 | 4 | 3 (3/8) |
+| 1/6 | 5 | 2, then 1 halving | 3 (2/8) |
+| 1/7 | 6 | 3 | 3 (1/8) |
+| 1/9 | 8 | 6 | 4 (7/16) |
+| 1/11 | 10 | 10 | 4 (5/16) |
+| 1/13 | 12 | 12 | 4 (3/16) |
+
+1/q is the worst case of the q − 1 bound. Mixing halving with division is much cheaper: 1/4 → 4/5 → 1/5 takes 2 halvings and 1 construction. That is Fujimoto's own usage on p. 53.
+
+### 2c. The exact cost (`ExactCost.lean`)
+
+| Statement | Lean |
+| --- | --- |
+| The number of division constructions that reach a mark is unique | `phiReach_unique` |
+| It equals the subtractive-Euclid length of (p, q) | `phiReach_subLen`, `phiReach_count` |
+| That length is Σaᵢ − 1, the sum of the partial quotients of q/p minus one | `subLen_add_one` |
+| So 1/q costs exactly q − 1 division constructions | `phiReach_unit_iff` |
+| With halving allowed, 1/q is reached in `chainCost q` steps: halve for each binary digit after the first, divide for each further 1 | `mixReach_unit` |
+| `chainCost q ≤ 2k` when q < 2^(k+1) | `chainCost_le` |
+| Any mixed construction in n steps has denominator ≤ 2ⁿ, so 1/q needs at least log₂ q steps | `mixReach_den`, `mixReach_unit_lower` |
+| Paper cost with division = d folds and halving = h folds is at most h·⌊log₂ q⌋ + d·(popcount q − 1) | `costReach_unit`, `foldCost_one_one` |
+
+So for 1/q, division alone costs exactly q − 1 constructions, while halving plus division costs between log₂ q and 2 log₂ q steps: an exponential gap. With Fujimoto's 45°-line method (d = 3), the paper cost of 1/q is at most ⌊log₂ q⌋ + 3(popcount q − 1) folds.
+
 ## 3. Angle approximations: a fixed-resolution regime
 
-The side-division method spends k folds to reach the point f_k = ½ + 2^(−k). The angle it produces has tan = f_k/(1 − f_k). Each polygon uses one fixed k, so nothing converges. The finite-regime content is the error at that k.
+### Side division (pp. 45–46)
 
-| Polygon | Folds | Fold angle | Ideal | Sign proved |
+The side-division method spends k folds to reach the point f_k = ½ + 2^(−k). The angle it produces has tan = f_k/(1 − f_k). Each polygon uses one fixed k, so nothing converges. The finite-regime content is the size of the error at that k.
+
+| Polygon | Folds | Fold angle | Ideal | Sign | Size |
+| --- | --- | --- | --- | --- | --- |
+| octagon | 1 | 45° | 45° | exact (`side_points`) | 0 |
+| pentagon | 2 | arctan 3 ≈ 71.57° | 72° | under (`pentagon_angle`) | < 0.5° (`pentagon_error`) |
+| hexagon | 3 | arctan 5/3 ≈ 59.04° | 60° | under (`hexagon_angle`) | < 1° (`hexagon_error`) |
+| heptagon | 4 | arctan 9/7 ≈ 52.13° | 51.43° | over (`heptagon_angle`) | < 0.75° (`heptagon_error`) |
+
+All of these are proved in ℝ with no trigonometric hypotheses. The minimal polynomials of cos 2π/5 and cos 2π/7 are derived inside the proofs. The sizes come from arctan T − arctan x = arctan((T − x)/(1 + Tx)), arctan u ≤ u, and π > 3.14.
+
+### The 22.5°-line method (pp. 39–43; `LineMethod.lean`, `LineMethodSigns.lean`)
+
+Lines through O at 22.5° steps, pivot ウ, fold イ onto line n to land at I' = (p, q). Then the half central angle is ∠DOC = arctan(p/q), the slope of the first crease (`line_method`).
+
+| Line | Polygon | 2∠DOC | Ideal | Status |
 | --- | --- | --- | --- | --- |
-| octagon | 1 | 45° | 45° | exact (`side_points`) |
-| pentagon | 2 | arctan 3 ≈ 71.57° | 72° | under (`pentagon_angle`) |
-| hexagon | 3 | arctan 5/3 ≈ 59.04° | 60° | under (`hexagon_angle`) |
-| heptagon | 4 | arctan 9/7 ≈ 52.13° | 51.43° | over (`heptagon_angle`) |
+| 6 | hexagon | 60° | 60° | exact (`line_six`) |
+| 8 | octagon | 45° | 45° | exact; lands on the octagon's corner cut (`line_eight`) |
+| 5 | pentagon | ≈ 71.71° (Fujimoto: 35.85° × 2) | 72° | under (`line_five_under`) |
+| 7 | heptagon | ≈ 51.80° | 51.43° | over (`line_seven_over`) |
 
-These signs are now proved in ℝ with no trigonometric hypotheses. The minimal polynomials of cos 2π/5 and cos 2π/7 are derived inside the proofs.
+Sizes (`LineMethodDegrees.lean`): line 5 is off by less than 0.3° (`line_five_error`) and line 7 by less than 0.4° (`line_seven_error`), both in the central angle.
 
-## 4. Open obligations
+The 22.5°-line method is more accurate than side division for the pentagon (0.29° against 0.43° off) and for the heptagon (0.37° against 0.70° off), and both methods are exact for the octagon.
 
-1. **General midpoint programs.** Allow each new crease to be the midpoint of any two existing marks, as Fujimoto's fifths round does.
-   - *Obligation:* every such program of L folds whose output depends on the start is affine y ↦ (c·y + N)/2^L, with integers c ≥ 1 and N ≥ 0.
-   - Then β = log₂(2^L/c)/L ≤ 1, with equality exactly when c = 1, i.e. for the binary programs. This would make "binary is optimal" a theorem. Fujimoto's fifths round is the case c = 3, L = 3.
-2. **Exact versus approximate cost.** The φ-methods reach n/(n+k) *exactly* in a bounded number of folds. Binary cycles reach it only in the limit, unless n+k is a power of two.
-   - *Task:* define a fold-cost model covering both crease-intersection folds (Haga-type) and end-to-mark folds.
-   - *Task:* compute the minimal exact cost of p/q.
-   - *Conjecture:* the minimal exact cost is governed by the depth of p/q in the tree generated by a ↦ 1/(1+a) and a ↦ a/2, which is related to the Stern–Brocot tree.
-3. **Quantitative angle errors.** Bound the errors in §3 in degrees, e.g. |arctan 3 − 72°| < 0.5°. This needs bounds on π and arctan, which Mathlib provides (`Real.pi_gt_d6`, Taylor bounds).
-4. **The 22.5°-line method (pp. 39–40) and the polygon methods (pp. 41–51).** These need an interpretation of each figure before they can be stated.
-5. **Hexagon questions (a) and (b), p. 4.** These depend on decoding figures 6 and 7.
+### Polygons from rectangles (pp. 48–51) and the nonagon (p. 44; `RectangleMethods.lean`)
+
+Almost all of these end by folding the corner (0,0) onto a point (w, d) of the right edge. The angle at the crease's foot is then 2·arctan(d/w) (`corner_fold`), so each construction reduces to one value of d/w.
+
+| Page | Polygon | Paper | Fold angle | Fujimoto | Ideal | Sign proved |
+| --- | --- | --- | --- | --- | --- | --- |
+| 48 | pentagon | 1:√2 | 2 arctan(½ − √2/8) | 35.82° | 36° | under (`pentagon_rect`) |
+| 50 | heptagon | 2:1 | 2 arctan(√5 − 2) = arctan ½ | 26.57° | 25.71° | over (`heptagon_rect`) |
+| 50 | nonagon | 1:√2 | 2 arctan(√2/8) | 20.05° | 20° | over (`nonagon_rect`) |
+| 51 | decagon | 1:√2 | ½ arctan(1/√2) | 17.63° | 18° | under (`decagon_rect`) |
+| 51 | 11-gon | 2:1 | 2 arctan(√3/12) | 16.43° | 16.36° | over (`hendecagon_rect`) |
+| 44 | nonagon | square | (π − arcsin ⅓)/8 | 20.07° | 20° | over (`nonagon_square`) |
+
+On p. 44, Fujimoto's ∠DGE = 19.47° is exactly arcsin ⅓: G is the centre O, and sin∠DOE = ⅓ (`nonagon_square`).
+
+## 4. The windmill questions (p. 4)
+
+Figures 6–7 of the windmill are the line-6 construction. Figure 6 folds B onto the vertical centre line with the crease through C, and that crease meets BD at E. Figure 7 folds B onto E, creasing FG.
+
+| Question | Answer | Lean |
+| --- | --- | --- |
+| (a) ∠ECB | 30° (tan = 1/√3) | `windmill_a` |
+| (b) ∠EOG | 30°, with O, E, G, C on the circle with diameter EC (the hint) | `windmill_b` |
+| (c) BG for side a | (√3 − 1)/2 · a ≈ 0.366a, the first vertex of the largest hexagon | `windmill_c`, `hex_inscribed` |
+
+## 5. Open obligations
+
+The formal gaps listed in the previous round are closed. Two items remain open:
+
+1. **Exact mixed optimum.**
+   - *Conjecture:* the minimal number of halving and division steps to reach 1/q is exactly ⌊log₂ q⌋ + popcount(q) − 1 = `chainCost q`.
+   - Proved: the upper bound `chainCost q` and the lower bound log₂ q.
+   - Exhaustive search confirms equality for every q ≤ 127. The general p/q case is open.
+2. **Two constructions not decoded:** the paper-strip pentagon on p. 48 (∠ウFG = 35.26°, apparently arctan(1/√2)) and the paper-strip hexagon on p. 49.
 
 ## Reproducing
 
@@ -71,4 +166,4 @@ These signs are now proved in ℝ with no trigonometric hypotheses. The minimal 
 lake exe cache get && lake build
 ```
 
-All statements above, except those in §4, are theorems in `FujimotoOrigami/`. None uses `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`.
+All statements above, except the conjecture in §5 and the values marked computed or ≈, are theorems in `FujimotoOrigami/`. None uses `sorry`, and the only axioms are `propext`, `Classical.choice` and `Quot.sound`.

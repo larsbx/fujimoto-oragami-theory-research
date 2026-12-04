@@ -168,7 +168,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
   <section class="bench" aria-labelledby="b2">
     <div class="bench-head">
       <h2 id="b2">Convergent method<span class="jp">漸近法</span></h2>
-      <span class="status ok">proved · thirds_error, fifths_error, *_tendsto</span>
+      <span class="status ok">proved · thirds_error, fifths_error, *_tendsto, rate_ge</span>
     </div>
     <p class="bench-desc">Guess a point by eye, then fold the two ends of the strip onto each other's marks in turn. No crease is ever measured, yet the marks settle onto exact thirds or fifths. Each round multiplies the error by a fixed ratio.</p>
     <div class="grid">
@@ -238,7 +238,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; 
   <section class="bench" aria-labelledby="b4">
     <div class="bench-head">
       <h2 id="b4">Polygons by side division<span class="jp">辺分割法</span></h2>
-      <span class="status ok">proved · side_points, pentagon_angle, hexagon_angle, heptagon_angle</span>
+      <span class="status ok">proved · side_points, *_angle, *_error (errors &lt; 0.5°, 1°, 0.75°)</span>
     </div>
     <p class="bench-desc">Fold the square diagonally. O is the midpoint of the long edge. Halve the leg repeatedly toward its midpoint C and fold through each mark. The point at fraction f along the leg makes an angle with tan = f/(1−f). The angles in Fujimoto's table on p. 46 are exactly these arctangents. Hover or tap a row to see its ray.</p>
     <div class="grid even">
