@@ -210,13 +210,20 @@ Each question below follows from a result above. Each lists the evidence so far 
 - *Question:* which quadratic irrationals are attracting fixed points of fold chains, as the golden section is for φ?
 - *Target:* a classification analogous to `odd_denominator_complete`.
 
-### D. The twist folds themselves
+### D. The twist folds themselves (`Twist.lean`)
 
-The booklet's main subject, the twist patterns of pp. 1–38, is not yet formalized.
-- **D1. Flat-foldability.** Formalize a crease pattern as a planar graph with vertex angles. Prove that Fujimoto's hexagonal twists satisfy Kawasaki's theorem (alternating angle sums equal π) and Maekawa's theorem (mountain − valley = ±2) at every vertex, for every shift parameter.
-- **D2. Shift law.** Relate the shift ratio (OB : OA, and the ½, ⅓, ¼ and ⅜ shifts) to the rotation and size of the central polygon.
-  - *Question:* are the shifts Fujimoto uses exactly those his division methods produce in a few steps?
-- **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with their pleats matching.
+The basic pattern (p. 6) is two concentric regular n-gons with radius ratio r (OB : OA). It has radial pleats B_kA_k and pleats B_kD_{k−1}, where D_k marks the outer edge at the same fraction r.
+
+**Proved:**
+- Every pleat is a parallelogram, for every r (`twist_parallelogram`).
+- **Local flat-foldability (Kawasaki):** at every inner vertex, reflecting in the four creases in cyclic order returns every point to itself. This holds for every n ≥ 3 and every ratio r, since the crease directions are 1, ω − 1, ω̄ − 1 and ω̄ with |ω| = 1 (`twist_vertex_flat`, `twist_directions_scale`). For the hexagon the sector angles are 120°, 120°, 60°, 60° (`hexagon_twist_flat`).
+  - This explains why Fujimoto's ½, ⅓ and ¼ patterns all fold: the ratio never enters the vertex condition.
+- The ⅓ pattern's construction on p. 9 is exact: IE : Iア = 1 : 3 (`third_pattern`).
+
+**Open:**
+- **D1′. Maekawa and global flat-foldability.** Decode the mountain/valley assignment from the figures and prove Maekawa (M − V = ±2) at each inner vertex. Local Kawasaki and Maekawa do not imply global flat-foldability, so also prove a consistent layer order for the whole twist.
+- **D2. Shift law.** Relate r to the rotation and size of the folded central polygon. Fujimoto's shifts so far are ½ (one halving), ⅓ (exact, p. 9) and ⅜ (three midpoints, p. 12). Are all the shifts in the booklet cheap in the sense of §2c?
+- **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with matching pleats.
 
 ### E. Infrastructure
 
