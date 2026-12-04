@@ -116,6 +116,8 @@ Every construction in the foundations chapters is formalized. One conjecture rem
 - Equality is proved when q has at most two 1 bits.
 - Exhaustive search confirms it for every q ≤ 1024.
 
+`research/finite-regime.md` §6 derives the next questions: worst-case and general fraction costs, folding under a budget, other Möbius folds, the twist patterns themselves, and rebasing on Mathlib's Euclidean geometry.
+
 ## Build
 
 ```sh

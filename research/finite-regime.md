@@ -171,6 +171,57 @@ Structure of the problem, for a proof:
 - For odd b the first parent stays at denominator b and moves the numerator along the orbit a ↦ ±2a (mod b). So a path that avoids the binary strategy first walks that doubling orbit, then drops to the denominator b − a.
 - A proof needs a lower bound that charges for this walk. Every potential of the form ℓ(b) − g(a) fails: the local inequalities have positive cycles. So the bound must depend on a and b jointly.
 
+## 6. Next open questions
+
+Each question below follows from a result above. Each lists the evidence so far and the statement a proof would target.
+
+### A. Cost of fractions
+
+**A1. Proof of the unit-fraction optimum.** Show that the fewest halving and division steps to 1/q is exactly `chainCost q`.
+- *Evidence:* no counterexample for q ≤ 1024; proved when q has at most two 1 bits (§5).
+- *Target:* `IsLeast {n | MixReach (1/q) n} (chainCost q)` for all q ≥ 1.
+- *Obstacle:* backward paths that walk the doubling orbit a ↦ ±2a (mod q) before dropping the denominator. A proof needs a potential that depends on numerator and denominator jointly.
+
+**A2. The worst numerator.** For a fixed denominator, 1/q is *not* the hardest fraction.
+- *Evidence:* 2/(2^k + 1) costs exactly 2k − 1 for k = 2, …, 9, against k + 1 for 1/(2^k + 1).
+- *Conjecture:* every reduced p/q is reached in at most 2⌊log₂ q⌋ mixed steps.
+  - No counterexample for q < 300 (`mixed_cost_check.py --worst`).
+  - The bound is attained for 64 of those q.
+- *Target:* an O(log q) constructive algorithm for every p/q, with a matching lower bound. This would be a binary analogue of Euclid's algorithm.
+
+**A3. Closed form for general p/q.** Find a formula for the exact mixed cost of p/q. A2 suggests it depends on p jointly with q, not on q alone.
+
+### B. Folding under a budget
+
+**B1. Approximation from a guess.**
+- Starting from an eyeball guess with error ε, a binary cycle gains exactly one bit per fold (`cycle_error`), but only for cycle lengths L with q ∣ 2^L − 1 (`cycle_length_dvd`).
+- Midpoint rounds of depth d < L converge more slowly: the error shrinks by a factor 1 − q/2^d per round (`cycle_complete`).
+- *Question:* for target p/q, guess error ε and fold budget N, what is the smallest achievable final error, over programs mixing midpoint rounds and exact division steps?
+- *Target:* a closed form, or a dynamic program whose optimality is proved.
+
+**B2. Angles under a budget.** Every construction in §3 produces an angle 2·arctan(t), where t is some reachable fraction. By §2b every rational t is reachable exactly.
+- *Question:* how fast can the error |2·arctan(t) − π/n| decay in the number of folds used to construct t?
+- *Expectation:* geometric decay, as for fractions. The constant is open.
+
+### C. Beyond affine maps
+
+**C1. Other Möbius folds.** The division map φ(a) = 1/(1+a) is one Möbius map; Haga-type folds give others.
+- *Question:* which subgroups of PGL₂(ℤ) do Fujimoto's and Haga's constructions generate?
+- *Question:* which quadratic irrationals are attracting fixed points of fold chains, as the golden section is for φ?
+- *Target:* a classification analogous to `odd_denominator_complete`.
+
+### D. The twist folds themselves
+
+The booklet's main subject, the twist patterns of pp. 1–38, is not yet formalized.
+- **D1. Flat-foldability.** Formalize a crease pattern as a planar graph with vertex angles. Prove that Fujimoto's hexagonal twists satisfy Kawasaki's theorem (alternating angle sums equal π) and Maekawa's theorem (mountain − valley = ±2) at every vertex, for every shift parameter.
+- **D2. Shift law.** Relate the shift ratio (OB : OA, and the ½, ⅓, ¼ and ⅜ shifts) to the rotation and size of the central polygon.
+  - *Question:* are the shifts Fujimoto uses exactly those his division methods produce in a few steps?
+- **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with their pleats matching.
+
+### E. Infrastructure
+
+**E1. Rebase on Mathlib.** Restate `OnLine`, `d2` and `OnCrease` with Mathlib's `EuclideanGeometry`. Express each fold as a Huzita–Justin axiom application, and prove that every coordinate used lies in the field of origami-constructible numbers.
+
 ## Reproducing
 
 ```sh

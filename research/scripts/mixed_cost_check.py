@@ -7,7 +7,9 @@ Works backwards from 1/q. A mark x = a/b is kept canonical (a <= b/2, since read
 from the other end is free). Its two parents are 2x (undo a halving) and x/(1-x)
 (undo a division); both have denominator <= b, so the search is finite.
 
-Usage: python3 mixed_cost_check.py LO HI
+Usage:
+    python3 mixed_cost_check.py LO HI            # check 1/q for q in [LO, HI]
+    python3 mixed_cost_check.py LO HI --worst    # worst numerator p/q against 2*floor(log2 q)
 """
 import math
 import sys
@@ -42,7 +44,18 @@ def cost(a: int, b: int) -> int:
     raise ValueError("unreachable")
 
 
+def worst(q: int) -> tuple[int, int]:
+    """Largest exact cost over reduced p/q, with a numerator attaining it."""
+    return max((cost(p, q), p) for p in range(1, q // 2 + 1) if math.gcd(p, q) == 1)
+
+
 if __name__ == "__main__":
     lo, hi = int(sys.argv[1]), int(sys.argv[2])
-    bad = [(q, cost(1, q), chain_cost(q)) for q in range(lo, hi + 1) if cost(1, q) != chain_cost(q)]
-    print(f"q in [{lo}, {hi}]: {len(bad)} counterexamples {bad[:10]}")
+    if "--worst" in sys.argv:
+        over = [(q, *worst(q)) for q in range(max(lo, 3), hi + 1)
+                if worst(q)[0] > 2 * (q.bit_length() - 1)]
+        print(f"q in [{lo}, {hi}]: {len(over)} q with worst cost > 2*floor(log2 q) {over[:10]}")
+    else:
+        bad = [(q, cost(1, q), chain_cost(q)) for q in range(lo, hi + 1)
+               if cost(1, q) != chain_cost(q)]
+        print(f"q in [{lo}, {hi}]: {len(bad)} counterexamples {bad[:10]}")
