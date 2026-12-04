@@ -137,6 +137,10 @@ Almost all of these end by folding the corner (0,0) onto a point (w, d) of the r
 | 51 | decagon | 1:√2 | ½ arctan(1/√2) | 17.63° | 18° | under (`decagon_rect`) |
 | 51 | 11-gon | 2:1 | 2 arctan(√3/12) | 16.43° | 16.36° | over (`hendecagon_rect`) |
 | 44 | nonagon | square | (π − arcsin ⅓)/8 | 20.07° | 20° | over (`nonagon_square`) |
+| 48 | pentagon | strip edge | arctan(1/√2) | 35.26° | 36° | under (`edge_pentagon_angle`) |
+| 49 | hexagon | strip (centre or edge) | 60° | exact | 60° | exact (`strip_hexagon`) |
+
+The strip-edge pentagon (p. 48, second method) folds B = (−√2, 1) onto the bottom edge, which lands it at (−√3, 0). The crease meets the centre line at D = (−(√2+√3)/2, ½). Folding ウ onto D creases through F = (−√3/2, 0), and from F the point D sits at (−√2/2, ½) (`edge_pentagon_D`, `edge_pentagon_F`). Its angle arctan(1/√2) is the same angle that the decagon on p. 51 halves.
 
 On p. 44, Fujimoto's ∠DGE = 19.47° is exactly arcsin ⅓: G is the centre O, and sin∠DOE = ⅓ (`nonagon_square`).
 
@@ -152,13 +156,20 @@ Figures 6–7 of the windmill are the line-6 construction. Figure 6 folds B onto
 
 ## 5. Open obligations
 
-The formal gaps listed in the previous round are closed. Two items remain open:
+Every construction in the booklet's foundations chapters is now formalized. One question remains open.
 
-1. **Exact mixed optimum.**
-   - *Conjecture:* the minimal number of halving and division steps to reach 1/q is exactly ⌊log₂ q⌋ + popcount(q) − 1 = `chainCost q`.
-   - Proved: the upper bound `chainCost q` and the lower bound log₂ q.
-   - Exhaustive search confirms equality for every q ≤ 127. The general p/q case is open.
-2. **Two constructions not decoded:** the paper-strip pentagon on p. 48 (∠ウFG = 35.26°, apparently arctan(1/√2)) and the paper-strip hexagon on p. 49.
+**Exact mixed optimum.**
+- *Conjecture:* the fewest halving and division steps that reach 1/q is exactly ⌊log₂ q⌋ + popcount(q) − 1 = `chainCost q`.
+- Proved:
+  - the upper bound `chainCost q` (`mixReach_unit`);
+  - the lower bound log₂ q (`mixReach_unit_lower`);
+  - the conjecture itself whenever q has at most two 1 bits (`mix_optimal_two_pow`, `mix_optimal_two_bits`).
+- Checked: exhaustive backward search (`research/scripts/mixed_cost_check.py`) finds no counterexample for q ≤ 1024.
+
+Structure of the problem, for a proof:
+- Working backwards, a canonical mark a/b has two parents, 2a/b and a/(b − a).
+- For odd b the first parent stays at denominator b and moves the numerator along the orbit a ↦ ±2a (mod b). So a path that avoids the binary strategy first walks that doubling orbit, then drops to the denominator b − a.
+- A proof needs a lower bound that charges for this walk. Every potential of the form ℓ(b) − g(a) fails: the local inequalities have positive cycles. So the bound must depend on a and b jointly.
 
 ## Reproducing
 
