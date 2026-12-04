@@ -12,3 +12,4 @@ public import FujimotoOrigami.LineMethod
 public import FujimotoOrigami.LineMethodSigns
 public import FujimotoOrigami.LineMethodDegrees
 public import FujimotoOrigami.RectangleMethods
+public import FujimotoOrigami.StripMethods

@@ -366,6 +366,48 @@ theorem mixReach_unit_lower {q n : ℕ} (hq : 0 < q) (h : MixReach ((1 : ℚ) / 
     _ = b := hx'.symm
     _ ≤ 2 ^ n := hbn
 
+/-! ### Where the mixed optimum is known
+
+`chainCost q` is an upper bound and `log₂ q` a lower bound. They meet when `q` has at most
+two `1` bits, so for those `q` the optimum is settled. (For every `q ≤ 1024` an exhaustive
+search confirms that `chainCost q` is optimal; the general case is open.) -/
+
+theorem chainCost_two_pow : ∀ k : ℕ, chainCost (2 ^ k) = k
+  | 0 => by rw [pow_zero, chainCost]
+  | k + 1 => by
+    rw [pow_succ, mul_comm, chainCost_even (by positivity), chainCost_two_pow k]
+
+theorem chainCost_two_pow_add : ∀ j k : ℕ, j < k → chainCost (2 ^ k + 2 ^ j) = k + 1
+  | 0, k, hk => by
+    obtain ⟨k, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
+    rw [pow_zero, pow_succ, mul_comm, chainCost_odd (by positivity), chainCost_even
+      (by positivity), chainCost_two_pow]
+  | j + 1, k, hk => by
+    obtain ⟨k, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
+    rw [show 2 ^ (k + 1) + 2 ^ (j + 1) = 2 * (2 ^ k + 2 ^ j) by ring,
+      chainCost_even (by positivity), chainCost_two_pow_add j k (by omega)]
+
+/-- **Optimal for powers of two:** `1/2^k` needs exactly `k` mixed steps. -/
+theorem mix_optimal_two_pow (k : ℕ) :
+    IsLeast {n | MixReach ((1 : ℚ) / ((2 ^ k : ℕ) : ℚ)) n} k := by
+  refine ⟨?_, fun n hn => ?_⟩
+  · have h := mixReach_unit (2 ^ k) (by positivity)
+    rwa [chainCost_two_pow] at h
+  · have := mixReach_unit_lower (by positivity) hn
+    exact (Nat.pow_le_pow_iff_right (by norm_num)).mp this
+
+/-- **Optimal for two bits:** `1/(2^k + 2^j)`, `j < k`, needs exactly `k + 1` mixed steps.
+So the conjecture `cost (1/q) = chainCost q` holds whenever `q` has at most two `1` bits. -/
+theorem mix_optimal_two_bits {j k : ℕ} (hjk : j < k) :
+    IsLeast {n | MixReach ((1 : ℚ) / ((2 ^ k + 2 ^ j : ℕ) : ℚ)) n} (k + 1) := by
+  refine ⟨?_, fun n hn => ?_⟩
+  · have h := mixReach_unit (2 ^ k + 2 ^ j) (by positivity)
+    rwa [chainCost_two_pow_add j k hjk] at h
+  · have h := mixReach_unit_lower (by positivity) hn
+    have hlt : 2 ^ k < 2 ^ n := lt_of_lt_of_le (by have := Nat.one_le_two_pow (n := j); omega) h
+    exact (Nat.pow_lt_pow_iff_right (by norm_num)).mp hlt
+
+
 /-! ### Paper cost
 
 A physical cost model: a halving is one fold; a division construction by the 45°-line

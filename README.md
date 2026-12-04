@@ -20,6 +20,8 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/LineMethodSigns.lean` | Error signs of the 22.5°-line pentagon and heptagon |
 | `FujimotoOrigami/LineMethodDegrees.lean` | The same errors bounded in degrees |
 | `FujimotoOrigami/RectangleMethods.lean` | Polygons from rectangles (pp. 48–51) and the nonagon from a square (p. 44) |
+| `FujimotoOrigami/StripMethods.lean` | The strip-edge pentagon (p. 48) and the strip hexagon (p. 49) |
+| `research/scripts/mixed_cost_check.py` | Exhaustive check of the mixed-cost conjecture |
 | `research/finite-regime.md` | Research scaffold: the approximations compared after finitely many folds, with open obligations |
 | `lab/fold-lab.html` | Standalone interactive page: division methods, convergent method, fold chain, side-division angles |
 
@@ -90,11 +92,14 @@ No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quo
 - `phiReach_unit_iff`: in particular, 1/q costs exactly q − 1 constructions.
 - `mixReach_unit`, `chainCost_le`, `mixReach_unit_lower`: with halving, 1/q costs between log₂ q and 2 log₂ q steps.
 - `costReach_unit`: the paper cost with weighted folds.
+- `mix_optimal_two_pow`, `mix_optimal_two_bits`: the optimum is exactly `chainCost q` when q has at most two 1 bits.
 
 **12. Rectangles and the nonagon** (`RectangleMethods.lean`, `LineMethodDegrees.lean`).
 - `corner_fold`: folding a corner onto the opposite edge makes an angle of 2·arctan(d/w).
 - `pentagon_rect`, `heptagon_rect`, `nonagon_rect`, `decagon_rect`, `hendecagon_rect`, `nonagon_square`: the error signs of every polygon on pp. 44 and 48–51, matching Fujimoto's tables.
 - `line_five_error`, `line_seven_error`: the 22.5°-line errors are under 0.3° and 0.4°.
+- `edge_pentagon_D`, `edge_pentagon_F`, `edge_pentagon_angle` (`StripMethods.lean`): the strip-edge pentagon's angle is arctan(1/√2) ≈ 35.26°, under 36°.
+- `strip_hexagon`: the strip hexagon on p. 49 is a row of exact equilateral triangles.
 
 ## Reading of the source
 
@@ -102,13 +107,16 @@ No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quo
 - **Windmill figures 6–7 (p. 3):** figure 6 folds B onto the vertical centre line with the crease through C, and E is where that crease meets the diagonal BD. Figure 7 folds B onto E. This reading reproduces Fujimoto's hint that O, E, G, C are concyclic.
 - **22.5°-line method:** line n is the ray from O at (n − 6)·22.5° from the vertical, with line 5 mirrored to the right of line 6 as in the footnote on p. 39. This reading reproduces Fujimoto's 35.85°.
 - **Nonagon (p. 44):** step 5 is read as bisecting ∠COE at O. With this reading Fujimoto's ∠DGE = 19.47° is exactly arcsin ⅓ and his 20.07° follows.
-- **Not formalized:** the paper-strip pentagon (p. 48) and the paper-strip hexagon (p. 49).
+- **Strip-edge pentagon (p. 48):** step 2 folds B onto the bottom edge about ウ. This reading reproduces Fujimoto's 35.26° exactly, as arctan(1/√2).
 
 ## Open
 
-`research/finite-regime.md` §5 lists what remains open:
-- the conjecture that 1/q costs exactly ⌊log₂ q⌋ + popcount(q) − 1 mixed steps (bounds proved; checked for q ≤ 127);
-- the two paper-strip constructions on pp. 48–49.
+Every construction in the foundations chapters is formalized. One conjecture remains (`research/finite-regime.md` §5): 1/q costs exactly ⌊log₂ q⌋ + popcount(q) − 1 mixed steps.
+- Both bounds are proved.
+- Equality is proved when q has at most two 1 bits.
+- Exhaustive search confirms it for every q ≤ 1024.
+
+`research/finite-regime.md` §6 derives the next questions: worst-case and general fraction costs, folding under a budget, other Möbius folds, the twist patterns themselves, and rebasing on Mathlib's Euclidean geometry.
 
 ## Build
 
