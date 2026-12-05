@@ -228,16 +228,32 @@ The basic pattern (p. 6) is two concentric regular n-gons with radius ratio r (O
   - the next pleat, π/2 − π/n;
   - the triangle, 2π/n.
 
-  Stacking them inner polygon, next pleat, triangle, pleat (bottom to top) is a valid layer order. For the hexagon two creases share a folded position, and their layer pairs do not interleave (`twist_no_interleave`).
-- **Mountain/valley and Maekawa** (`twist_mv`). The layer order forces the radial pleat and both inner-polygon edges to be mountains and the other pleat a valley. So #M − #V = 2; the mirror twist has the opposite chirality and gives −2.
+  Stacking them inner polygon, next pleat, triangle, pleat (bottom to top) is a valid layer order (order A below). For the hexagon two creases share a folded position; validity includes that their layer pairs do not cross.
+- **Mountain/valley and Maekawa** (`twist_mv`, `twist_maekawa`). The layer order forces the radial pleat and both inner-polygon edges to be mountains and the other pleat a valley. So #M − #V = 2; the mirror twist has the opposite chirality and gives −2.
 - **Shift law** (`pleat_width`, with `twist_directions_scale`).
   - Every pleat is a strip of width r · sin(2π/n).
   - The folded state above does not depend on r at all.
   - So the ratio OB : OA only scales the centre polygon (radius r) and the pleat width. The folded geometry, including the rotation of the centre, is the same for ½, ⅓, ¼ and every other ratio.
 
+**Every pleat direction: the ずれ variants** (`twist_vertex_flat_gen`, `TwistFolding.lean`). Fujimoto's "¼ ずれ" twist (p. 14; OF : Oア = 1 : 4) has pleats perpendicular to the outer edges and the inner hexagon turned against them. In the inner polygon's frame the pleat leaving B_k has some direction δ, and the one leaving B_{k+1} for the same pleat is ω̄δ rotated by ω, i.e. parallel (`pleat_parallel`). Let β = arg((ω − 1)/δ) be the sector angle between the pleat and the inner edge; the basic pattern is β = π/2 + π/n.
+- **Kawasaki for every δ** (`twist_vertex_flat_gen`). The rotations (ω̄δ)/(ωδ̄) · δ̄/δ = ω̄² and ((ω − 1)/(ω̄ − 1))² = ω² cancel. Sector angles β, π − 2θ, π − β, 2θ (θ = π/n; `sector_angles`).
+- **Three layer orders, each valid on an exact range** (`flat_A_iff`, `flat_B_iff`, `flat_C_iff`):
+
+  | order (bottom → top) | valid iff | M/V on b, c, d, a | odd crease |
+  |---|---|---|---|
+  | A: polygon, pleat k−1, wedge, pleat k | β ≥ 2θ | M M V M | d |
+  | B: polygon, pleat k, wedge, pleat k−1 | β ≤ π − 2θ | M M M V | a |
+  | C: pleat k, polygon, pleat k−1, wedge | β ≥ π − 2θ | V M V V | c |
+
+  B ∪ C covers every β, so **every twist vertex folds flat, for every n and every pleat angle** (`twist_flat_every_pleat`). The odd crease always bounds the smallest sector, in agreement with Hull's theorem on degree-4 vertices.
+- **Maekawa for every folded state** (`flat_maekawa`). For each of the 24 layer orders, either its assignment is 3 : 1, or in each of the nine regions cut out by β ≶ 2θ and β ≶ π − 2θ some crease pierces a layer or two coincident creases cross. So every valid folded state has #M − #V = ±2.
+  - Enumeration (`research/scripts/twist_layer_orders.py`) shows the valid orders are exactly A, B, C, a fourth order D (wedge, pleat k−1, polygon, pleat k; valid iff β ≤ 2θ; odd crease b), and the four reversals.
+- **Shift law, every δ** (`pleat_width_gen`). Pleat k is a strip with |δ| · width = r · Im(δ̄(ω − 1)), independent of k; the folded state depends on θ and β only. For pleats perpendicular to the outer edges, with the inner polygon turned by e^{iφ}, δ = −i(ω − 1)e^{−iφ}, so δ̄(ω − 1) = i e^{iφ} |ω − 1|²: β = π/2 + φ and width = r |ω − 1| cos φ (`perpendicular_pleat`). For the hexagon, |ω − 1| = 1: the pleats are r cos φ wide, and order B folds them whenever φ ≤ π/6, order C whenever φ ≥ π/6.
+
 **Open:**
-- **D1″. Global layer order.** Combine the local folded states at all n inner vertices, plus the boundary vertices D_k and A_k, into one consistent layer order for the whole twist.
-- **D2′. The ずれ (shifted) variants.** Fujimoto's "⅓ ずれ" patterns displace the inner polygon. Decode these and extend the shift law to them.
+- **D1″. Global layer order.** Combine the local folded states at all n inner vertices, plus the boundary vertices D_k and A_k, into one consistent layer order for the whole twist. Each inner vertex now has a known menu (A–D); the question is which choices glue along the pleats.
+- **D2″. Order D and completeness.** Prove order D's range (β ≤ 2θ) and that A–D and their reversals are the only valid orders (the enumeration's claim), i.e. upgrade `flat_maekawa` to a classification.
+- **D2‴. Fujimoto's turn angle.** Decode the exact turn φ of the ¼ ずれ hexagon from the construction on p. 14 (Fig. 3: points D, E on the edges), and check it against `perpendicular_pleat`.
 - **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with matching pleats.
 
 ### E. Infrastructure

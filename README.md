@@ -107,9 +107,12 @@ No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quo
 - `twist_parallelogram`: in the concentric twist pattern every pleat is a parallelogram.
 - `twist_vertex_flat`, `hexagon_twist_flat`: every inner vertex satisfies Kawasaki's condition, for every n ≥ 3 and every ratio OB : OA. Reflecting in the four creases in order is the identity.
 - `third_pattern`: the ⅓ pattern is constructed exactly (p. 9).
-- `twist_folded_state`, `twist_no_interleave` (`TwistFolding.lean`): a valid layer order at every inner vertex, for every n ≥ 3.
+- `twist_vertex_flat_gen`: Kawasaki for every pleat direction δ, covering Fujimoto's ずれ (shifted) twists.
+- `twist_folded_state` (`TwistFolding.lean`): a valid layer order at every inner vertex, for every n ≥ 3.
+- `flat_A_iff`, `flat_B_iff`, `flat_C_iff`, `twist_flat_every_pleat`: three layer orders, each valid on an exact range of the pleat angle β; together they fold every n and every β.
+- `flat_maekawa`: every valid folded state of a twist vertex (all 24 layer orders checked) has #M − #V = ±2.
 - `twist_mv`: the resulting mountain/valley assignment satisfies Maekawa, #M − #V = 2.
-- `pleat_width`: the shift law. Pleats have width r · sin(2π/n), and the folded state does not depend on r.
+- `pleat_width`, `pleat_width_gen`, `perpendicular_pleat`: the shift law. Pleats are parallel strips of width proportional to r (r · sin(2π/n) in the basic pattern, r |ω − 1| cos φ for pleats perpendicular to the outer edges), and the folded state does not depend on r.
 
 ## Reading of the source
 
