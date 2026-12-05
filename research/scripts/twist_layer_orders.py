@@ -8,9 +8,10 @@ An order (bottom to top) is valid when no crease pierces a layer covering its fo
 position and coincident creases do not cross. Prints, for each theta, the breakpoints in
 beta where the set of valid orders changes, with each order's M/V string (b, c, d, a).
 Expected: order 2341 iff beta >= 2 theta, 2143 iff beta <= 180 - 2 theta,
-1234 iff beta >= 180 - 2 theta (flat_A_iff, flat_B_iff, flat_C_iff).
+1234 iff beta >= 180 - 2 theta, 3214 iff beta <= 2 theta (flat_classification).
+Then checks which n-cycles of vertices glue along the shared inner edges (twist_gluable_iff).
 """
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 
 UP = {1: True, 2: False, 3: True, 4: False}
 
@@ -38,6 +39,17 @@ def mv(order):
     return ''.join('M' if m(p, q) else 'V' for p, q in [(1, 2), (2, 3), (3, 4), (4, 1)])
 
 
+def gluable(n, th, beta):
+    """Local states at an n-cycle of inner vertices that agree on each shared inner edge:
+    crease c at vertex k+1 = crease b at vertex k (TwistGluing.lean)."""
+    def bc(o):
+        lay = {s: o.index(s) for s in UP}
+        return lay[2] < lay[1], lay[2] < lay[3]
+    orders = [o for o in permutations((1, 2, 3, 4)) if valid(beta, th, o)]
+    return any(all(bc(w[(k + 1) % n])[1] == bc(w[k])[0] for k in range(n))
+               for w in product(orders, repeat=n))
+
+
 if __name__ == '__main__':
     for n in (3, 4, 6, 8):
         th = 180 / n
@@ -48,3 +60,7 @@ if __name__ == '__main__':
             if ok != prev:
                 print(f'  beta >= {beta:6g}:', ' '.join(f"{''.join(map(str, o))}:{mv(o)}" for o in ok))
                 prev = ok
+    print('n-cycles that do not glue (integer beta): expected only n = 3, beta in (60, 120)')
+    for n in (3, 4, 5, 6):
+        bad = [b for b in range(1, 180) if not gluable(n, 180 / n, b)]
+        print(f'  n = {n}:', f'beta in [{bad[0]}, {bad[-1]}], {len(bad)} values' if bad else 'none')

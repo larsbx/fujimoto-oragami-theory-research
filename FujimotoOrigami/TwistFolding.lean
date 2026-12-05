@@ -23,8 +23,8 @@ Around an inner vertex the four creases `δ, ω − 1, ω̄ − 1, ω̄δ` cut f
 | `T₄` | the wedge between the two pleats | `2θ` |
 
 The basic pattern (p. 6) is `β = π/2 + θ`. Pleats perpendicular to the inner edges give
-`β = π/2`, and turning the inner polygon against the pleats (the ずれ variants, p. 14)
-gives every other `β ∈ (0, π)` (`perpendicular_pleat`).
+`β = π/2`, and turning the inner polygon against the pleats gives every other
+`β ∈ (0, π)` (`perpendicular_pleat`).
 
 Folding flat lays the sectors alternately face up and face down along a line of
 directions. Each becomes an interval `[lo, hi]` of folded angle, with the creases at the
@@ -39,8 +39,11 @@ mountain/valley type of each crease is then read off from the order (`mountain`)
 * `twist_maekawa` — their assignments are `MMVM`, `MMMV` and `VMVV`; `#M − #V = ±2`.
   In each, the odd crease bounds the smallest sector, as Hull's theorem for degree-4
   vertices requires.
-* `flat_maekawa` — **Maekawa for every folded state**: whichever of the 24 layer orders is
-  valid, `#M − #V = ±2`.
+* `flat_D_iff`, `flat_classification` — **classification**: the vertex folds flat iff the
+  layer order is A, B, C or D (`β ≤ 2θ`) or a reversal, on that order's range.
+* `flat_maekawa` — hence **Maekawa for every folded state**: `#M − #V = ±2`.
+* `zure_radial` — Fujimoto's ずれ hexagon (p. 14) turns the outer polygon by `π/n`; its
+  perpendicular pleats are radial at the inner vertex, so the vertex is the basic one.
 * `twist_folded_state`, `twist_mv` — the basic pattern (`β = π/2 + θ`), order `A`.
 * `pleat_parallel`, `pleat_width_gen` — **shift law.** For every `δ` the pleats are
   parallel strips of width `r · Im(δ̄(ω − 1)) / |δ|`. The folded state depends on `θ` and
@@ -189,41 +192,76 @@ theorem twist_maekawa :
   rw [hA, hB, hC]
   decide
 
-set_option maxHeartbeats 2000000 in
-/-- **Maekawa for every folded state.** Whatever layer order folds the vertex flat (layers a
-permutation of `1, …, 4`, sector angles positive), `#M − #V = ±2`. The proof checks all 24
-orders: those with a `3 : 1` assignment satisfy the claim outright; for each of the others
-some crease pierces a layer or two coincident creases cross, in each of the nine regions of the
-`(θ, β)` plane cut out by `β ≶ 2θ` and `β ≶ π − 2θ`. -/
+/-- **Order D** (`T₃, T₂, T₁, T₄`) is valid when `β ≤ 2θ`. -/
+theorem flat_D (h : β ≤ 2 * θ) : Flat (T₁ β 3) (T₂ θ β 2) (T₃ θ β 1) (T₄ θ 4) := by flat_tac
+
+/-- Order D is valid **exactly** when `β ≤ 2θ`: otherwise crease `d` pierces pleat `k`. -/
+theorem flat_D_iff (hθ : 0 < θ) :
+    Flat (T₁ β 3) (T₂ θ β 2) (T₃ θ β 1) (T₄ θ 4) ↔ β ≤ 2 * θ := by
+  refine ⟨fun hf => ?_, flat_D θ β⟩
+  obtain ⟨-, -, -, ⟨-, -, -, -, h, -⟩, -⟩ := hf
+  by_contra hlt
+  rw [not_le] at hlt
+  exact h (by simp only [T₁, T₃]; linarith) (by simp only [T₁, T₃]; linarith)
+    (by simp only [T₁, T₃, T₄]; decide)
+
+/-- The valid layer orders `(l₁, l₂, l₃, l₄)` of the sectors `T₁, …, T₄`: orders A, B, C, D,
+each with its reversal `l ↦ 5 − l` (the paper turned over), on their ranges of `β`. -/
+def ValidOrder (l : ℕ × ℕ × ℕ × ℕ) : Prop :=
+  ((l = (4, 1, 2, 3) ∨ l = (1, 4, 3, 2)) ∧ 2 * θ ≤ β) ∨
+    ((l = (2, 1, 4, 3) ∨ l = (3, 4, 1, 2)) ∧ β ≤ π - 2 * θ) ∨
+    ((l = (1, 2, 3, 4) ∨ l = (4, 3, 2, 1)) ∧ π - 2 * θ ≤ β) ∨
+    ((l = (3, 2, 1, 4) ∨ l = (2, 3, 4, 1)) ∧ β ≤ 2 * θ)
+
+set_option maxHeartbeats 4000000 in
+/-- **Classification of the folded states of a twist vertex.** For positive sector angles
+and layers a permutation of `1, …, 4`, the vertex folds flat **iff** the order is one of
+A, B, C, D or a reversal, on that order's range of `β`. The proof checks all 24 orders in
+each of the nine regions cut out by `β ≶ 2θ` and `β ≶ π − 2θ`: either the order's range
+contains the region, or some crease pierces a layer, or two coincident creases cross. -/
+theorem flat_classification (hθ : 0 < θ) (hθ' : 2 * θ < π) (hβ : 0 < β) (hβ' : β < π)
+    {l₁ l₂ l₃ l₄ : ℕ} (h₁ : l₁ ∈ Finset.Icc 1 4) (h₂ : l₂ ∈ Finset.Icc 1 4)
+    (h₃ : l₃ ∈ Finset.Icc 1 4) (h₄ : l₄ ∈ Finset.Icc 1 4) :
+    Flat (T₁ β l₁) (T₂ θ β l₂) (T₃ θ β l₃) (T₄ θ l₄) ↔ ValidOrder θ β (l₁, l₂, l₃, l₄) := by
+  refine ⟨fun h => ?_, ?_⟩
+  · simp only [Finset.mem_Icc] at h₁ h₂ h₃ h₄
+    obtain ⟨-, -, hnd, ⟨c₁, c₂, c₃, c₄, c₅, c₆, c₇, c₈⟩, x₁, x₂⟩ := h
+    simp only [T₁, T₂, T₃, T₄, Clear] at c₁ c₂ c₃ c₄ c₅ c₆ c₇ c₈ x₁ x₂ hnd
+    obtain ⟨h₁, h₁'⟩ := h₁; obtain ⟨h₂, h₂'⟩ := h₂; obtain ⟨h₃, h₃'⟩ := h₃
+    obtain ⟨h₄, h₄'⟩ := h₄
+    interval_cases l₁ <;> interval_cases l₂ <;> interval_cases l₃ <;> interval_cases l₄ <;>
+      norm_num only [ValidOrder, Prod.mk.injEq, true_and, and_true, false_and, and_false,
+        true_or, or_true, or_false, false_or] <;>
+      first
+      | exact absurd hnd (by decide)
+      | (rcases lt_trichotomy β (2 * θ) with r | r | r <;>
+          rcases lt_trichotomy β (π - 2 * θ) with s | s | s <;>
+          first
+          | linarith
+          | exact absurd (c₁ (by linarith) (by linarith)) (by decide)
+          | exact absurd (c₂ (by linarith) (by linarith)) (by decide)
+          | exact absurd (c₃ (by linarith) (by linarith)) (by decide)
+          | exact absurd (c₄ (by linarith) (by linarith)) (by decide)
+          | exact absurd (c₅ (by linarith) (by linarith)) (by decide)
+          | exact absurd (c₆ (by linarith) (by linarith)) (by decide)
+          | exact absurd (c₇ (by linarith) (by linarith)) (by decide)
+          | exact absurd (c₈ (by linarith) (by linarith)) (by decide)
+          | exact absurd (x₁ (by linarith)) (by decide)
+          | exact absurd (x₂ (by linarith)) (by decide))
+  · rintro (⟨h | h, hc⟩ | ⟨h | h, hc⟩ | ⟨h | h, hc⟩ | ⟨h | h, hc⟩) <;>
+      (simp only [Prod.mk.injEq] at h; obtain ⟨rfl, rfl, rfl, rfl⟩ := h; flat_tac)
+
+/-- **Maekawa for every folded state.** Whatever layer order folds the vertex flat,
+`#M − #V = ±2`: read off the eight orders of `flat_classification`. -/
 theorem flat_maekawa (hθ : 0 < θ) (hθ' : 2 * θ < π) (hβ : 0 < β) (hβ' : β < π)
     {l₁ l₂ l₃ l₄ : ℕ} (h₁ : l₁ ∈ Finset.Icc 1 4) (h₂ : l₂ ∈ Finset.Icc 1 4)
     (h₃ : l₃ ∈ Finset.Icc 1 4) (h₄ : l₄ ∈ Finset.Icc 1 4)
     (h : Flat (T₁ β l₁) (T₂ θ β l₂) (T₃ θ β l₃) (T₄ θ l₄)) :
     maekawa (creaseMV (T₁ β l₁) (T₂ θ β l₂) (T₃ θ β l₃) (T₄ θ l₄)) = 2 ∨
       maekawa (creaseMV (T₁ β l₁) (T₂ θ β l₂) (T₃ θ β l₃) (T₄ θ l₄)) = -2 := by
-  simp only [Finset.mem_Icc] at h₁ h₂ h₃ h₄
-  obtain ⟨-, -, hnd, ⟨c₁, c₂, c₃, c₄, c₅, c₆, c₇, c₈⟩, x₁, x₂⟩ := h
-  simp only [T₁, T₂, T₃, T₄, Clear] at c₁ c₂ c₃ c₄ c₅ c₆ c₇ c₈ x₁ x₂ hnd
-  rw [creaseMV_T]
-  obtain ⟨h₁, h₁'⟩ := h₁; obtain ⟨h₂, h₂'⟩ := h₂; obtain ⟨h₃, h₃'⟩ := h₃
-  obtain ⟨h₄, h₄'⟩ := h₄
-  interval_cases l₁ <;> interval_cases l₂ <;> interval_cases l₃ <;> interval_cases l₄ <;>
-    first
-    | decide
-    | exact absurd hnd (by decide)
-    | (rcases lt_trichotomy β (2 * θ) with r | r | r <;>
-        rcases lt_trichotomy β (π - 2 * θ) with s | s | s <;>
-        first
-        | exact absurd (c₁ (by linarith) (by linarith)) (by decide)
-        | exact absurd (c₂ (by linarith) (by linarith)) (by decide)
-        | exact absurd (c₃ (by linarith) (by linarith)) (by decide)
-        | exact absurd (c₄ (by linarith) (by linarith)) (by decide)
-        | exact absurd (c₅ (by linarith) (by linarith)) (by decide)
-        | exact absurd (c₆ (by linarith) (by linarith)) (by decide)
-        | exact absurd (c₇ (by linarith) (by linarith)) (by decide)
-        | exact absurd (c₈ (by linarith) (by linarith)) (by decide)
-        | exact absurd (x₁ (by linarith)) (by decide)
-        | exact absurd (x₂ (by linarith)) (by decide))
+  rcases (flat_classification θ β hθ hθ' hβ hβ' h₁ h₂ h₃ h₄).mp h with
+      ⟨h | h, -⟩ | ⟨h | h, -⟩ | ⟨h | h, -⟩ | ⟨h | h, -⟩ <;>
+    (simp only [Prod.mk.injEq] at h; obtain ⟨rfl, rfl, rfl, rfl⟩ := h; rw [creaseMV_T]; decide)
 
 /-! ### The basic pattern: `β = π/2 + θ` -/
 
@@ -297,6 +335,21 @@ theorem perpendicular_pleat (ω u : ℂ) :
   refine ⟨h, ?_⟩
   rw [h]
   simp [Complex.mul_im, mul_comm]
+
+/-- **Fujimoto's ずれ hexagon (p. 14) has the basic vertex.** There the inner polygon is
+turned by half the central angle, `u² = ω` (`u = e^{iπ/n}`): its vertices face the midpoints
+of the outer edges. A pleat perpendicular to the outer edge then leaves the inner vertex
+radially, with direction `δ = −i(ω − 1)ū = 2 Im u`, a positive real. So the vertex is the
+basic one (`δ = 1`, `β = π/2 + θ`), and turning the outer polygon moves only where the
+pleats meet the boundary (at edge midpoints instead of corners). -/
+theorem zure_radial {u : ℂ} (hu : conj u = u⁻¹) (hu0 : u ≠ 0) :
+    -Complex.I * (u ^ 2 - 1) * conj u = ((2 * u.im : ℝ) : ℂ) := by
+  have h1 : u * conj u = 1 := by rw [hu, mul_inv_cancel₀ hu0]
+  have h2 : -Complex.I * (u ^ 2 - 1) * conj u = -Complex.I * (u - conj u) := by
+    linear_combination (-Complex.I * u) * h1
+  rw [h2, Complex.sub_conj]
+  push_cast
+  linear_combination (-2 * (u.im : ℂ)) * Complex.I_sq
 
 end Fujimoto
 
