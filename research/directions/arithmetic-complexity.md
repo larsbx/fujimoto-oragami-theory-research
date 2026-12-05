@@ -10,7 +10,7 @@
 
 ## Candidate contribution
 
-An exact theory of minimal programs for the restricted operations a↦a/2, a↦a/(1+a), a↦1/(1+a), related to rational trees, continued fractions and addition-chain-style complexity. Seek genuinely stronger constructive bounds, exact cost classifications, or an optimal weighted synthesis algorithm. The classical [Calkin–Wilf rational tree](https://www.math.clemson.edu/~calkin/Papers/recount.pdf) and binary/Euclidean algorithms are baselines, not our inventions.
+An exact theory of minimal programs for the three paid operations a↦a/2, a↦a/(1+a), a↦1/(1+a), together with the zero-cost complement a↦1−a in `MixReach`, related to rational trees, continued fractions and addition-chain-style complexity. Seek genuinely stronger constructive bounds, exact cost classifications, or an optimal weighted synthesis algorithm. The classical [Calkin–Wilf rational tree](https://www.math.clemson.edu/~calkin/Papers/recount.pdf) and binary/Euclidean algorithms are baselines, not our inventions.
 
 ## Ordered obligations
 
