@@ -220,9 +220,24 @@ The basic pattern (p. 6) is two concentric regular n-gons with radius ratio r (O
   - This explains why Fujimoto's ½, ⅓ and ¼ patterns all fold: the ratio never enters the vertex condition.
 - The ⅓ pattern's construction on p. 9 is exact: IE : Iア = 1 : 3 (`third_pattern`).
 
+**Folded state, Maekawa and the shift law** (`TwistFolding.lean`):
+- **Model.** A vertex is folded flat by laying its sectors alternately face up and face down along a line of directions. A layer order is valid when no crease passes through a layer covering its folded position. This is the standard cross-section model of a single flat-folded vertex.
+- **Valid folded state for every n ≥ 3** (`twist_folded_state`). At an inner vertex the sectors are, in order:
+  - the pleat parallelogram, π/2 + π/n;
+  - the inner polygon, π − 2π/n;
+  - the next pleat, π/2 − π/n;
+  - the triangle, 2π/n.
+
+  Stacking them inner polygon, next pleat, triangle, pleat (bottom to top) is a valid layer order. For the hexagon two creases share a folded position, and their layer pairs do not interleave (`twist_no_interleave`).
+- **Mountain/valley and Maekawa** (`twist_mv`). The layer order forces the radial pleat and both inner-polygon edges to be mountains and the other pleat a valley. So #M − #V = 2; the mirror twist has the opposite chirality and gives −2.
+- **Shift law** (`pleat_width`, with `twist_directions_scale`).
+  - Every pleat is a strip of width r · sin(2π/n).
+  - The folded state above does not depend on r at all.
+  - So the ratio OB : OA only scales the centre polygon (radius r) and the pleat width. The folded geometry, including the rotation of the centre, is the same for ½, ⅓, ¼ and every other ratio.
+
 **Open:**
-- **D1′. Maekawa and global flat-foldability.** Decode the mountain/valley assignment from the figures and prove Maekawa (M − V = ±2) at each inner vertex. Local Kawasaki and Maekawa do not imply global flat-foldability, so also prove a consistent layer order for the whole twist.
-- **D2. Shift law.** Relate r to the rotation and size of the folded central polygon. Fujimoto's shifts so far are ½ (one halving), ⅓ (exact, p. 9) and ⅜ (three midpoints, p. 12). Are all the shifts in the booklet cheap in the sense of §2c?
+- **D1″. Global layer order.** Combine the local folded states at all n inner vertices, plus the boundary vertices D_k and A_k, into one consistent layer order for the whole twist.
+- **D2′. The ずれ (shifted) variants.** Fujimoto's "⅓ ずれ" patterns displace the inner polygon. Decode these and extend the shift law to them.
 - **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with matching pleats.
 
 ### E. Infrastructure
