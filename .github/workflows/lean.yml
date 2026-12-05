@@ -11,3 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
+      - name: Replay Spectre boundary controls
+        run: python3 research/scripts/spectre_ports_check.py --radius 4
+      - name: Replay exact Spectre junction geometry and layer witnesses
+        run: python3 research/scripts/spectre_junction_check.py --patch-radius 1
+      - name: Audit Spectre theorem axioms
+        run: |
+          set -o pipefail
+          lake env lean research/scripts/spectre_axioms.lean | python3 research/scripts/check_spectre_axioms.py

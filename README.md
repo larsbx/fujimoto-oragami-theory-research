@@ -24,7 +24,18 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/Twist.lean` | The basic twist pattern (pp. 6–9): parallelogram pleats, local flat-foldability for every n and ratio, the exact ⅓ construction |
 | `FujimotoOrigami/TwistFolding.lean` | The twist folded flat: classification of the layer orders at an inner vertex, Maekawa, and the shift law |
 | `FujimotoOrigami/TwistGluing.lean` | Gluing the inner vertices along the inner-polygon edges; the triangle-twist obstruction |
+| `FujimotoOrigami/TwistTessellation.lean` | Direct boundary matching and basic seam/junction obstructions |
+| `FujimotoOrigami/SpectreHexagon.lean` | Nine marked hexagons, exact rational ports, intrinsic signature decoder, conditional period transfer |
+| `FujimotoOrigami/SpectrePleatClosure.lean` | Single-port closure obstruction even for nonconcentric inner polygons |
+| `FujimotoOrigami/SpectreBalancedPorts.lean` | Balanced multi-port directional signatures (abstract interface) |
+| `FujimotoOrigami/SpectreSeam.lean` | Exact orthogonal ribbon affine maps and static layer checks |
+| `FujimotoOrigami/SpectreCorner.lean` | Six-ray star geometry, local layers and M/V choices |
+| `FujimotoOrigami/SpectreTransport.lean` | Closed-frame transport obstruction and neutral seven-port alphabet |
+| `FujimotoOrigami/SpectreCollar.lean` | Neutral three-arm layer/terminal interface |
+| `FujimotoOrigami/SpectreIntercell.lean` | Source-bound tripod obstruction to whole vertex layer blocks |
 | `research/scripts/mixed_cost_check.py` | Exhaustive check of the mixed-cost conjecture |
+| `research/spectre-fujimoto.md` | Spectre source contract, obstructions, abstract interface, verification and remaining geometry obligations |
+| `research/spectre-junctions.md` | D3.3b/D3.4 exact neutral-port junctions, closed collar witnesses and intercell obstruction |
 | `research/finite-regime.md` | Research scaffold: the approximations compared after finitely many folds, with open obligations |
 | `lab/fold-lab.html` | Standalone interactive page: division methods, convergent method, fold chain, side-division angles |
 
@@ -119,6 +130,17 @@ No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quo
 - `twist_mv`: the resulting mountain/valley assignment satisfies Maekawa, #M − #V = 2.
 - `pleat_width`, `pleat_width_gen`, `perpendicular_pleat`: the shift law. Pleats are parallel strips of width proportional to r (r · sin(2π/n) in the basic pattern, r |ω − 1| cos φ for pleats perpendicular to the outer edges), and the folded state does not depend on r.
 
+**14. Spectre–Fujimoto tessellation interface** (see [research/spectre-fujimoto.md](research/spectre-fujimoto.md)).
+- The nine marked hexagons give 54 oriented states, 45 edge classes and 10 vertex classes; single-port and balanced-port matching and mirror rejection are checked by the Lean kernel.
+- `reversed_edgeMark_iff`, `all_complements_iff_half`: direct exit matching on the triangular adjacency carrier forces all basic ratios to ½.
+- `parallelogram_alphabet_collapses`: retaining a common complementary single-port alphabet and one parallelogram per edge forces every directional offset to vanish, even with arbitrary inner polygons.
+- `aligned_exit_forbids_seam_rays`: the unchanged radial/seam junction cannot simply acquire seam creases.
+- `port_legal_iff`, `encode_period_iff`, `port_aperiodic_of_marked`: exact abstract reconstruction and period transfer, conditional on the published marked-hexagon hierarchy. No physical flat-foldability or hierarchy proof is claimed.
+- The earlier balanced four-port signatures fail the orthogonal ribbon/star frame closure on all 54 poses.
+- The neutral seven-port directional alphabet preserves the midpoint, mean, marked matching and chirality while giving identity endpoint transport. Exact ribbon/star affine maps and local layer certificates are proved.
+- Independent rational polygon replay certifies 37 distinct pairwise-legal three-arm junctions, all 15 two-ended profiles and the closed single-cell collars. This is a collar, not a filled hexagon or a folding motion.
+- A literal legal Γ–Θ(1) pair excludes separated whole vertex layer blocks via a symbolic tripod theorem; arbitrary sector-interleaved or overlap-dependent layer order remains open. See [research/spectre-junctions.md](research/spectre-junctions.md).
+
 ## Reading of the source
 
 - **Fifths, convergent method:** "fold in half" is read as halving the flap onto B₁. This is the only reading whose limit is 1/5.
@@ -134,7 +156,7 @@ Every construction in the foundations chapters is formalized. One conjecture rem
 - Equality is proved when q has at most two 1 bits.
 - Exhaustive search confirms it for every q ≤ 1024.
 
-`research/finite-regime.md` §6 derives the next questions. Local flat-foldability, Maekawa and the shift law for the basic twist pattern are now proved (§6 D). The global layer order, the shifted (ずれ) variants and tessellation remain open. It covers worst-case and general fraction costs, folding under a budget, other Möbius folds, the twist patterns themselves, and rebasing on Mathlib's Euclidean geometry.
+`research/finite-regime.md` §6 derives the next questions. Local flat-foldability, Maekawa and the shift law for the basic twist pattern are now proved (§6 D). The global layer order and physical tessellation remain open; the abstract Spectre interface and the basic-cell obstruction now give exact constraints for a new crease topology. It covers worst-case and general fraction costs, folding under a budget, other Möbius folds, the twist patterns themselves, and rebasing on Mathlib's Euclidean geometry.
 
 ## Build
 
