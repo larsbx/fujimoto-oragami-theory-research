@@ -24,6 +24,9 @@ pattern in the complex plane with `ω` a primitive `n`-th root of unity:
   order. Composing the reflections in them returns every point to itself, which is
   Kawasaki's condition. It holds for **every** `n ≥ 3` and **every** ratio `r`; the only
   input is `|ω| = 1`.
+* `twist_vertex_flat_gen` — the same for **every pleat direction** `δ`: creases `δ, ω − 1,
+  ω̄ − 1, ω̄δ`. This covers the ずれ (shifted) variants, where the pleats leave the inner
+  polygon at an angle other than the basic one (`TwistFolding` gives their folded states).
 * `twist_directions_scale` — the crease directions at `B_k` really are those, rotated by
   `ωᵏ`, with positive scalars `r` and `1 − r`.
 * `third_pattern` — Fujimoto's exact construction of the "⅓" pattern (p. 9):
@@ -42,20 +45,35 @@ open ComplexConjugate
 /-- Reflection of `z` in the line through `0` with direction `u ≠ 0`: `z ↦ (u/ū) z̄`. -/
 noncomputable def refl (u z : ℂ) : ℂ := u / conj u * conj z
 
-/-- **Local flat-foldability of the twist (Kawasaki).** With `ω̄ = ω⁻¹` and `ω ≠ 1`, the
-reflections in the four creases at an inner vertex, taken in cyclic order, compose to the
-identity. -/
-theorem twist_vertex_flat {ω : ℂ} (hω : conj ω = ω⁻¹) (h0 : ω ≠ 0) (h1 : ω ≠ 1) (z : ℂ) :
-    refl (conj ω) (refl (conj ω - 1) (refl (ω - 1) (refl 1 z))) = z := by
+/-- Two reflections compose to a rotation: `refl u ∘ refl v = (u/ū)(v̄/v) ·`. -/
+theorem refl_refl (u v z : ℂ) : refl u (refl v z) = u / conj u * (conj v / v) * z := by
+  simp only [refl, map_mul, map_div₀, Complex.conj_conj]; ring
+
+/-- **Kawasaki for the twist with an arbitrary pleat direction.** At an inner vertex the
+creases point along `δ` (the pleat leaving `B_k`), `ω − 1`, `ω̄ − 1` (the inner edges) and
+`ω̄ δ` (the pleat leaving `B_k` parallel to the one leaving `B_{k−1}`). For every `δ ≠ 0`
+the four reflections compose to the identity: the rotations `(ω̄δ)/(ωδ̄) · δ̄/δ = ω̄²` and
+`(ω − 1)/(ω̄ − 1) · (ω − 1)/(ω̄ − 1) = ω²` cancel. -/
+theorem twist_vertex_flat_gen {ω δ : ℂ} (hω : conj ω = ω⁻¹) (h0 : ω ≠ 0) (h1 : ω ≠ 1)
+    (hδ : δ ≠ 0) (z : ℂ) :
+    refl (conj ω * δ) (refl (conj ω - 1) (refl (ω - 1) (refl δ z))) = z := by
   have hsub : ω - 1 ≠ 0 := sub_ne_zero.mpr h1
   have hinv : ω⁻¹ - 1 ≠ 0 := by
     intro h
     apply h1
-    have : ω⁻¹ = 1 := sub_eq_zero.mp h
-    simpa using congrArg (·⁻¹) this
-  simp only [refl, map_div₀, map_mul, map_sub, map_one, map_inv₀, Complex.conj_conj, hω, inv_inv]
+    simpa using congrArg (·⁻¹) (sub_eq_zero.mp h)
+  have hδ' : conj δ ≠ 0 := (map_ne_zero _).mpr hδ
+  rw [refl_refl, refl_refl (ω - 1)]
+  simp only [map_mul, map_sub, map_one, map_inv₀, hω, inv_inv]
   field_simp
   ring
+
+/-- **Local flat-foldability of the twist (Kawasaki).** The basic pattern, `δ = 1`: with
+`ω̄ = ω⁻¹` and `ω ≠ 1`, the reflections in the four creases at an inner vertex, taken in
+cyclic order, compose to the identity. -/
+theorem twist_vertex_flat {ω : ℂ} (hω : conj ω = ω⁻¹) (h0 : ω ≠ 0) (h1 : ω ≠ 1) (z : ℂ) :
+    refl (conj ω) (refl (conj ω - 1) (refl (ω - 1) (refl 1 z))) = z := by
+  simpa using twist_vertex_flat_gen hω h0 h1 one_ne_zero z
 
 /-- The hexagon's rotation `ω = ½ + (√3/2) i`: on the unit circle, not `1`, and `ω³ = −1`
 (so `ω⁶ = 1`). -/
