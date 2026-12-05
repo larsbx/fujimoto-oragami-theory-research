@@ -251,8 +251,14 @@ The basic pattern (p. 6) is two concentric regular n-gons with radius ratio r (O
 - **Shift law, every δ** (`pleat_width_gen`). Pleat k is a strip with |δ| · width = r · Im(δ̄(ω − 1)), independent of k; the folded state depends on θ and β only. For pleats perpendicular to the outer edges, with the inner polygon turned by e^{iφ}, δ = −i(ω − 1)e^{−iφ}, so δ̄(ω − 1) = i e^{iφ} |ω − 1|²: β = π/2 + φ and width = r |ω − 1| cos φ (`perpendicular_pleat`).
 - **Fujimoto's ずれ hexagon (p. 14) has the basic vertex** (`zure_radial`). In Fig. 1 the inner hexagon is pointy-top inside the flat-top outer one: turned by φ = π/6 = θ, its vertices facing the outer edge midpoints. With u² = ω, the perpendicular pleat direction is δ = −i(ω − 1)ū = 2 Im u > 0: radial, i.e. δ = 1 and β = π/2 + θ, the basic vertex. Width r |ω − 1| cos θ = r sin 2θ, the basic width. So the ずれ turns the outer polygon, not the vertex: the pleats meet the boundary at edge midpoints instead of corners. For the hexagon β = π/2 + θ = π − 2θ, the boundary where orders B and C meet and creases c, a share a folded position.
 
+- **Gluing around the centre** (`TwistGluing.lean`). Neighbouring inner vertices share the inner edge B_kB_{k+1}: it is crease b at B_k and crease c at B_{k+1}, so a global state needs c(B_{k+1}) = b(B_k). The classification fixes (b, c) per order: A, B have b = c; C, D have b ≠ c.
+  - For 2θ < β < π − 2θ only A, B occur: every inner-polygon edge has the same type (`edges_uniform`).
+  - For π − 2θ < β < 2θ only C, D occur: the edge types alternate (`edges_alternate`).
+  - **The vertices glue around an n-cycle iff not (π − 2θ < β < 2θ and n odd)** (`twist_gluable_iff`): uniform A, uniform B, or alternating C/C′ glue otherwise.
+  - **Triangle-twist obstruction** (`triangle_twist_obstruction`). For n = 3 the alternating range is π/3 < β < 2π/3, so such triangle twists cannot fold flat (e.g. pleats perpendicular to the inner edges, β = π/2). There the inner triangle is the smallest sector at each vertex, so its two edges there must differ, and a triangle has an odd number of edges. For n ≥ 4 the range is empty and every β glues (`twist_gluable_of_le`). The enumeration (`twist_layer_orders.py`) agrees: only n = 3, β ∈ (60°, 120°) fails.
+
 **Open:**
-- **D1″. Global layer order.** Combine the local folded states at all n inner vertices, plus the boundary vertices D_k and A_k, into one consistent layer order for the whole twist. Each inner vertex now has a known menu (A–D); the question is which choices glue along the pleats.
+- **D1‴. Non-local overlaps.** Gluing settles every constraint between faces that meet at an inner vertex. A full global layer order must also order faces that overlap in the folded state without sharing a vertex (e.g. pleat k and pleat k + 2 for large r), plus the boundary vertices D_k, A_k. Next step: compute the folded images of all 2n + 1 faces and check the taco/tortilla constraints for the uniform-A twist.
 - **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with matching pleats.
 
 ### E. Infrastructure
