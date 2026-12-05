@@ -110,7 +110,9 @@ No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quo
 - `twist_vertex_flat_gen`: Kawasaki for every pleat direction δ, covering Fujimoto's ずれ (shifted) twists.
 - `twist_folded_state` (`TwistFolding.lean`): a valid layer order at every inner vertex, for every n ≥ 3.
 - `flat_A_iff`, `flat_B_iff`, `flat_C_iff`, `twist_flat_every_pleat`: three layer orders, each valid on an exact range of the pleat angle β; together they fold every n and every β.
-- `flat_maekawa`: every valid folded state of a twist vertex (all 24 layer orders checked) has #M − #V = ±2.
+- `flat_classification`: a twist vertex folds flat iff its layer order is one of four orders (or their reversals) on that order's range of β; all 24 orders checked.
+- `flat_maekawa`: hence every valid folded state has #M − #V = ±2.
+- `zure_radial`: Fujimoto's ずれ hexagon (p. 14) has the basic vertex; the shift turns the outer polygon, not the pleats.
 - `twist_mv`: the resulting mountain/valley assignment satisfies Maekawa, #M − #V = 2.
 - `pleat_width`, `pleat_width_gen`, `perpendicular_pleat`: the shift law. Pleats are parallel strips of width proportional to r (r · sin(2π/n) in the basic pattern, r |ω − 1| cos φ for pleats perpendicular to the outer edges), and the folded state does not depend on r.
 
