@@ -16,3 +16,12 @@ public import FujimotoOrigami.StripMethods
 public import FujimotoOrigami.Twist
 public import FujimotoOrigami.TwistFolding
 public import FujimotoOrigami.TwistGluing
+public import FujimotoOrigami.TwistTessellation
+public import FujimotoOrigami.SpectreHexagon
+public import FujimotoOrigami.SpectrePleatClosure
+public import FujimotoOrigami.SpectreBalancedPorts
+public import FujimotoOrigami.SpectreSeam
+public import FujimotoOrigami.SpectreCorner
+public import FujimotoOrigami.SpectreTransport
+public import FujimotoOrigami.SpectreCollar
+public import FujimotoOrigami.SpectreIntercell

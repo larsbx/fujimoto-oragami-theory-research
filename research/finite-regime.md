@@ -259,7 +259,7 @@ The basic pattern (p. 6) is two concentric regular n-gons with radius ratio r (O
 
 **Open:**
 - **D1‴. Non-local overlaps.** Gluing settles every constraint between faces that meet at an inner vertex. A full global layer order must also order faces that overlap in the folded state without sharing a vertex (e.g. pleat k and pleat k + 2 for large r), plus the boundary vertices D_k, A_k. Next step: compute the folded images of all 2n + 1 faces and check the taco/tortilla constraints for the uniform-A twist.
-- **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with matching pleats.
+- **D3. Tessellation.** The [Spectre–Fujimoto extension](spectre-fujimoto.md) excludes the original single-port parallelogram topology and proves the abstract matching/period transfer. [D3.3b/D3.4](spectre-junctions.md) realizes the local ribbon/star geometry, finds the four-port transport obstruction, proves a neutral seven-port replacement, and independently checks local junctions and closed single-cell collar stacks. The symbolic tripod theorem excludes whole vertex layer blocks on a legal Γ–Θ(1) pair, even without monotone band ranks. Sector-interleaved or overlap-dependent intercell layering, filling the collar interiors, and complete-sheet foldability remain open. The D1‴ obligation above is not discharged by these results.
 
 ### E. Infrastructure
 
