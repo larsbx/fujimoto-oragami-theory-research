@@ -21,6 +21,8 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/LineMethodDegrees.lean` | The same errors bounded in degrees |
 | `FujimotoOrigami/RectangleMethods.lean` | Polygons from rectangles (pp. 48–51) and the nonagon from a square (p. 44) |
 | `FujimotoOrigami/StripMethods.lean` | The strip-edge pentagon (p. 48) and the strip hexagon (p. 49) |
+| `FujimotoOrigami/Twist.lean` | The basic twist pattern (pp. 6–9): parallelogram pleats, local flat-foldability for every n and ratio, the exact ⅓ construction |
+| `FujimotoOrigami/TwistFolding.lean` | The twist folded flat: a valid layer order at every inner vertex, Maekawa, and the shift law |
 | `research/scripts/mixed_cost_check.py` | Exhaustive check of the mixed-cost conjecture |
 | `research/finite-regime.md` | Research scaffold: the approximations compared after finitely many folds, with open obligations |
 | `lab/fold-lab.html` | Standalone interactive page: division methods, convergent method, fold chain, side-division angles |
@@ -101,6 +103,14 @@ No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quo
 - `edge_pentagon_D`, `edge_pentagon_F`, `edge_pentagon_angle` (`StripMethods.lean`): the strip-edge pentagon's angle is arctan(1/√2) ≈ 35.26°, under 36°.
 - `strip_hexagon`: the strip hexagon on p. 49 is a row of exact equilateral triangles.
 
+**13. Twist patterns** (`Twist.lean`).
+- `twist_parallelogram`: in the concentric twist pattern every pleat is a parallelogram.
+- `twist_vertex_flat`, `hexagon_twist_flat`: every inner vertex satisfies Kawasaki's condition, for every n ≥ 3 and every ratio OB : OA. Reflecting in the four creases in order is the identity.
+- `third_pattern`: the ⅓ pattern is constructed exactly (p. 9).
+- `twist_folded_state`, `twist_no_interleave` (`TwistFolding.lean`): a valid layer order at every inner vertex, for every n ≥ 3.
+- `twist_mv`: the resulting mountain/valley assignment satisfies Maekawa, #M − #V = 2.
+- `pleat_width`: the shift law. Pleats have width r · sin(2π/n), and the folded state does not depend on r.
+
 ## Reading of the source
 
 - **Fifths, convergent method:** "fold in half" is read as halving the flap onto B₁. This is the only reading whose limit is 1/5.
@@ -116,7 +126,7 @@ Every construction in the foundations chapters is formalized. One conjecture rem
 - Equality is proved when q has at most two 1 bits.
 - Exhaustive search confirms it for every q ≤ 1024.
 
-`research/finite-regime.md` §6 derives the next questions: worst-case and general fraction costs, folding under a budget, other Möbius folds, the twist patterns themselves, and rebasing on Mathlib's Euclidean geometry.
+`research/finite-regime.md` §6 derives the next questions. Local flat-foldability, Maekawa and the shift law for the basic twist pattern are now proved (§6 D). The global layer order, the shifted (ずれ) variants and tessellation remain open. It covers worst-case and general fraction costs, folding under a budget, other Möbius folds, the twist patterns themselves, and rebasing on Mathlib's Euclidean geometry.
 
 ## Build
 

@@ -210,13 +210,35 @@ Each question below follows from a result above. Each lists the evidence so far 
 - *Question:* which quadratic irrationals are attracting fixed points of fold chains, as the golden section is for φ?
 - *Target:* a classification analogous to `odd_denominator_complete`.
 
-### D. The twist folds themselves
+### D. The twist folds themselves (`Twist.lean`)
 
-The booklet's main subject, the twist patterns of pp. 1–38, is not yet formalized.
-- **D1. Flat-foldability.** Formalize a crease pattern as a planar graph with vertex angles. Prove that Fujimoto's hexagonal twists satisfy Kawasaki's theorem (alternating angle sums equal π) and Maekawa's theorem (mountain − valley = ±2) at every vertex, for every shift parameter.
-- **D2. Shift law.** Relate the shift ratio (OB : OA, and the ½, ⅓, ¼ and ⅜ shifts) to the rotation and size of the central polygon.
-  - *Question:* are the shifts Fujimoto uses exactly those his division methods produce in a few steps?
-- **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with their pleats matching.
+The basic pattern (p. 6) is two concentric regular n-gons with radius ratio r (OB : OA). It has radial pleats B_kA_k and pleats B_kD_{k−1}, where D_k marks the outer edge at the same fraction r.
+
+**Proved:**
+- Every pleat is a parallelogram, for every r (`twist_parallelogram`).
+- **Local flat-foldability (Kawasaki):** at every inner vertex, reflecting in the four creases in cyclic order returns every point to itself. This holds for every n ≥ 3 and every ratio r, since the crease directions are 1, ω − 1, ω̄ − 1 and ω̄ with |ω| = 1 (`twist_vertex_flat`, `twist_directions_scale`). For the hexagon the sector angles are 120°, 120°, 60°, 60° (`hexagon_twist_flat`).
+  - This explains why Fujimoto's ½, ⅓ and ¼ patterns all fold: the ratio never enters the vertex condition.
+- The ⅓ pattern's construction on p. 9 is exact: IE : Iア = 1 : 3 (`third_pattern`).
+
+**Folded state, Maekawa and the shift law** (`TwistFolding.lean`):
+- **Model.** A vertex is folded flat by laying its sectors alternately face up and face down along a line of directions. A layer order is valid when no crease passes through a layer covering its folded position. This is the standard cross-section model of a single flat-folded vertex.
+- **Valid folded state for every n ≥ 3** (`twist_folded_state`). At an inner vertex the sectors are, in order:
+  - the pleat parallelogram, π/2 + π/n;
+  - the inner polygon, π − 2π/n;
+  - the next pleat, π/2 − π/n;
+  - the triangle, 2π/n.
+
+  Stacking them inner polygon, next pleat, triangle, pleat (bottom to top) is a valid layer order. For the hexagon two creases share a folded position, and their layer pairs do not interleave (`twist_no_interleave`).
+- **Mountain/valley and Maekawa** (`twist_mv`). The layer order forces the radial pleat and both inner-polygon edges to be mountains and the other pleat a valley. So #M − #V = 2; the mirror twist has the opposite chirality and gives −2.
+- **Shift law** (`pleat_width`, with `twist_directions_scale`).
+  - Every pleat is a strip of width r · sin(2π/n).
+  - The folded state above does not depend on r at all.
+  - So the ratio OB : OA only scales the centre polygon (radius r) and the pleat width. The folded geometry, including the rotation of the centre, is the same for ½, ⅓, ¼ and every other ratio.
+
+**Open:**
+- **D1″. Global layer order.** Combine the local folded states at all n inner vertices, plus the boundary vertices D_k and A_k, into one consistent layer order for the whole twist.
+- **D2′. The ずれ (shifted) variants.** Fujimoto's "⅓ ずれ" patterns displace the inner polygon. Decode these and extend the shift law to them.
+- **D3. Tessellation.** Find the condition on neighbouring shifts under which twists tile periodically, with matching pleats.
 
 ### E. Infrastructure
 

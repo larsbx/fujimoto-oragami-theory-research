@@ -13,3 +13,5 @@ public import FujimotoOrigami.LineMethodSigns
 public import FujimotoOrigami.LineMethodDegrees
 public import FujimotoOrigami.RectangleMethods
 public import FujimotoOrigami.StripMethods
+public import FujimotoOrigami.Twist
+public import FujimotoOrigami.TwistFolding
