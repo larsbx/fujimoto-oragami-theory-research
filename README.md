@@ -38,6 +38,8 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `research/spectre-junctions.md` | D3.3b/D3.4 exact neutral-port junctions, closed collar witnesses and intercell obstruction |
 | `research/finite-regime.md` | Research scaffold: the approximations compared after finitely many folds, with open obligations |
 | `lab/fold-lab.html` | Standalone interactive page: division methods, convergent method, fold chain, side-division angles |
+| [`lab/mechanical-metamaterials.html`](lab/mechanical-metamaterials.html) | Offline 7-, 9-, 12-, 30-sided paper-motif sweep; printable layouts and local gluing witnesses (not whole-sheet fold certificates) |
+| [`research/mechanical-metamaterials/`](research/mechanical-metamaterials/) | Source-bound sweep, reproducible reference cases, matched coupon protocol and unresolved global overlap/motion/thickness obligations |
 
 No file uses `sorry`. The only axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
