@@ -42,7 +42,8 @@ jobs:
       - name: UI wiring and refusal/export replay
         run: node research/scripts/mechanical_metamaterials_ui_check.js
   browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.56 supports Ubuntu 24.04, not the rolling 26.04 runner.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
