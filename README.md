@@ -15,6 +15,8 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/ExactRegime.lean` | Division folds reach every rational exactly, in at most q − 1 constructions |
 | `FujimotoOrigami/ExactCost.lean` | Exact costs: division count = Σ partial quotients − 1; halving plus division costs Θ(log q) for 1/q |
 | `FujimotoOrigami/ManufacturingCalibration.lean` | Conditional affine/midpoint perturbation envelopes and matched fifths budgets |
+| `FujimotoOrigami/CalibrationBudget.lean` | Signed per-crease error profiles, unequal-allowance matched blocks, measurement uncertainty |
+| `FujimotoOrigami/CalibrationProfiles.lean` | Sharp normalized residual boxes, physical-unit trajectory certificates and fixed-distance width floor |
 | `FujimotoOrigami/ReferenceMarks.lean` | Source-bound mixed and paper-cost witnesses, legal division, rational certificates for real trajectories |
 | `FujimotoOrigami/AngleErrors.lean` | The side-division angle errors proved in ℝ with no trigonometric hypotheses |
 | `FujimotoOrigami/AngleDegrees.lean` | The same errors bounded in degrees |
@@ -37,6 +39,8 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/SpectreIntercell.lean` | Source-bound tripod obstruction to whole vertex layer blocks |
 | `research/scripts/mixed_cost_check.py` | Exhaustive check of the mixed-cost conjecture and ideal minimum-count witness reconstruction |
 | `research/scripts/calibration_selector.py` | Exact tolerance-aware bounded selector and Lean witness generation |
+| `research/scripts/calibration_profiles.py` | Nonuniform width-aware bounded Pareto selector and ordinary Lean replay |
+| `research/manufacturing-calibration-profiles.md` | Second calibration increment, dimension-aware selector and six-arm paper study |
 | `research/manufacturing-calibration.md` | Conditional calibration results, exact replay and unexecuted matched paper experiment |
 | `research/spectre-fujimoto.md` | Spectre source contract, obstructions, abstract interface, verification and remaining geometry obligations |
 | `research/spectre-junctions.md` | D3.3b/D3.4 exact neutral-port junctions, closed collar witnesses and intercell obstruction |

@@ -37,3 +37,38 @@ jobs:
         run: |
           set -o pipefail
           lake env lean research/scripts/calibration_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_axioms.lean
+      - name: Replay width-aware profiles and real physical certificates
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s research/scripts -p test_calibration_profiles.py -v
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          for case in fraction nominal; do
+            args=()
+            if [[ "$case" == nominal ]]; then args=(--target-kind nominal_distance --tolerance-mm 1.02); fi
+            python3 research/scripts/calibration_profiles.py "${args[@]}" --output "$tmp/$case.json" --lean-output "$tmp/$case.lean"
+            python3 research/scripts/check_calibration_profiles.py "$tmp/$case.json"
+            lake env lean "$tmp/$case.lean"
+          done
+          lake env lean research/scripts/calibration_profiles_controls.lean
+      - name: Audit nonuniform calibration theorem axioms
+        run: |
+          set -o pipefail
+          lake env lean research/scripts/calibration_profiles_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_profiles_axioms.lean
+  specimens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install specimen dependencies
+        run: python3 -m pip install reportlab==4.4.5 PyMuPDF==1.26.6
+      - name: Generate and replay both printable formats and blank observations
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          python3 research/scripts/calibration_profile_specimens.py --output-dir "$tmp"
+          python3 research/scripts/check_calibration_profile_specimens.py "$tmp"
+          python3 research/scripts/calibration_observations.py --plan "$tmp/fujimoto-calibration-profile-plan.json" --observations "$tmp/fujimoto-calibration-profile-measurements.csv" --output "$tmp/checked.csv"

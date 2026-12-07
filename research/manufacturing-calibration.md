@@ -93,3 +93,7 @@ Define signed error `d-tL_actual` (t=4/5 or t=1/2). Predeclare primary measureme
 | Validation | Printable coupons, dimension checks, blank randomized logs; pilot and holdout remain **unexecuted** |
 
 [ReferenceFinder](https://langorigami.com/article/referencefinder/) already searches general origami reference points/lines, with rank and ideal error. The narrower proposed contribution is explicit conditional residual/cost semantics, source-bound certificate soundness, and matched experimental validation. No claim of general novel search, empirical precision or priority. Remaining: physical residual calibration, width uncertainty, nonuniform selector errors, general shared-mark/angle synthesis, and a Lean optimality proof for the finite search.
+
+## Follow-up
+
+[Nonuniform profiles and uncertain width](manufacturing-calibration-profiles.md) generalizes the selector and matched budgets; it retains the exact-square, additive-residual and physical-validation boundaries.
