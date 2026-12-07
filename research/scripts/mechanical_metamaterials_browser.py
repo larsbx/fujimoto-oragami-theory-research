@@ -168,7 +168,9 @@ def pdf_check(data,pages,size,*,expected_print_pattern_width=None,expected_coupo
                     horizontal|=abs(dx-50*pt)<.6 and dy<.05
                     vertical|=abs(dy-50*pt)<.6 and dx<.05
             rect=path["rect"]
-            if rect.width>30*pt and rect.height>30*pt:
+            # Cut outlines are stroked; with print_background Chromium also emits the
+            # page's white background as a large filled path, which is not a cut shape.
+            if path.get("color") is not None and rect.width>30*pt and rect.height>30*pt:
                 cut_shapes.append(rect)
         assert horizontal and vertical,(size,horizontal,vertical)
         if expected_print_pattern_width:
