@@ -4,6 +4,8 @@
 **Status:** proposed research charter; no new theorem or empirical result is asserted here.  
 **Common verified source base:** [`3da6db737e53676e52354ee586f8a782b66d04ed`](https://github.com/larsbx/fujimoto-oragami-theory-research/commit/3da6db737e53676e52354ee586f8a782b66d04ed) (merged PR #8, December 5, 2026).
 
+**2026-12-07 increment:** [bounded-error reference marks](../manufacturing-calibration.md) develops conditional Lean bounds, exact interval selection and unexecuted paper specimens; claim boundaries below remain in force.
+
 ## Research foundation
 
 The exact division maps, mixed-cost bounds, midpoint normal form and side/rectangle construction error theorems in [finite-regime theory](../finite-regime.md) support reference marks and geometric templates with mathematical error certificates.

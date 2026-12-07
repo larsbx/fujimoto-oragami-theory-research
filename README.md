@@ -14,6 +14,8 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/MidpointFolds.lean` | Midpoint folds: normal form, completeness, optimality of binary cycles, rate/length trade-off |
 | `FujimotoOrigami/ExactRegime.lean` | Division folds reach every rational exactly, in at most q − 1 constructions |
 | `FujimotoOrigami/ExactCost.lean` | Exact costs: division count = Σ partial quotients − 1; halving plus division costs Θ(log q) for 1/q |
+| `FujimotoOrigami/ManufacturingCalibration.lean` | Conditional affine/midpoint perturbation envelopes and matched fifths budgets |
+| `FujimotoOrigami/ReferenceMarks.lean` | Source-bound mixed and paper-cost witnesses, legal division, rational certificates for real trajectories |
 | `FujimotoOrigami/AngleErrors.lean` | The side-division angle errors proved in ℝ with no trigonometric hypotheses |
 | `FujimotoOrigami/AngleDegrees.lean` | The same errors bounded in degrees |
 | `FujimotoOrigami/LineMethod.lean` | The 22.5°-line method (pp. 39–43) and the windmill questions (p. 4) |
@@ -33,7 +35,9 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/SpectreTransport.lean` | Closed-frame transport obstruction and neutral seven-port alphabet |
 | `FujimotoOrigami/SpectreCollar.lean` | Neutral three-arm layer/terminal interface |
 | `FujimotoOrigami/SpectreIntercell.lean` | Source-bound tripod obstruction to whole vertex layer blocks |
-| `research/scripts/mixed_cost_check.py` | Exhaustive check of the mixed-cost conjecture |
+| `research/scripts/mixed_cost_check.py` | Exhaustive check of the mixed-cost conjecture and ideal minimum-count witness reconstruction |
+| `research/scripts/calibration_selector.py` | Exact tolerance-aware bounded selector and Lean witness generation |
+| `research/manufacturing-calibration.md` | Conditional calibration results, exact replay and unexecuted matched paper experiment |
 | `research/spectre-fujimoto.md` | Spectre source contract, obstructions, abstract interface, verification and remaining geometry obligations |
 | `research/spectre-junctions.md` | D3.3b/D3.4 exact neutral-port junctions, closed collar witnesses and intercell obstruction |
 | `research/finite-regime.md` | Research scaffold: the approximations compared after finitely many folds, with open obligations |

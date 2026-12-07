@@ -19,3 +19,21 @@ jobs:
         run: |
           set -o pipefail
           lake env lean research/scripts/spectre_axioms.lean | python3 research/scripts/check_spectre_axioms.py
+      - name: Replay calibration bounds and exact reference certificates
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s research/scripts -p test_calibration.py -v
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          for case in default tight; do
+            args=()
+            if [[ "$case" == tight ]]; then args=(--count-budget 8 --tolerance-mm 0.35); fi
+            python3 research/scripts/calibration_selector.py "${args[@]}" --output "$tmp/$case.json" --lean-output "$tmp/$case.lean"
+            python3 research/scripts/check_calibration_certificate.py "$tmp/$case.json"
+            lake env lean "$tmp/$case.lean"
+          done
+          lake env lean research/scripts/calibration_controls.lean
+      - name: Audit calibration theorem axioms
+        run: |
+          set -o pipefail
+          lake env lean research/scripts/calibration_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_axioms.lean
