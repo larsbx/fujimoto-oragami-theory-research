@@ -1,0 +1,65 @@
+name: Mechanical metamaterials paper sweep
+
+on:
+  pull_request:
+    paths:
+      - 'lab/mechanical-metamaterials.html'
+      - 'research/mechanical-metamaterials/**'
+      - 'research/scripts/mechanical_metamaterials*'
+      - 'research/scripts/twist_layer_orders.py'
+      - 'FujimotoOrigami/Twist.lean'
+      - 'FujimotoOrigami/TwistFolding.lean'
+      - 'FujimotoOrigami/TwistGluing.lean'
+      - '.github/workflows/mechanical-metamaterials.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lab/mechanical-metamaterials.html'
+      - 'research/mechanical-metamaterials/**'
+      - 'research/scripts/mechanical_metamaterials*'
+      - 'research/scripts/twist_layer_orders.py'
+      - 'FujimotoOrigami/Twist.lean'
+      - 'FujimotoOrigami/TwistFolding.lean'
+      - 'FujimotoOrigami/TwistGluing.lean'
+      - '.github/workflows/mechanical-metamaterials.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source and independent geometry replay
+        run: python3 research/scripts/mechanical_metamaterials_check.py
+      - name: UI wiring and refusal/export replay
+        run: node research/scripts/mechanical_metamaterials_ui_check.js
+  browser:
+    # Playwright 1.56 supports Ubuntu 24.04, not the rolling 26.04 runner.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser and PDF verification dependencies
+        run: |
+          python3 -m pip install playwright==1.56.0 PyMuPDF==1.26.6 reportlab==4.4.5
+          python3 -m playwright install --with-deps chromium
+      - name: Browser interaction and print verification
+        run: python3 research/scripts/mechanical_metamaterials_browser.py
+      - name: Default printable reference sets
+        run: |
+          python3 research/scripts/mechanical_metamaterials_templates.py --paper Letter --output /tmp/coupons-letter.pdf
+          python3 research/scripts/mechanical_metamaterials_templates.py --paper A4 --output /tmp/coupons-a4.pdf

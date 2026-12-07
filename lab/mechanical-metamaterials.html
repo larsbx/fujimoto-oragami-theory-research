@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fujimoto paper-motif parameter lab</title>
+<style>
+:root{color-scheme:light;--ink:#18313d;--muted:#566d77;--paper:#f4f2eb;--card:#fff;--line:#d9e2e1;--accent:#136b74;--soft:#e7f2f1;--warn:#a15d18;--bad:#ac373b;--mount:#b24448;--valley:#245d95}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:#15343e;padding:27px max(20px,calc((100vw - 1340px)/2 + 20px));color:#fff}
+header .eyebrow{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:.14em;color:#a9d0d1}
+h1{margin:5px 0 8px;font-size:clamp(23px,3vw,36px);letter-spacing:-.045em;line-height:1.18}
+h2{font-size:19px;margin:0 0 9px;letter-spacing:-.025em}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px}
+header p{color:#d5e5e6;margin:0;max-width:840px}
+header .status{display:inline-block;border:1px solid #77989f;border-radius:30px;padding:4px 9px;margin-top:14px;color:#eef4f4;font-size:12px}
+main{max-width:1380px;margin:auto;padding:20px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--card);padding:18px;border:1px solid var(--line);border-radius:13px;min-width:0}
+.sidebar{display:grid;gap:17px}
+.controls{display:grid;gap:15px}
+.control label,.label{display:block;margin-bottom:5px;font-size:13px;font-weight:650}
+.control .line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+output{font:600 13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);white-space:nowrap}
+input,select,button{font:inherit;max-width:100%}
+input[type=range]{width:100%;accent-color:var(--accent);display:block;margin:5px 0;min-width:0}
+select{width:100%;padding:8px 9px;border:1px solid #b8cece;border-radius:7px;color:var(--ink);background:white}
+input[type=checkbox]{accent-color:var(--accent);margin-right:7px}
+button{border:1px solid #b5cece;background:white;color:var(--accent);border-radius:7px;padding:8px 10px;cursor:pointer;font-weight:650;font-size:13px;line-height:1.35;min-height:38px}
+button:hover:not(:disabled){background:var(--soft)}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#0e535a}
+button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c47b37;outline-offset:2px}
+small,.muted{color:var(--muted);font-size:12px}
+.divider{border-top:1px solid var(--line);padding-top:14px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{flex:1 1 130px}
+.content{display:grid;gap:18px;min-width:0}
+.heading-row{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.sweep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.motif{display:flex;flex-direction:column;text-align:left;gap:6px;width:100%;padding:11px;min-width:0;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.motif[aria-pressed=true]{border:2px solid var(--accent);padding:10px;background:#f2f9f8}
+.motif .top{display:flex;justify-content:space-between;align-items:baseline;gap:3px;flex-wrap:wrap}
+.motif strong{font-size:21px;line-height:1.2;letter-spacing:-.04em}
+.motif svg{width:100%;height:auto;display:block;aspect-ratio:1}
+.motif .metric{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;line-height:1.3;font-size:11px;border-radius:5px;padding:3px 6px;background:#f4edde;color:#8c5319;font-weight:650}
+.tag.ok{color:#11635e;background:#dff0e9}
+.tag.fail{color:#943135;background:#f8e2e3}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:9px 0 0;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend svg{width:30px;height:10px}
+.focus-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:17px;align-items:start;margin-top:12px}
+.canvas-area{background:#fafaf7;border:1px solid var(--line);border-radius:9px;padding:10px}
+#focus-drawing svg{display:block;width:100%;height:auto;max-height:510px;aspect-ratio:1}
+.view-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.view-switch select{width:auto;max-width:100%;font-size:13px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.metric-box{background:#f3f7f6;border-radius:8px;padding:9px;min-width:0}
+.metric-box .value{font-size:17px;font-weight:720;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:3px}
+.metric-box .name{color:var(--muted);font-size:11px;font-weight:600}
+.note{border-left:3px solid var(--warn);background:#fcf6e9;border-radius:5px;padding:9px 11px;color:#73471a;font-size:13px;margin:9px 0}
+.note.ok{border-left-color:var(--accent);background:#edf6f3;color:#205852}
+.note.fail{border-left-color:var(--bad);color:#943135;background:#fceff0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12px}
+th,td{text-align:left;padding:8px 7px;border-bottom:1px solid #e0e8e5;vertical-align:top}
+th{background:#f0f5f4;color:#3b5962;font-weight:650}
+td.pass{color:#11635e;font-weight:650}
+td.fail{color:#943135;font-weight:650}
+.legend .m{stroke:var(--mount)}
+.cut{stroke:#334750;stroke-width:.42;fill:none}
+.m{stroke:var(--mount);stroke-width:.43;stroke-dasharray:3.4 1.3 .7 1.3;fill:none}
+.v{stroke:var(--valley);stroke-width:.43;stroke-dasharray:1.25 1.5;fill:none}
+.u{stroke:#7d8a8a;stroke-width:.35;stroke-dasharray:1 1;fill:none}
+.faceC{fill:#d4e8e5}.faceP{fill:#c2d9e2}.faceW{fill:#f0deb3}
+.proj{stroke:#7a9398;stroke-width:.25;fill-opacity:.25}
+.research{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.research article{padding:12px;border-radius:7px;background:#f1f5f4;font-size:13px}
+.research article strong{display:block;margin-bottom:4px}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+summary{cursor:pointer;font-weight:650;font-size:14px}
+details p,details ul,details ol{font-size:13px}
+code{font-size:.91em;overflow-wrap:anywhere}
+a{color:#115f78;text-decoration-thickness:1px;text-underline-offset:2px}
+#notice{min-height:32px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#notice.error{color:var(--bad)}
+#focus-drawing .svg-label{font-size:4px;fill:#28454d;font-weight:bold;paint-order:stroke;stroke:#fff;stroke-width:1px;stroke-linejoin:round}
+#focus-drawing .svg-small{font-size:3px;fill:#28454d;paint-order:stroke;stroke:#fff;stroke-width:.7px}
+#focus-drawing svg .crease,#sweep svg .crease{vector-effect:non-scaling-stroke;stroke-width:1.3;stroke-linecap:round}
+#sweep svg .crease.m,#focus-drawing svg .crease.m{stroke-dasharray:6 2.5 1.5 2.5}
+#sweep svg .crease.v,#focus-drawing svg .crease.v{stroke-dasharray:3 3}
+#sweep svg .cut,#focus-drawing svg .cut{vector-effect:non-scaling-stroke;stroke-width:1.3}
+#print-root{display:none}
+.print-page{color:#111;font-family:Arial,sans-serif;font-size:10pt}
+.print-page h2{font-size:16pt;margin:0 0 3mm}
+.print-page p{margin:0 0 2mm}
+.print-page .print-meta{font-size:9pt;line-height:1.35}
+.print-page .print-figure{display:flex;justify-content:center;align-items:center;gap:2mm;margin:3mm 0}
+.print-page .print-figure svg{flex:none;display:block}
+.print-page .coupon-pair{display:flex;justify-content:space-evenly;gap:5mm;flex-wrap:wrap;margin:4mm 0}
+.print-page .coupon-pair figure{margin:0;text-align:center}
+.print-page figcaption{font-size:9pt}
+.print-page .m,.print-page .v,.print-page .cut,.print-page .u{stroke:#111!important}
+.print-page .cut{stroke-width:.45}
+.print-page .m,.print-page .v{stroke-width:.32}
+.print-page .print-rule{display:flex;align-items:center;gap:5mm;min-width:0}.print-rule svg{flex:none}
+@media(max-width:1050px){main{grid-template-columns:260px minmax(0,1fr)}.sweep{grid-template-columns:repeat(2,minmax(0,1fr))}.focus-layout{grid-template-columns:1fr}.research{grid-template-columns:1fr}}
+@media(max-width:715px){main{grid-template-columns:minmax(0,1fr);padding:11px;gap:11px}.panel{padding:13px}.sidebar,.content{gap:11px}header{padding:20px 15px}.sweep{gap:7px}.motif{padding:8px}.motif[aria-pressed=true]{padding:7px}.focus-layout{gap:12px}}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  *{print-color-adjust:economy}
+  body{background:white;margin:0}
+  header,main,noscript{display:none!important}
+  #print-root{display:block!important}
+  .print-page{break-after:page;page-break-after:always;break-inside:avoid}
+  .print-page:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+<style id="page-size">@page{size:A4 portrait;margin:10mm}</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Fujimoto research · mechanical metamaterials / 01</div>
+  <h1>Paper motif parameter lab</h1>
+  <p>Compare four polygonal twist geometries on the same desk-scale sheet. Local layer and edge witnesses are checked separately from finite crease geometry, projected overlaps, and physical behavior.</p>
+  <span class="status">Nonstructural paper research · no deployment or structural design</span>
+</header>
+<noscript><p>This offline prototype requires JavaScript. The source-bound method and experiment protocol are in the accompanying research note.</p></noscript>
+<main>
+  <aside class="sidebar">
+    <section class="panel controls" aria-label="Shared sweep settings">
+      <div><h2>Shared parameters</h2><small>All four patterns use the same dimensions and ratio. Radial and boundary presets use each polygon's exact angle.</small></div>
+      <div class="control">
+        <div class="line"><label for="radius">Outer circumradius</label><output id="radius-out" for="radius">75 mm</output></div>
+        <input id="radius" type="range" min="25" max="85" step="1" value="75">
+        <small>Radius, not diameter; limited to printable small sheets.</small>
+      </div>
+      <div class="control">
+        <label for="ratio-mode">Twist ratio r = OB / OA</label>
+        <select id="ratio-mode"><option value="quarter">1/4</option><option value="third" selected>1/3</option><option value="half">1/2</option><option value="custom">Custom (exact %)</option></select>
+        <div class="line" style="margin-top:8px"><label for="ratio">Custom ratio</label><output id="ratio-out" for="ratio">1/3</output></div>
+        <input id="ratio" type="range" min="0" max="100" value="33" step="1" disabled>
+        <small>0 and 1 are retained as degenerate controls; neither is printable.</small>
+      </div>
+      <div class="control divider">
+        <label for="direction">Pleat direction (sector β)</label>
+        <select id="direction">
+          <option value="radial">Basic radial: β = π/2 + π/n</option>
+          <option value="normal">Normal to inner edge: β = π/2</option>
+          <option value="low">Exact lower boundary: β = 2π/n</option>
+          <option value="high">Exact upper boundary: β = π − 2π/n</option>
+          <option value="custom">Custom sector angle</option>
+        </select>
+        <div class="line" style="margin-top:8px"><label for="beta">Custom β</label><output id="beta-out" for="beta">By n</output></div>
+        <input id="beta" type="range" min="0" max="1800" value="900" step="1" disabled aria-label="Custom beta in tenths of degrees">
+        <small>Direction relative to local radial ray α = 90° + 180°/n − β. Only 0 &lt; β &lt; π admits the positive-sector theorem.</small>
+      </div>
+      <div class="control">
+        <label for="hand">Planar handedness</label>
+        <select id="hand"><option value="ccw">Reference (CCW indexing)</option><option value="cw">Mirror (CW indexing)</option></select>
+        <small>Coordinate reflection; M/V reversal is a separate choice.</small>
+      </div>
+      <div class="control">
+        <label for="policy">Local witness policy</label>
+        <select id="policy">
+          <option value="auto">Automatic (source proof)</option><option value="A">Uniform A</option><option value="B">Uniform B</option><option value="C">Alternating C / C′</option><option value="D">Alternating D / D′</option>
+        </select>
+        <label style="margin-top:8px"><input id="reverse" type="checkbox">Reverse all local layers (paper side)</label>
+        <small>An invalid selected witness does not disprove existence of another witness.</small>
+      </div>
+      <button id="reset">Reset all settings</button>
+    </section>
+    <section class="panel" aria-label="Template and data export">
+      <h2>Print &amp; export</h2>
+      <label class="label" for="paper">Paper size</label>
+      <select id="paper"><option value="A4">A4 · 210 × 297 mm</option><option value="Letter">US Letter · 8.5 × 11 in</option></select>
+      <p class="muted" style="margin-top:8px">Print at actual size / 100%; turn off fit-to-page and browser headers/footers. Check both 50 mm scale bars before using.</p>
+      <div class="actions">
+        <button id="print-active" class="primary">Print selected motif</button>
+        <button id="print-all">Print all 4 motifs</button>
+        <button id="print-coupons">Print matched vertex pairs</button>
+        <button id="svg-export">Save selected SVG</button>
+        <button id="json-export">Save case records (JSON)</button>
+        <button id="csv-export">Export 96-case grid (CSV)</button>
+        <button id="log-export">Blank experiment log (CSV)</button>
+      </div>
+      <p id="notice" role="status" aria-live="polite" style="margin-top:10px"></p>
+      <small>Uncut patterns are exploratory layout worksheets. Isolated vertex pairs are the positive local, zero-thickness model coupons; no real folding path is promised.</small>
+    </section>
+  </aside>
+  <div class="content">
+    <section class="panel" aria-labelledby="compare-title">
+      <div class="heading-row"><h2 id="compare-title">Four matched motifs</h2><small id="shared-label"></small></div>
+      <div class="sweep" id="sweep" aria-label="Choose a polygon"></div>
+      <div class="legend">
+        <span><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5H30" stroke="#b24448" stroke-width="2" stroke-dasharray="7 3 1 3"/></svg> Mountain</span>
+        <span><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5H30" stroke="#245d95" stroke-width="2" stroke-dasharray="3 3"/></svg> Valley</span>
+        <span><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M0 5H30" stroke="#334750" stroke-width="2"/></svg> Cut boundary</span>
+        <span>Fill: centre / pleat strip / wedge</span>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="focus-title">
+      <div class="heading-row">
+        <h2 id="focus-title">7-sided specimen</h2>
+        <div class="view-switch"><label for="view" class="muted">View</label><select id="view"><option value="crease">Flat crease layout</option><option value="projection">Candidate reflected projection</option><option value="vertex">Isolated local vertex</option></select></div>
+      </div>
+      <div class="focus-layout">
+        <div class="canvas-area">
+          <div id="focus-drawing"></div>
+          <p id="focus-caption" class="muted"></p>
+        </div>
+        <div>
+          <div class="metrics" id="metrics"></div>
+          <div id="local-result"></div>
+          <details open><summary>Valid local orders at β</summary><div class="table-wrap" id="order-table"></div><p class="muted">Tuple ranks (T₁ pleat k, T₂ centre, T₃ pleat k−1, T₄ wedge), 1 = bottom. M/V in b,c,d,a order. This is not a global face ranking.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="heading-row"><h2>Geometry and local certificate checks</h2><small>Exact sector comparisons · floating-point coordinates</small></div>
+      <div class="table-wrap"><table id="comparison-table"></table></div>
+      <div class="note">Reflected projections use face-by-face plane isometries. Their canonical x/y bounds (before page rotation/reflection) and nonincident positive-area overlap counts are numerical diagnostics only. Overlap is not itself a proof of collision or a layer-order obstruction.</div>
+      <div id="boundary-controls"></div>
+    </section>
+    <section class="panel">
+      <h2>Unresolved before any material claim</h2>
+      <div class="research">
+        <article><strong>Non-local overlap</strong>Global layer consistency and taco/tortilla constraints on nonincident faces remain open, including outer boundary behavior.</article>
+        <article><strong>Motion</strong>No collision-free rigid or flexible motion, continuous fold path, stiffness, fatigue, force response or bistability has been established.</article>
+        <article><strong>Thickness</strong>Paper thickness, crease radii and accumulated layer thickness may obstruct a real specimen. All geometric checks here are for zero-thickness faces.</article>
+      </div>
+      <details open>
+        <summary>Matched paper-coupon protocol</summary>
+        <ol>
+          <li>Start with the isolated 28 mm-radius vertex pairs: four polygon counts × radial/reference vs normal-to-inner-edge × three independently cut replicas = 24 coupons. Each page contains one matched pair; print three copies. In a pair use the same stock, printed-face orientation, grain orientation and crease preparation. Use automatic local witnesses; record any differing M/V assignment.</li>
+          <li>Check both 50 mm rulers; reject a sheet if either differs by more than 0.5 mm. Record thickness (prefer a measured stack divided by sheet count), ruler resolution, caliper resolution, and material lot. Carefully cut only the outline and prepare the marked creases; do not force a fold.</li>
+          <li>In randomized pair order, record a photograph on a ruled background and whether a gentle local placement was feasible, any interference, crease damage, or visible gap. Stop immediately at tearing, binding or unexpected resistance. Repeat at most three gentle attempts per coupon; attempts are not independent samples.</li>
+          <li>For the uncut layout study, hold R, paper and handedness fixed. Compare r = 1/4, 1/3, 1/2 and the two directions with matched reference sheets. Measure perpendicular pleat width on three indexed strips; report measured versus predicted millimetres and uncertainty. Uncut worksheets are not certified global fold demonstrations; do not force them flat.</li>
+          <li>Log raw readings, exclusions and uncertainty; summarize matched differences by n and ratio separately. Local vertex coupons do not test the ratio because their sector angles do not depend on r. No load tests or yurt-scale extrapolation.</li>
+        </ol>
+        <p class="muted">The radial reference is a regular cyclic motif, not a periodic tessellation. A matched periodic/aperiodic material array remains a later separate experiment.</p>
+      </details>
+      <details>
+        <summary>Source binding and numerical boundaries</summary>
+        <p>Source commit <code>2f47524761690734dd79b6ef772ffda0ec871128</code> (charter integration). The browser implements rational comparisons of β/π and θ/π, the specific source layer tuples, and all cyclic shared-edge checks. It does not run Lean in the browser. Coordinate and intersection evidence is numerical, never an exact proof of a whole-sheet embedding.</p>
+        <ul id="source-links"></ul>
+        <p>For the radial case the layout is exactly the source construction Aₖ = ωᵏ, Bₖ = rωᵏ, Dₖ = Aₖ + r(Aₖ₊₁−Aₖ). For other directions, parallel rays from successive B vertices are clipped to the unchanged regular outer polygon. The clipped outer faces need not be parallelograms. The exact direction specification is δ = exp(iπ(1/2+1/n−β/π)).</p>
+        <p>Source theorem names: <code>twist_directions_scale</code>, <code>twist_vertex_flat_gen</code>, <code>pleat_width_gen</code>, <code>pleat_width</code>, <code>flat_classification</code>, <code>creaseMV_T</code>, <code>twist_gluable_iff</code>, <code>twist_gluable_of_le</code>. Zero-thickness projection bounds are not certified footprints.</p>
+      </details>
+    </section>
+  </div>
+</main>
+<div id="print-root"></div>
+<script id="motif-core">
+"use strict";
+const Motif = (() => {
+  const counts = [7,9,12,30], base = "2f47524761690734dd79b6ef772ffda0ec871128";
+  const blobs = {
+    "research/directions/mechanical-metamaterials.md":"76aa29c156d3593e95a9bd87304f41d6f6f30c39",
+    "research/finite-regime.md":"dc635152fe206f014102ccc74394b9271f2ede82",
+    "FujimotoOrigami/Twist.lean":"0589249b54d894f3e5a5bda58bee57572aa86459",
+    "FujimotoOrigami/TwistFolding.lean":"355dc0c4c81083f383a0aa12b36a97d85631408b",
+    "FujimotoOrigami/TwistGluing.lean":"e92ccfae621b69472ac89b75e38df903d1a1615d",
+    "research/scripts/twist_layer_orders.py":"06b187ec04893503f05bbfa2d211d911741158d0"
+  };
+  const source = {commit:base,blobs,theorems:["twist_parallelogram","twist_directions_scale","twist_vertex_flat_gen","pleat_width_gen","pleat_width","flat_classification","creaseMV_T","twist_gluable_iff","twist_gluable_of_le"]};
+  const q = (n,d=1) => {
+    if (!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d===0) throw Error("Unsupported rational");
+    if (d<0){n=-n;d=-d}
+    let a=Math.abs(n),b=d;while(b){const c=a%b;a=b;b=c}
+    return [n/a,d/a];
+  };
+  const num = a=>a[0]/a[1], cmp=(a,b)=>Math.sign(a[0]*b[1]-b[0]*a[1]);
+  const subQ=(a,b)=>q(a[0]*b[1]-b[0]*a[1],a[1]*b[1]);
+  const addQ=(a,b)=>q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+  const frac=a=>a[1]===1?String(a[0]):a.join("/");
+  const betaFor=(n,mode,tenths=900)=>({radial:()=>q(n+2,2*n),normal:()=>q(1,2),low:()=>q(2,n),high:()=>q(n-2,n),custom:()=>q(tenths,1800)})[mode]();
+  const ranks={A:[4,1,2,3],B:[2,1,4,3],C:[1,2,3,4],D:[3,2,1,4]};
+  const mv=l=>[l[1]<l[0],l[1]<l[2],l[3]<l[2],l[3]<l[0]].map(b=>b?"M":"V").join("");
+  const flip=l=>l.map(x=>5-x);
+  const positive=b=>cmp(b,q(0))>0&&cmp(b,q(1))<0;
+  const validN=n=>Number.isInteger(n)&&n>=3&&n<=60;
+  function orders(n,b) {
+    if(!validN(n)||!positive(b))return [];
+    const lo=q(2,n),hi=q(n-2,n);
+    const flags={A:cmp(b,lo)>=0,B:cmp(b,hi)<=0,C:cmp(b,hi)>=0,D:cmp(b,lo)<=0};
+    return Object.keys(ranks).filter(x=>flags[x]).flatMap(x=>[
+      {name:x,ranks:[...ranks[x]],mv:mv(ranks[x])},
+      {name:x+"′",ranks:flip(ranks[x]),mv:mv(flip(ranks[x]))}
+    ]);
+  }
+  const equal=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+  function validateWitness(n,b,ls) {
+    const available=orders(n,b);
+    if(!available.length||!Array.isArray(ls)||ls.length!==n)return {ok:false,vertices:0,edges:0};
+    let vertices=0,edges=0;
+    for(let k=0;k<n;k++){
+      if(!Array.isArray(ls[k])||ls[k].length!==4||!Array.isArray(ls[(k+1)%n])||ls[(k+1)%n].length!==4)continue;
+      if(available.some(o=>equal(o.ranks,ls[k])))vertices++;
+      if(mv(ls[k])[0]===mv(ls[(k+1)%n])[1])edges++;
+    }
+    return {ok:vertices===n&&edges===n,vertices,edges};
+  }
+  function gluing(n,b,policy="auto",reverse=false){
+    const available=orders(n,b);
+    if(!available.length)return {theorem:"outside positive-sector domain",exists:null,available,policy,cycle:[],check:{ok:false,vertices:0,edges:0},reason:"Invalid n or β; 0 < β/π < 1 required."};
+    const lo=q(2,n),hi=q(n-2,n);
+    const exists=!(cmp(hi,b)<0&&cmp(b,lo)<0&&n%2===1);
+    const name=policy==="auto"?(cmp(b,lo)>=0?"A":cmp(b,hi)<=0?"B":"C"):policy;
+    const alt=name==="C"||name==="D";
+    const cycle=ranks[name]?Array.from({length:n},(_,k)=>{
+      const reversed=Boolean(reverse)!==Boolean(alt&&k%2);
+      const l=reversed?flip(ranks[name]):[...ranks[name]];
+      return {name:name+(reversed?"′":""),ranks:l,mv:mv(l)};
+    }):[];
+    const check=validateWitness(n,b,cycle.map(x=>x.ranks));
+    let reason=check.ok?"All positive-sector orders and all cyclic b/c edge matches pass.":!exists?"Odd alternating-cycle obstruction (source theorem).":"Selected witness does not satisfy all vertex orders or shared edges; another witness may exist.";
+    const theorem=n>=4?"twist_gluable_of_le":"twist_gluable_iff";
+    const Q=subQ(addQ(b,lo),q(1));
+    const common=subQ(cmp(b,lo)<0?b:lo,cmp(Q,q(0))>0?Q:q(0));
+    return {theorem,exists,available,policy,cycle,check,reason,localConcurrentLayers:cmp(common,q(0))>0?4:null,localCommonAnglePi:common};
+  }
+  const EPS=1e-10, AREA_EPS=1e-9, TAU=2*Math.PI;
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,t)=>[a[0]*t,a[1]*t];
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0],norm=a=>Math.hypot(...a),dist=(a,b)=>norm(sub(a,b));
+  const unit=a=>[Math.cos(a),Math.sin(a)],mod=(x,m)=>((x%m)+m)%m;
+  const area=p=>p.length<3?0:p.reduce((s,a,i)=>s+cross(a,p[(i+1)%p.length]),0)/2;
+  const ccw=p=>area(p)>=0?p:[...p].reverse();
+  function rayExit(start,d,A,normal,h) {
+    let t=Infinity,edge=-1;
+    for(let j=0;j<A.length;j++){
+      const v=dot(normal[j],d);
+      if(v>EPS){const s=(h-dot(normal[j],start))/v;if(s<t){t=s;edge=j}}
+    }
+    if(edge<0||!Number.isFinite(t)||t<=EPS)throw Error("Ray has no positive boundary exit");
+    const p=add(start,mul(d,t)),a=A[edge],z=sub(A[(edge+1)%A.length],a);
+    const f=dot(sub(p,a),z)/dot(z,z);
+    if(f<-EPS*10||f>1+EPS*10)throw Error("Ray endpoint outside chosen edge");
+    if(f<EPS)return {p:[...a],param:edge,t};
+    if(f>1-EPS){const j=(edge+1)%A.length;return {p:[...A[j]],param:j,t};}
+    return {p,param:edge+f,t};
+  }
+  function arc(a,b,A){
+    const n=A.length,delta=mod(b.param-a.param,n);
+    if(delta<=EPS||n-delta<=EPS)throw Error("Coincident boundary exits");
+    const end=a.param+delta,points=[a.p];
+    for(let j=Math.floor(a.param)+1;j<end-EPS;j++)points.push(A[mod(j,n)]);
+    points.push(b.p);
+    return {points,delta};
+  }
+  function convex(p){
+    return p.length>=3&&area(p)>EPS&&p.every((a,i)=>cross(sub(p[(i+1)%p.length],a),sub(p[(i+2)%p.length],p[(i+1)%p.length]))>=-EPS*10);
+  }
+  function overlap(p,q0){
+    let out=ccw(p);
+    const q=ccw(q0);
+    for(let j=0;j<q.length&&out.length;j++){
+      const a=q[j],v=sub(q[(j+1)%q.length],a),next=[];
+      for(let k=0;k<out.length;k++){
+        const x=out[k],y=out[(k+1)%out.length],dx=cross(v,sub(x,a)),dy=cross(v,sub(y,a)),ix=dx>=-EPS,iy=dy>=-EPS;
+        if(ix)next.push(x);
+        if(ix!==iy&&Math.abs(dx-dy)>EPS*EPS)next.push(add(x,mul(sub(y,x),Math.max(0,Math.min(1,dx/(dx-dy))))));
+      }
+      out=next;
+    }
+    return Math.abs(area(out));
+  }
+  function segmentConflict(a,b,c,d){
+    const shared=dist(a,c)<EPS||dist(a,d)<EPS||dist(b,c)<EPS||dist(b,d)<EPS;
+    const u=sub(b,a),v=sub(d,c),z=sub(c,a),den=cross(u,v);
+    if(Math.abs(den)>EPS){
+      const s=cross(z,v)/den,t=cross(z,u)/den;
+      return s>=-EPS&&s<=1+EPS&&t>=-EPS&&t<=1+EPS&&!shared;
+    }
+    if(Math.abs(cross(u,z))>EPS)return false;
+    const len=dot(u,u);
+    if(len<=EPS*EPS)return true;
+    const s=dot(z,u)/len,t=dot(sub(d,a),u)/len;
+    return Math.min(1,Math.max(s,t))-Math.max(0,Math.min(s,t))>EPS;
+  }
+  function reflection(a,b){
+    const v=sub(b,a),den=dot(v,v);
+    if(den<EPS*EPS)throw Error("Degenerate reflection line");
+    return p=>{const u=sub(p,a);return add(a,sub(mul(v,2*dot(u,v)/den),u));};
+  }
+  function projection(faces,B,C,E){
+    const n=B.length,inner=B.map((b,k)=>reflection(b,B[(k+1)%n])),maps=faces.map(f=>{
+      if(f.kind==="C")return p=>p;
+      if(f.kind==="P")return inner[f.k];
+      const k=f.k,j=mod(k-1,n),r=reflection(B[k],E[j].p);
+      return p=>inner[j](r(p));
+    });
+    const projected=faces.map((f,i)=>({...f,points:f.points.map(maps[i])}));
+    let seamResidual=0,areaResidual=0;
+    for(let k=0;k<n;k++){
+      const j=mod(k-1,n),a=reflection(B[k],C[k].p),d=reflection(B[k],E[j].p),w=p=>inner[j](d(p)),other=p=>inner[k](a(p));
+      for(const p of faces.find(f=>f.kind==="W"&&f.k===k).points)seamResidual=Math.max(seamResidual,dist(w(p),other(p)));
+      for(const p of [B[k],B[(k+1)%n]])seamResidual=Math.max(seamResidual,dist(inner[k](p),p));
+      seamResidual=Math.max(seamResidual,dist(w(C[k].p),inner[k](C[k].p)),dist(w(E[j].p),inner[j](E[j].p)));
+    }
+    projected.forEach((f,i)=>{areaResidual=Math.max(areaResidual,Math.abs(Math.abs(area(f.points))-Math.abs(area(faces[i].points))))});
+    const points=projected.flatMap(f=>f.points),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const bbox=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];
+    let count=0,totalArea=0;
+    const pairs=[];
+    for(let i=0;i<projected.length;i++)for(let j=i+1;j<projected.length;j++){
+      const a=projected[i],b=projected[j];
+      if(a.incident.some(k=>b.incident.includes(k)))continue;
+      const x=overlap(a.points,b.points);
+      if(x>AREA_EPS){count++;totalArea+=x;pairs.push([a.id,b.id,x]);}
+    }
+    return {ok:seamResidual<1e-8&&areaResidual<1e-8,faces:projected,bbox,seamResidual,areaResidual,nonincidentPairsAboveTolerance:count,nonincidentPairAreaSum:totalArea,pairs,globalLayerStatus:"unresolved",motionStatus:"unresolved",thicknessStatus:"unresolved"};
+  }
+  function geometry(n,r,b){
+    if(!validN(n)||!positive(r)||!positive(b))return {ok:false,reason:"Need 3 ≤ n ≤ 60, 0 < r < 1, 0 < β < π."};
+    const theta=Math.PI/n,alpha=Math.PI*(.5+1/n-num(b)),rho=num(r);
+    const A=Array.from({length:n},(_,k)=>unit(TAU*k/n)),B=A.map(a=>mul(a,rho)),D=A.map((_,k)=>unit(TAU*k/n+alpha));
+    const normal=A.map((_,k)=>unit(TAU*(k+.5)/n)),h=Math.cos(theta);
+    try{
+      const C=B.map((p,k)=>rayExit(p,D[k],A,normal,h));
+      const E=B.map((_,k)=>rayExit(B[(k+1)%n],D[k],A,normal,h));
+      const faces=[{id:"centre",kind:"C",k:-1,points:B,incident:B.map((_,k)=>k)}];
+      let winding=0;
+      for(let k=0;k<n;k++){
+        const j=(k+1)%n,first=arc(C[k],E[k],A),second=arc(E[k],C[j],A);
+        winding+=first.delta+second.delta;
+        faces.push({id:"P"+k,kind:"P",k,points:[B[k],...first.points,B[j]],incident:[k,j]});
+        faces.push({id:"W"+j,kind:"W",k:j,points:[B[j],...second.points],incident:[j]});
+      }
+      const lines=[];
+      for(let k=0;k<n;k++){
+        const j=(k+1)%n;
+        lines.push({id:"b"+k,a:B[k],b:B[j],vertex:k,crease:"b"},
+          {id:"a"+k,a:B[k],b:C[k].p,vertex:k,crease:"a"},
+          {id:"d"+j,a:B[j],b:E[k].p,vertex:j,crease:"d"});
+      }
+      let crossings=0;
+      for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++)
+        if(segmentConflict(lines[i].a,lines[i].b,lines[j].a,lines[j].b))crossings++;
+      const signedArea=faces.reduce((s,f)=>s+area(f.points),0),partitionAreaError=Math.abs(signedArea-area(A));
+      let layoutOverlaps=0;
+      for(let i=0;i<faces.length;i++)for(let j=i+1;j<faces.length;j++)
+        if(overlap(faces[i].points,faces[j].points)>AREA_EPS)layoutOverlaps++;
+      const width=rho*2*Math.sin(theta)*Math.sin(Math.PI*num(b));
+      const widthError=Math.max(...D.map((d,k)=>Math.abs(Math.abs(cross(d,sub(B[(k+1)%n],B[k])))-width)));
+      const radial=cmp(b,betaFor(n,"radial"))===0;
+      let radialError=null;
+      if(radial)radialError=Math.max(...A.map((a,k)=>Math.max(dist(C[k].p,a),dist(E[k].p,add(a,mul(sub(A[(k+1)%n],a),rho))))));
+      const allConvex=faces.every(f=>convex(f.points));
+      const ok=Math.abs(winding-n)<1e-8&&crossings===0&&allConvex&&layoutOverlaps===0&&partitionAreaError<1e-8&&widthError<1e-8&&(radialError===null||radialError<1e-8);
+      const diagnostics={boundaryWinding:winding,creaseConflicts:crossings,positiveConvexFaces:allConvex,layoutOverlaps,partitionAreaError,widthError,radialConstructionError:radialError,coordinateTolerance:EPS,areaOverlapTolerance:AREA_EPS};
+      return {ok,reason:ok?"Clipped crease partition passed numerical geometry screen.":"Numerical partition screen refused this layout.",A,B,C,E,lines,faces,width,radial,diagnostics,projection:ok?projection(faces,B,C,E):null};
+    }catch(error){return {ok:false,reason:error.message};}
+  }
+  function makeCase(n,R,r,b,options={}){
+    if(!Number.isFinite(R)||R<=0)throw Error("R must be positive");
+    r=q(...r);b=q(...b);
+    const hand=options.hand==="cw"?"cw":"ccw";
+    const g=gluing(n,b,options.policy??"auto",!!options.reverse),geom=geometry(n,r,b);
+    const inputsOK=validN(n)&&positive(r)&&positive(b)&&R>=25&&R<=85;
+    const printOK=inputsOK&&g.check.ok&&geom.ok;
+    const widthFactor=validN(n)&&positive(b)?2*Math.sin(Math.PI/n)*Math.sin(Math.PI*num(b)):null;
+    const alphaPi=validN(n)?subQ(betaFor(n,"radial"),b):null;
+    const id="n"+n+"-R"+R+"-r"+r.join("_")+"-b"+b.join("_")+"-"+hand+"-"+(options.policy??"auto")+(options.reverse?"-rev":"");
+    return {schema:"fujimoto-paper-sweep-v1",source,id,n,R,r,betaPi:b,thetaPi:validN(n)?q(1,n):null,alphaPi,hand,options:{policy:options.policy??"auto",reverse:!!options.reverse},inputsOK,printOK,widthFactor,widthMm:inputsOK?R*num(r)*widthFactor:null,sideMm:validN(n)?2*R*Math.sin(Math.PI/n):null,gluing:g,geometry:geom,scope:"local static; finite layout and projection numerical; global overlaps, motion, thickness unresolved"};
+  }
+  function sweep(R=75){
+    const cases=[];
+    for(const n of counts)for(const r of [q(1,4),q(1,3),q(1,2)])for(const mode of ["radial","normal","low","high"])for(const hand of ["ccw","cw"])
+      cases.push({...makeCase(n,R,r,betaFor(n,mode),{hand}),direction:mode});
+    return cases;
+  }
+  function row(c){
+    const g=c.geometry,p=g.projection,box=p?.bbox;
+    return {id:c.id,n:c.n,R_mm:c.R,ratio:frac(c.r),beta_over_pi:frac(c.betaPi),direction:c.direction??"custom",hand:c.hand,alpha_deg:num(c.alphaPi)*180,
+      width_over_rR:c.widthFactor,width_mm:c.widthMm,local_exists:c.gluing.exists,local_witness_ok:c.gluing.check.ok,vertices_checked:c.gluing.check.vertices,edges_checked:c.gluing.check.edges,
+      local_orders:c.gluing.available.map(o=>o.name).join(" "),witness:c.gluing.cycle.map(o=>o.name).join(" "),local_concurrent_sectors:c.gluing.localConcurrentLayers,layout_numerical_ok:g.ok,
+      candidate_projection_numerical_ok:p?.ok??null,candidate_bbox_x_mm:box?(box[2]-box[0])*c.R:null,candidate_bbox_y_mm:box?(box[3]-box[1])*c.R:null,
+      nonincident_positive_area_pairs:p?.nonincidentPairsAboveTolerance??null,global_layer_order:"unresolved",continuous_motion:"unresolved",thickness:"unresolved",source_commit:base};
+  }
+  function csv(rows){
+    const keys=Object.keys(rows[0]),quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+    return [keys.join(","),...rows.map(r=>keys.map(k=>quote(r[k])).join(","))].join("\r\n")+"\r\n";
+  }
+  function controls(){
+    const t=gluing(3,q(1,2)),u=gluing(4,q(1,2)),a=gluing(7,q(2,7)),d=gluing(7,q(0)),e=gluing(7,q(1));
+    const witness=gluing(7,betaFor(7,"radial")),bad=witness.cycle.map(o=>[...o.ranks]);
+    bad[1]=flip(bad[1]);
+    return [
+      {label:"Odd triangle, β = π/2",ok:t.exists===false&&!t.check.ok,expected:"Refused by twist_gluable_iff"},
+      {label:"Square equality, β = π/2",ok:u.exists===true&&u.check.ok&&u.available.length===8,expected:"Pass; inclusive A/B/C/D bounds"},
+      {label:"7 sides, β = 2π/7",ok:a.check.ok&&a.available.some(o=>o.name==="A")&&a.available.some(o=>o.name==="D"),expected:"Pass; A and D available"},
+      {label:"Degenerate β = 0 or π",ok:d.exists===null&&e.exists===null,expected:"Outside theorem domain"},
+      {label:"Degenerate r = 0 or 1",ok:[q(0),q(1)].every(r=>!makeCase(7,75,r,q(1,2)).printOK),expected:"No printable geometry"},
+      {label:"One substituted vertex (A′)",ok:!validateWitness(7,betaFor(7,"radial"),bad).ok,expected:"Locally valid order; shared edges refuse"},
+      {label:"Odd cycle, selected alternating C",ok:gluing(7,q(9,10),"C").exists===true&&!gluing(7,q(9,10),"C").check.ok,expected:"Restricted witness refused; existence remains true"}
+    ];
+  }
+  return {counts,source,q,num,cmp,frac,betaFor,orders,gluing,validateWitness,makeCase,sweep,row,csv,controls,geom:geometry};
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=Motif;
+</script>
+<script>
+"use strict";
+(function(){
+  const $=id=>document.getElementById(id), M=Motif;
+  const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):"—", deg=x=>fmt(M.num(x)*180,2)+"°";
+  const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+  const labels=["b","c","d","a"];
+  const code=(c)=>c.id;
+  const tag=(ok,yes="PASS",no="REFUSED")=>'<span class="tag '+(ok?'ok':'fail')+'">'+(ok?yes:no)+'</span>';
+  let active=7,cases=[];
+  const read=()=>{
+    const mode=$("ratio-mode").value,r=mode==="quarter"?M.q(1,4):mode==="third"?M.q(1,3):mode==="half"?M.q(1,2):M.q(Number($("ratio").value),100);
+    return {R:Number($("radius").value),r,dir:$("direction").value,tenths:Number($("beta").value),hand:$("hand").value,policy:$("policy").value,reverse:$("reverse").checked};
+  };
+  function create(n,s){
+    return {...M.makeCase(n,s.R,s.r,M.betaFor(n,s.dir,s.tenths),{hand:s.hand,policy:s.policy,reverse:s.reverse}),direction:s.dir};
+  }
+  const transform=(p,R,hand)=>[p[1]*R*(hand==="cw"?1:-1),-p[0]*R];
+  const pt=(p,R,hand)=>transform(p,R,hand).map(x=>fmt(x,6)).join(",");
+  const polygon=(p,R,hand)=>p.map(x=>pt(x,R,hand)).join(" ");
+  const line=(a,b,R,hand,cls)=>'<line class="'+cls+'" x1="'+pt(a,R,hand).split(",")[0]+'" y1="'+pt(a,R,hand).split(",")[1]+'" x2="'+pt(b,R,hand).split(",")[0]+'" y2="'+pt(b,R,hand).split(",")[1]+'"/>';
+  const wrap=(view,body,label,size="",extra="")=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" '+size+' role="img" aria-label="'+esc(label)+'" '+extra+'>'+body+'</svg>';
+  const emptySvg=msg=>wrap("-90 -90 180 180",'<rect x="-87" y="-67" width="174" height="134" rx="8" fill="#f6ede7"/><text text-anchor="middle" y="-2" font-size="8" fill="#814b28">Layout refused</text><text text-anchor="middle" y="12" font-size="4" fill="#814b28">'+esc(msg.slice(0,60))+'</text>',"Layout refused");
+  function plot(c,{print=false,focus=false,projection=false}={}){
+    const g=c.geometry,R=c.R,hand=c.hand;
+    if(!g.ok||!g.faces)return emptySvg(g.reason);
+    if(projection&&(!g.projection?.ok))return emptySvg("Projection diagnostic unavailable");
+    const faces=projection?g.projection.faces:g.faces;
+    const rendered=faces.flatMap(f=>f.points.map(p=>transform(p,R,hand)));
+    const max=projection?Math.max(R,...rendered.flatMap(p=>p.map(Math.abs))):R;
+    const half=max+(print?1.5:Math.max(4,R*.07));
+    const view=[-half,-half,2*half,2*half].map(x=>fmt(x,6)).join(" ");
+    let body="";
+    if(!print)for(const face of faces)body+='<polygon class="face'+face.kind+(projection?" proj":"")+'" points="'+polygon(face.points,R,hand)+'"/>';
+    if(!projection){
+      body+='<polygon class="cut" points="'+polygon(g.A,R,hand)+'"/>';
+      for(const l of g.lines){
+        const type=c.gluing.check.ok?c.gluing.cycle[l.vertex].mv[labels.indexOf(l.crease)].toLowerCase():"u";
+        body+=line(l.a,l.b,R,hand,"crease "+type);
+      }
+      if(focus){
+        const [x,y]=transform(g.B[0],R,hand);
+        body+='<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(.5,R*.011)+'" fill="#173e47"/>';
+        body+='<text class="svg-label" x="'+(x+R*.032)+'" y="'+(y+R*.035)+'">B₀</text>';
+        const rays=[
+          {key:"a",end:g.C[0].p},{key:"b",end:g.B[1]},
+          {key:"c",end:g.B[c.n-1]},{key:"d",end:g.E[c.n-1].p}
+        ];
+        for(const ray of rays){
+          const [tx,ty]=transform(ray.end,R,hand),s=ray.key==="b"||ray.key==="c"?.53:.28;
+          body+='<text class="svg-small" x="'+((1-s)*x+s*tx+R*.009)+'" y="'+((1-s)*y+s*ty-R*.009)+'">'+ray.key+'</text>';
+        }
+      }
+    }else{
+      const p=g.projection;
+      body+='<rect x="'+Math.min(...rendered.map(p=>p[0]))+'" y="'+Math.min(...rendered.map(p=>p[1]))+'" width="'+(Math.max(...rendered.map(p=>p[0]))-Math.min(...rendered.map(p=>p[0])))+'" height="'+(Math.max(...rendered.map(p=>p[1]))-Math.min(...rendered.map(p=>p[1])))+'" fill="none" stroke="#935c22" stroke-width=".4" stroke-dasharray="2 2"/>';
+    }
+    const size=print?'width="'+fmt(2*half,6)+'mm" height="'+fmt(2*half,6)+'mm"':"";
+    return wrap(view,body,c.n+"-sided "+(projection?"candidate plane projection":"crease pattern"),size);
+  }
+  function vertex(c,print=false,rad=28) {
+    const b=Math.PI*M.num(c.betaPi),t=Math.PI/c.n,a=Math.PI*(.5+1/c.n-M.num(c.betaPi));
+    const rs=[{key:"a",angle:a},{key:"b",angle:a+b},{key:"c",angle:a+b+Math.PI-2*t},{key:"d",angle:a-2*t}];
+    if(!c.gluing.check.ok)return emptySvg("No selected witness");
+    let body='<circle class="cut" r="'+rad+'"/><circle r=".55" fill="#222"/>';
+    const origin=[0,0],v=(ang,s=1)=>[Math.cos(ang)*s,Math.sin(ang)*s];
+    for(const ray of rs){
+      const type=c.gluing.cycle[0].mv[labels.indexOf(ray.key)];
+      body+=line(origin,v(ray.angle),rad,c.hand,"crease "+type.toLowerCase());
+      const [x,y]=transform(v(ray.angle,{a:.82,b:.65,c:.70,d:.51}[ray.key]),rad,c.hand);
+      body+='<text x="'+fmt(x)+'" y="'+fmt(y)+'" text-anchor="middle" dominant-baseline="central" font-size="2.7" fill="#222" stroke="white" stroke-width=".6" paint-order="stroke">'+ray.key+' '+type+'</text>';
+    }
+    const h=rad+2;
+    return wrap([-h,-h,2*h,2*h].join(" "),body,"Isolated vertex with four marked creases",print?'width="'+(2*h)+'mm" height="'+(2*h)+'mm"':"");
+  }
+  function renderCards(){
+    $("sweep").innerHTML=cases.map(c=>'<button class="motif" data-n="'+c.n+'" aria-pressed="'+(active===c.n)+'" aria-label="Select '+c.n+' sides"><div class="top"><strong>'+c.n+' sides</strong>'+tag(c.gluing.check.ok,"Local pass","Local refused")+'</div>'+plot(c)+'<span class="metric">'+fmt(c.widthMm,3)+' mm</span><small>w/(rR) = '+fmt(c.widthFactor,6)+'</small><small>'+(c.geometry.ok?"Layout screen passes":"Layout refused")+'</small></button>').join("");
+    $("sweep").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{active=Number(b.dataset.n);renderCards();renderFocus();}));
+  }
+  function renderFocus(){
+    const c=cases.find(x=>x.n===active),g=c.gluing,p=c.geometry.projection,view=$("view").value;
+    $("focus-title").textContent=c.n+"-sided specimen";
+    $("focus-drawing").innerHTML=view==="vertex"?vertex(c):plot(c,{focus:true,projection:view==="projection"});
+    $("focus-caption").textContent=view==="projection"?"Candidate zero-thickness reflected images (no global layer assignment; overlaps may be legitimate). Dashed box is an ideal projected envelope, not a folded-state certificate.":view==="vertex"?"Scaled, isolated cut disk: same four sector angles as B₀, not a piece cut at the full motif's original scale. Local static model only.":c.geometry.radial?"Source radial construction: two concentric regular polygons and the fractional outer-edge marks.":"Parallel pleat rays clipped to the same outer regular polygon. Clipped outer faces need not be parallelograms.";
+    const vals=[["Outer diameter",fmt(2*c.R,0)+" mm"],["Inner radius",fmt(c.R*M.num(c.r),3)+" mm"],["Pleat width",fmt(c.widthMm,3)+" mm"],["Width factor",fmt(c.widthFactor,6)],["β / pleat sector",deg(c.betaPi)],["α / from radial",deg(c.alphaPi)],["Outer side",fmt(c.sideMm,3)+" mm"],["Local layers",g.localConcurrentLayers?g.localConcurrentLayers+" at vertex":"—"]];
+    $("metrics").innerHTML=vals.map(([a,b])=>'<div class="metric-box"><div class="name">'+a+'</div><div class="value">'+b+'</div></div>').join("");
+    const check=g.check;
+    $("local-result").innerHTML='<div class="note '+(check.ok?"ok":"fail")+'"><strong>'+esc(g.theorem)+'</strong><br>Existence: '+(g.exists===null?"outside domain":g.exists?"yes":"no")+' · selected: '+(check.ok?"pass":"refused")+'<br>'+check.vertices+'/'+c.n+' local orders; '+check.edges+'/'+c.n+' shared edges.<br>'+esc(g.reason)+'</div>';
+    if(check.ok)$("local-result").innerHTML+='<p class="muted">Witness at B₀: '+esc(g.cycle[0].name)+' ('+g.cycle[0].ranks.join(", ")+'); cycle: '+(g.cycle.every(x=>x.name===g.cycle[0].name)?"uniform "+esc(g.cycle[0].name):"alternating "+esc(g.cycle[0].name)+" / "+esc(g.cycle[1].name))+'.</p>';
+    $("order-table").innerHTML='<table><thead><tr><th>Order</th><th>Rank tuple</th><th>b c d a</th></tr></thead><tbody>'+g.available.map(o=>'<tr><td>'+esc(o.name)+'</td><td>'+o.ranks.join(" ")+'</td><td>'+o.mv.split("").join(" ")+'</td></tr>').join("")+'</tbody></table>';
+    $("print-active").disabled=!c.printOK;$("svg-export").disabled=!c.printOK;
+  }
+  function renderTable(){
+    $("comparison-table").innerHTML='<thead><tr><th>n</th><th>θ / β</th><th>w / mm</th><th>Selected gluing</th><th>Layout screen</th><th>Candidate canonical x × y (mm)</th><th>Nonincident overlap pairs*</th><th>Global order / motion / thickness</th></tr></thead><tbody>'+cases.map(c=>{
+      const p=c.geometry.projection,b=p?.bbox;
+      return '<tr><td><b>'+c.n+'</b></td><td>'+deg(c.thetaPi)+' / '+deg(c.betaPi)+'</td><td>'+fmt(c.widthMm,3)+'</td><td class="'+(c.gluing.check.ok?"pass":"fail")+'">'+c.gluing.check.edges+'/'+c.n+' edges'+(c.gluing.check.ok?" ✓":" · refused")+'</td><td class="'+(c.geometry.ok?"pass":"fail")+'">'+(c.geometry.ok?"Pass":"Refused")+'</td><td>'+((p?.ok&&b)?fmt((b[2]-b[0])*c.R,2)+' × '+fmt((b[3]-b[1])*c.R,2):"—")+'</td><td>'+(p?.ok?p.nonincidentPairsAboveTolerance:"—")+'</td><td>Unresolved / unresolved / unresolved</td></tr>';
+    }).join("")+'</tbody>';
+    $("print-all").disabled=!cases.every(c=>c.printOK);
+  }
+  function render(){
+    const s=read();
+    $("radius-out").textContent=s.R+" mm";
+    $("ratio").disabled=$("ratio-mode").value!=="custom";$("ratio-out").textContent=M.frac(s.r);
+    $("beta").disabled=s.dir!=="custom";$("beta-out").textContent=s.dir==="custom"?(s.tenths/10).toFixed(1)+"°":s.dir==="normal"?"90°":"By n";
+    $("shared-label").textContent="R = "+s.R+" mm · r = "+M.frac(s.r)+" · "+s.hand.toUpperCase();
+    cases=M.counts.map(n=>create(n,s));
+    renderCards();renderFocus();renderTable();
+    message(cases.every(c=>c.printOK)?"All four templates available (local checks + numerical layout screen).":"At least one selected case cannot produce an M/V-labelled uncut template.");
+  }
+  function message(text,error=false){$("notice").textContent=text;$("notice").classList.toggle("error",error)}
+  const horizontalRule='<svg xmlns="http://www.w3.org/2000/svg" width="58mm" height="13mm" viewBox="0 0 58 13" role="img" aria-label="Horizontal 50 mm ruler"><path d="M4 4H54M4 1V7M14 2V6M24 2V6M34 2V6M44 2V6M54 1V7" fill="none" stroke="#111" stroke-width=".35"/><text x="29" y="11" text-anchor="middle" font-size="3">50 mm horizontal</text></svg>';
+  const verticalRule='<svg xmlns="http://www.w3.org/2000/svg" width="12mm" height="58mm" viewBox="0 0 12 58" role="img" aria-label="Vertical 50 mm ruler"><path d="M3 4V54M.5 4H5.5M1 14H5M1 24H5M1 34H5M1 44H5M.5 54H5.5" fill="none" stroke="#111" stroke-width=".35"/><text transform="translate(9 29) rotate(-90)" text-anchor="middle" font-size="3">50 mm vertical</text></svg>';
+  const scaleText='<div class="print-meta">Actual size / 100%, no page headers or footers. Reject if either ruler differs from 50 mm by more than 0.5 mm.</div>';
+  function calibrator(){return '<div class="print-rule">'+horizontalRule+verticalRule+scaleText+'</div>'}
+  const printLegend='<p class="print-meta"><b>Solid:</b> cut boundary · <b>dash–dot:</b> mountain · <b>short dashed:</b> valley. View marked face; do not cut crease lines.</p>';
+  function motifPage(c){
+    return '<section class="print-page"><h2>Uncut twist worksheet · '+c.n+' sides</h2><p class="print-meta">'+esc(code(c))+' · R '+c.R+' mm · r '+M.frac(c.r)+' · β/π '+M.frac(c.betaPi)+' · w '+fmt(c.widthMm,3)+' mm · '+esc(c.hand)+' · local '+esc(c.gluing.cycle[0].name)+'</p><p class="print-meta">Exploratory zero-thickness crease layout; NOT a certified whole-sheet folded specimen. No forced flattening, motion or structural claim.</p>'+printLegend+'<div class="print-figure">'+plot(c,{print:true})+verticalRule+'</div><div class="print-rule">'+horizontalRule+scaleText+'</div>'+'<p class="print-meta">Specimen ID / lot: __________________ &nbsp; Date / operator: __________________</p><p class="print-meta">Source '+M.source.commit+' · local cyclic '+c.gluing.check.edges+'/'+c.n+' edges; numerical layout screen.</p></section>';
+  }
+  function couponPage(n){
+    const s=read(),options={hand:s.hand,policy:"auto",reverse:s.reverse};
+    const a=M.makeCase(n,75,M.q(1,3),M.betaFor(n,"radial"),options),b=M.makeCase(n,75,M.q(1,3),M.betaFor(n,"normal"),options);
+    if(!a.gluing.check.ok||!b.gluing.check.ok)throw Error("Coupon witness refused");
+    return '<section class="print-page"><h2>Matched isolated vertex coupons · '+n+' sides</h2><p class="print-meta">Cut disks (radius 28 mm), not full motifs; positive-sector local model only. Same material, orientation and crease preparation. Three independent copies of this pair. '+esc(s.hand)+(s.reverse?" / reversed paper side":" / reference paper side")+'.</p>'+printLegend+'<div class="coupon-pair">'+[["R · radial reference",a],["N · inner-edge normal",b]].map(([name,c])=>'<figure>'+vertex(c,true)+'<figcaption><b>'+name+'</b><br>β/π = '+M.frac(c.betaPi)+'; '+deg(c.betaPi)+'<br>Local '+esc(c.gluing.cycle[0].name)+'; b,c,d,a = '+c.gluing.cycle[0].mv+'</figcaption></figure>').join("")+'</div>'+calibrator()+'<p class="print-meta">Pair ID / stock: __________________ &nbsp; Replicate: ______ &nbsp; Grain: __________</p><p class="print-meta">R feasibility / interference / damage: ______________________________________________</p><p class="print-meta">N feasibility / interference / damage: ______________________________________________</p><p class="print-meta">Gentle attempts only; stop at binding or tearing. No load testing. Ratio does not enter isolated sector geometry.</p><p class="print-meta">Source '+M.source.commit+'</p></section>';
+  }
+  function printPages(pages){
+    if(!pages.length){message("No valid template to print.",true);return;}
+    $("page-size").textContent="@page{size:"+($("paper").value==="Letter"?"letter":"A4")+" portrait;margin:10mm}";
+    $("print-root").innerHTML=pages.join("");
+    message("Prepared "+pages.length+" page(s). Choose actual size / 100% in print settings.");
+    window.print();
+  }
+  function save(name,content,type){
+    const href=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");
+    a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),3000);
+    message("Prepared "+name);
+  }
+  const csvHeader="pair_id,specimen_id,replicate,n,mode,R_mm,ratio,beta_over_pi,hand,paper_side,stock_lot,grammage_g_m2,grain,temperature_C,humidity_pct,stack_count,stack_mm,thickness_mm,ruler_resolution_mm,caliper_resolution_mm,scale_x_mm,scale_y_mm,scale_pass,operator,date,randomized_order,strip_index,predicted_width_mm,measured_width_mm,width_uncertainty_mm,attempt,local_placement,interference,gap_mm,tear_or_damage,stop_reason,photo_id,notes";
+  ["radius","ratio-mode","ratio","direction","beta","hand","policy","reverse"].forEach(id=>$(id).addEventListener(id==="radius"||id==="ratio"||id==="beta"?"input":"change",render));
+  $("view").addEventListener("change",renderFocus);
+  $("reset").addEventListener("click",()=>{const v={radius:75,"ratio-mode":"third",ratio:33,direction:"radial",beta:900,hand:"ccw",policy:"auto",view:"crease",paper:"A4"};Object.entries(v).forEach(([k,x])=>$(k).value=x);$("reverse").checked=false;active=7;render();});
+  $("print-active").addEventListener("click",()=>{const c=cases.find(x=>x.n===active);if(c.printOK)printPages([motifPage(c)]);else message("Refused selected template.",true)});
+  $("print-all").addEventListener("click",()=>{if(cases.every(c=>c.printOK))printPages(cases.map(motifPage));else message("At least one layout refused.",true)});
+  $("print-coupons").addEventListener("click",()=>printPages(M.counts.map(couponPage)));
+  $("svg-export").addEventListener("click",()=>{
+    const c=cases.find(x=>x.n===active);if(!c.printOK){message("Refused selected template.",true);return}
+    const svg=plot(c,{print:true}).replace(/(<svg[^>]*>)/,'$1<title>'+esc(code(c))+' · exploratory worksheet; not a global fold certificate</title><desc>Print actual size. Cut solid, mountain dash-dot, valley short dash. Source '+M.source.commit+'</desc><style>.cut{stroke:#111;stroke-width:.42;fill:none}.m{stroke:#111;stroke-width:.32;stroke-dasharray:3.4 1.3 .7 1.3;fill:none}.v{stroke:#111;stroke-width:.32;stroke-dasharray:1.25 1.5;fill:none}</style>');
+    save(code(c)+".svg",svg,"image/svg+xml");
+  });
+  $("json-export").addEventListener("click",()=>save("fujimoto-cases.json",JSON.stringify({schema:"fujimoto-paper-sweep-v1",source:M.source,shared:read(),cases},null,2),"application/json"));
+  $("csv-export").addEventListener("click",()=>save("fujimoto-grid.csv",M.csv(M.sweep(read().R).map(M.row)),"text/csv"));
+  $("log-export").addEventListener("click",()=>save("paper-coupon-log.csv",csvHeader+"\r\n","text/csv"));
+  $("boundary-controls").innerHTML='<details><summary>Negative and equality controls</summary><div class="table-wrap"><table><thead><tr><th>Test</th><th>Expected</th><th>Replay</th></tr></thead><tbody>'+M.controls().map(c=>'<tr><td>'+esc(c.label)+'</td><td>'+esc(c.expected)+'</td><td>'+tag(c.ok)+'</td></tr>').join("")+'</tbody></table></div></details>';
+  $("source-links").innerHTML=Object.entries(M.source.blobs).map(([path,sha])=>'<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/larsbx/fujimoto-oragami-theory-research/blob/'+M.source.commit+'/'+path+'">'+esc(path)+'</a> · <code>'+sha+'</code></li>').join("");
+  render();
+})();
+</script>
+</body>
+</html>
