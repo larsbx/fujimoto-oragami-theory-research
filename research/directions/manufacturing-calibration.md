@@ -6,6 +6,8 @@
 
 **2026-12-07 increment:** [bounded-error reference marks](../manufacturing-calibration.md) develops conditional Lean bounds, exact interval selection and unexecuted paper specimens; claim boundaries below remain in force.
 
+**Follow-up increment:** [nonuniform profiles and uncertain width](../manufacturing-calibration-profiles.md) extends the conditional model and study protocol without asserting empirical calibration.
+
 ## Research foundation
 
 The exact division maps, mixed-cost bounds, midpoint normal form and side/rectangle construction error theorems in [finite-regime theory](../finite-regime.md) support reference marks and geometric templates with mathematical error certificates.

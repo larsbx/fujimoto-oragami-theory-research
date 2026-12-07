@@ -38,7 +38,7 @@ class Settings:
         if not 1 <= self.division_cost <= 24 or not 1 <= self.half_cost <= 24:
             raise ValueError("positive paid weights required")
 
-    def allowance(self, op):
+    def allowance(self, op, paid_before=0):
         return (Q(0) if op == 'flip' else self.half_error_mm if op == 'half' else self.division_error_mm) / self.length_mm
 
     @property
@@ -62,7 +62,7 @@ class State:
         paper = self.paper + operation_cost(op, s.division_cost, s.half_cost)
         if count > s.count_budget or paper > s.paper_budget: return None
         left, right = (self.hi, self.lo) if op in ('far', 'flip') else (self.lo, self.hi)
-        err = s.allowance(op)
+        err = s.allowance(op, self.count)
         lo, hi = apply_operation(op, left) - err, apply_operation(op, right) + err
         if not 0 <= lo <= hi <= 1: return None
         ideal = apply_operation(op, self.ideal)
