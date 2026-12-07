@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reject missing, duplicated or unexpected axioms in the D3 proof inventory.
+"""Reject missing, duplicated or unexpected axioms in a selected proof inventory.
 
 Usage: lake env lean research/scripts/spectre_axioms.lean | python3 \
        research/scripts/check_spectre_axioms.py
@@ -9,7 +9,10 @@ from pathlib import Path
 import re
 import sys
 
-source = Path(__file__).with_name("spectre_axioms.lean").read_text()
+inventory = Path(sys.argv[1]) if len(sys.argv) == 2 else Path(__file__).with_name("spectre_axioms.lean")
+if len(sys.argv) > 2:
+    raise SystemExit("usage: check_spectre_axioms.py [inventory.lean]")
+source = inventory.read_text()
 expected = re.findall(r"^#print axioms (\S+)$", source, flags=re.M)
 log = sys.stdin.read()
 print(log, end="")
