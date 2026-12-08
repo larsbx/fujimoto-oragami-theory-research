@@ -16,6 +16,9 @@ public import FujimotoOrigami.StripMethods
 public import FujimotoOrigami.ManufacturingCalibration
 public import FujimotoOrigami.ReferenceMarks
 public import FujimotoOrigami.CalibrationProfiles
+public import FujimotoOrigami.CalibrationWidth
+public import FujimotoOrigami.CalibrationWidthSpecial
+public import FujimotoOrigami.CalibrationGeometry
 public import FujimotoOrigami.CalibrationBudget
 public import FujimotoOrigami.CalibrationSearch
 public import FujimotoOrigami.CalibrationSearchCertificate

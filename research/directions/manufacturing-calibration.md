@@ -10,6 +10,8 @@
 
 **Finite-search increment:** [paid-depth completeness](../manufacturing-calibration-search.md) gives a Lean-checked closed catalogue/shortlex/Pareto certificate contract tied to the same finite residual model. It does not establish physical optimality.
 
+**Correlated-width increment:** [exact dimensional extrema and geometric transfer](../manufacturing-calibration-width.md) resolves fixed-target width correlation, gives arbitrarily tight fractional enclosures and exact X5/X7 maxima, and proves additional shared-mark, unequal-rectangle and ideal angle results. It does not rerank the complete conservative catalogue.
+
 ## Research foundation
 
 The exact division maps, mixed-cost bounds, midpoint normal form and side/rectangle construction error theorems in [finite-regime theory](../finite-regime.md) support reference marks and geometric templates with mathematical error certificates.

@@ -169,3 +169,5 @@ cost-aware certificate replay and a predeclared matched study, not novelty of
 reference-point search. Remaining research: exact correlated-width extrema,
 general shared-mark/angle synthesis,
 unequal-side geometry and empirical residual calibration.
+
+**Subsequent proposed formal increments:** see [finite-search completeness](manufacturing-calibration-search.md) for the exact conservative-model catalogue proof and [correlated-width extrema](manufacturing-calibration-width.md) for sharper literal-program bounds and further geometry. Neither changes the study protocol or turns a supplied residual bound into empirical evidence.

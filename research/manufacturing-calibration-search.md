@@ -168,6 +168,8 @@ duplicate Pareto vectors, altered residual profile, and selection
 substitution. The Python controls also check coherent question substitution
 and exhaustively compare unnormalized short words including flip pairs.
 
+The [correlated-width increment](manufacturing-calibration-width.md) separately proves sharper per-program bounds. The finite catalogue and its Pareto theorem here still use the original conservative objectives; the old state key has not been proved continuation-complete for the sharper objective.
+
 The physical link `accepted_physical` is conditional on the supplied
 whole-operation mm residual allowances, exact endpoints/read-end flips,
 and a single fixed positive $L$ inside the width band. The normalized
