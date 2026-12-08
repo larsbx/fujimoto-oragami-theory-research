@@ -55,6 +55,22 @@ jobs:
         run: |
           set -o pipefail
           lake env lean research/scripts/calibration_profiles_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_profiles_axioms.lean
+      - name: Check finite paid-depth completeness and Pareto certificates
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s research/scripts -p test_calibration_search_certificate.py -v
+          lake env lean research/scripts/calibration_search_controls.lean
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          python3 research/scripts/calibration_profiles.py --output "$tmp/fraction.json"
+          python3 research/scripts/calibration_profiles.py --target-kind nominal_distance --tolerance-mm 1.02 --output "$tmp/nominal.json"
+          python3 research/scripts/calibration_profiles.py --target-kind nominal_distance --output "$tmp/nominal-refused.json"
+          python3 research/scripts/calibration_search_certificate.py "$tmp/fraction.json" --case fraction --output-dir "$tmp/fraction-proof" --replay --jobs 2
+          python3 research/scripts/calibration_search_certificate.py "$tmp/nominal.json" --case nominal --alternate-file "$tmp/nominal-refused.json" --alternate-case nominal-refused --output-dir "$tmp/nominal-proof" --replay --jobs 2
+      - name: Audit finite search completeness theorem axioms
+        run: |
+          set -o pipefail
+          lake env lean research/scripts/calibration_search_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_search_axioms.lean
   specimens:
     runs-on: ubuntu-latest
     steps:

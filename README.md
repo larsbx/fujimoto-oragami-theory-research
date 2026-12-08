@@ -17,6 +17,9 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/ManufacturingCalibration.lean` | Conditional affine/midpoint perturbation envelopes and matched fifths budgets |
 | `FujimotoOrigami/CalibrationBudget.lean` | Signed per-crease error profiles, unequal-allowance matched blocks, measurement uncertainty |
 | `FujimotoOrigami/CalibrationProfiles.lean` | Sharp normalized residual boxes, physical-unit trajectory certificates and fixed-distance width floor |
+| `FujimotoOrigami/CalibrationSearch.lean` | Exact paid-indexed search semantics, flip involution, source evaluator equivalence and shortlex order |
+| `FujimotoOrigami/CalibrationSearchCertificate.lean` | Kernel-checked catalogue closure, canonical witnesses, paid-layer recurrence, exact Pareto frontier and selection |
+| `FujimotoOrigami/CalibrationSearchTolerance.lean` | Recheck selection under a changed tolerance without changing the proved state set or objectives |
 | `FujimotoOrigami/ReferenceMarks.lean` | Source-bound mixed and paper-cost witnesses, legal division, rational certificates for real trajectories |
 | `FujimotoOrigami/AngleErrors.lean` | The side-division angle errors proved in ℝ with no trigonometric hypotheses |
 | `FujimotoOrigami/AngleDegrees.lean` | The same errors bounded in degrees |
@@ -40,6 +43,8 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `research/scripts/mixed_cost_check.py` | Exhaustive check of the mixed-cost conjecture and ideal minimum-count witness reconstruction |
 | `research/scripts/calibration_selector.py` | Exact tolerance-aware bounded selector and Lean witness generation |
 | `research/scripts/calibration_profiles.py` | Nonuniform width-aware bounded Pareto selector and ordinary Lean replay |
+| `research/scripts/calibration_search_certificate.py` | Exact catalogue and Pareto proof export, independent full-map replay and modular ordinary Lean checking |
+| `research/manufacturing-calibration-search.md` | Finite search completeness theorem and certificate/reproduction boundaries |
 | `research/manufacturing-calibration-profiles.md` | Second calibration increment, dimension-aware selector and six-arm paper study |
 | `research/manufacturing-calibration.md` | Conditional calibration results, exact replay and unexecuted matched paper experiment |
 | `research/spectre-fujimoto.md` | Spectre source contract, obstructions, abstract interface, verification and remaining geometry obligations |

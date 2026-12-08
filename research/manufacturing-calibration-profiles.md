@@ -85,8 +85,10 @@ cost; optional flip closure gives every normalized paid-depth state.
 The independently implemented checker uses reduced integer-pair maps,
 independent transition ordering and reconstructs the entire frontier and
 canonical witnesses. Candidate soundness and endpoint attainment are in Lean;
-the bounded enumeration/optimality implementation is independently replayed,
-not itself a Lean completeness theorem.
+the bounded enumeration/optimality implementation was independently replayed
+in #13. The subsequent [finite-search completeness increment](manufacturing-calibration-search.md)
+adds a Lean theorem and exact catalogue certificate gate without replacing these
+independent and physical-trajectory checks.
 
 Default hypothesis: nominal 150, [149,151], target 4/5, cap 8, paper budget 12,
 half profile .10,.10,.12,.06,.08,.10,.10,.10 and whole-division profile
@@ -165,5 +167,5 @@ All #12 checks remain. The closest prior art remains Lang's ReferenceFinder;
 the narrower contribution is deterministic, source-bound error accounting,
 cost-aware certificate replay and a predeclared matched study, not novelty of
 reference-point search. Remaining research: exact correlated-width extrema,
-Lean completeness of the finite search, general shared-mark/angle synthesis,
+general shared-mark/angle synthesis,
 unequal-side geometry and empirical residual calibration.
