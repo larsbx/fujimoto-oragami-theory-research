@@ -55,6 +55,39 @@ jobs:
         run: |
           set -o pipefail
           lake env lean research/scripts/calibration_profiles_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_profiles_axioms.lean
+      - name: Check finite paid-depth completeness and Pareto certificates
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s research/scripts -p test_calibration_search_certificate.py -v
+          lake env lean research/scripts/calibration_search_controls.lean
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          python3 research/scripts/calibration_profiles.py --output "$tmp/fraction.json"
+          python3 research/scripts/calibration_profiles.py --target-kind nominal_distance --tolerance-mm 1.02 --output "$tmp/nominal.json"
+          python3 research/scripts/calibration_profiles.py --target-kind nominal_distance --output "$tmp/nominal-refused.json"
+          python3 research/scripts/calibration_search_certificate.py "$tmp/fraction.json" --case fraction --output-dir "$tmp/fraction-proof" --replay --jobs 2
+          python3 research/scripts/calibration_search_certificate.py "$tmp/nominal.json" --case nominal --alternate-file "$tmp/nominal-refused.json" --alternate-case nominal-refused --output-dir "$tmp/nominal-proof" --replay --jobs 2
+      - name: Audit finite search completeness theorem axioms
+        run: |
+          set -o pipefail
+          lake env lean research/scripts/calibration_search_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_search_axioms.lean
+      - name: Replay correlated-width certificates and geometry controls
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s research/scripts -p test_calibration_width.py -v
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          python3 research/scripts/calibration_profiles.py --output "$tmp/fraction.json"
+          python3 research/scripts/calibration_width.py "$tmp/fraction.json" --case fraction --output "$tmp/x7.json" --lean-output "$tmp/x7.lean"
+          python3 research/scripts/calibration_width.py "$tmp/fraction.json" --case fraction --program half half far --output "$tmp/x5.json" --lean-output "$tmp/x5.lean"
+          for name in x5 x7; do
+            lake env lean "$tmp/$name.lean" | python3 research/scripts/check_spectre_axioms.py "$tmp/$name.lean"
+          done
+          lake env lean research/scripts/calibration_width_controls.lean
+      - name: Audit correlated-width and geometry theorem axioms
+        run: |
+          set -o pipefail
+          lake env lean research/scripts/calibration_width_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_width_axioms.lean
   specimens:
     runs-on: ubuntu-latest
     steps:

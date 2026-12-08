@@ -87,19 +87,11 @@ def rank(o,w):
     p,c,b,e,t=o;return p,c,t,b,e,len(w),tuple(w)
 
 
-def reconstruct(s):
+def reconstruct_layers(s):
+    """Independent exact state maps, retaining the shortest/lexical witness."""
     layer={(Q(1),Q(1),Q(1),0):(),(Q(0),Q(0),Q(0),0):("flip",)}
-    frontier={};counts=[]
     for n in range(s["count_budget"]+1):
-        counts.append(len(layer))
-        for x,w in layer.items():
-            o=objective(x,n,s)
-            if o in frontier:
-                if rank(o,w)<rank(o,frontier[o]):frontier[o]=w
-                continue
-            if any(all(a<=b for a,b in zip(k,o)) for k in frontier):continue
-            frontier={k:v for k,v in frontier.items() if not all(a<=b for a,b in zip(o,k))}
-            frontier[o]=w
+        yield n,layer
         if n==s["count_budget"]:break
         paid={}
         def insert(dest,state,word):
@@ -111,6 +103,20 @@ def reconstruct(s):
         nxt=dict(paid)
         for (v,a,b,p),w in paid.items():insert(nxt,(1-v,1-b,1-a,p),w+("flip",))
         layer=nxt
+
+
+def reconstruct(s):
+    frontier={};counts=[]
+    for n,layer in reconstruct_layers(s):
+        counts.append(len(layer))
+        for x,w in layer.items():
+            o=objective(x,n,s)
+            if o in frontier:
+                if rank(o,w)<rank(o,frontier[o]):frontier[o]=w
+                continue
+            if any(all(a<=b for a,b in zip(k,o)) for k in frontier):continue
+            frontier={k:v for k,v in frontier.items() if not all(a<=b for a,b in zip(o,k))}
+            frontier[o]=w
     return counts,frontier
 
 
