@@ -23,6 +23,10 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/CalibrationSearch.lean` | Exact paid-indexed search semantics, flip involution, source evaluator equivalence and shortlex order |
 | `FujimotoOrigami/CalibrationSearchCertificate.lean` | Kernel-checked catalogue closure, canonical witnesses, paid-layer recurrence, exact Pareto frontier and selection |
 | `FujimotoOrigami/CalibrationSearchTolerance.lean` | Recheck selection under a changed tolerance without changing the proved state set or objectives |
+| `FujimotoOrigami/CalibrationWidthRefinement.lean` | Nested attained-lower/universal-upper width enclosures and exact inverse-width sign subdivision |
+| `FujimotoOrigami/CalibrationWidthActual.lean` | Real-valued attained objective semantics, exact-or-enclosed transfer, strict threshold convergence |
+| `FujimotoOrigami/CalibrationWidthIntervalCatalogue.lean` | Interval cover completeness, exact retained Pareto frontier, robust optimal acceptance/refusal with unresolved competitors |
+| `FujimotoOrigami/CalibrationWidthRefinementBinding.lean` | Lift the prior exact catalogue and safely rebind tolerance without re-enumeration |
 | `FujimotoOrigami/ReferenceMarks.lean` | Source-bound mixed and paper-cost witnesses, legal division, rational certificates for real trajectories |
 | `FujimotoOrigami/AngleErrors.lean` | The side-division angle errors proved in ℝ with no trigonometric hypotheses |
 | `FujimotoOrigami/AngleDegrees.lean` | The same errors bounded in degrees |
@@ -48,6 +52,9 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `research/scripts/calibration_profiles.py` | Nonuniform width-aware bounded Pareto selector and ordinary Lean replay |
 | `research/scripts/calibration_search_certificate.py` | Exact catalogue and Pareto proof export, independent full-map replay and modular ordinary Lean checking |
 | `research/scripts/calibration_width.py` | Source-bound exact rational width reports, independent dimensional checking and Lean witnesses |
+| `research/manufacturing-calibration-optimizer.md` | Continuation-preserving width-function catalogue, exact Pareto and rigorous unresolved enclosures |
+| `research/scripts/calibration_width_refinement.py` | Adaptive rational enclosures and independently verified interval catalogue export |
+| `research/manufacturing-calibration-refinement.md` | Certified adaptive maxima, interval-dominance coverage and three-way optimum decisions |
 | `research/manufacturing-calibration-width.md` | Correlated-width extrema, geometric error transfer and sharper model comparison |
 | `research/manufacturing-calibration-search.md` | Finite search completeness theorem and certificate/reproduction boundaries |
 | `research/manufacturing-calibration-profiles.md` | Second calibration increment, dimension-aware selector and six-arm paper study |

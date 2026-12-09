@@ -246,3 +246,8 @@ validate experimentally, not demonstrated manufacturing accuracy.
 General shared-mark/angle or unequal-rectangle program synthesis,
 exact width-dependent selector optimality, execution/thickness/
 layer interactions and empirical calibration remain separate obligations.
+
+**Subsequent proposed optimizer:** [calibration V](manufacturing-calibration-optimizer.md)
+develops a full polynomial-pair width state and exact-or-enclosed
+reranking. The scope and verification record of this historical #14
+increment remain as stated above.
