@@ -109,6 +109,45 @@ jobs:
             python3 research/scripts/calibration_width_optimizer.py --case "$case" \
               --output "$tmp/$case.json" --proof-dir "$tmp/$case-proof" --replay --jobs 1
           done
+  width-refinement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Check refinement soundness, exact certificate lifting and uncertainty controls
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s research/scripts -p test_calibration_width_refinement.py -v
+          for inv in calibration_width_refinement_controls calibration_width_refinement_axioms; do
+            lake env lean "research/scripts/$inv.lean" | python3 research/scripts/check_spectre_axioms.py "research/scripts/$inv.lean"
+          done
+      - name: Fresh exact, partial and unresolved interval certificates
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          for spec in 'broad 0' 'broad 1' 'broad-cheap 0' 'broad-cheap 1' 'broad-cheap-select 0' 'broad-cheap-refused 0'; do
+            read -r case depth <<< "$spec"
+            tag="$case-$depth"
+            python3 research/scripts/calibration_width_refinement.py --case "$case" --depth "$depth" \
+              --output "$tmp/$tag.json" --proof-dir "$tmp/$tag-proof" --replay --jobs 1
+          done
+  width-refinement-default:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [fraction-tight, nominal-tight]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Replay full default interval catalogue
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          python3 research/scripts/calibration_width_refinement.py --case "${{ matrix.case }}" --depth 0 \
+            --output "$tmp/report.json" --proof-dir "$tmp/proof" --replay --jobs 1
   specimens:
     runs-on: ubuntu-latest
     steps:

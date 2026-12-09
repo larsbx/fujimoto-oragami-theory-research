@@ -25,6 +25,7 @@ public import FujimotoOrigami.CalibrationSearchCertificate
 public import FujimotoOrigami.CalibrationSearchTolerance
 public import FujimotoOrigami.CalibrationWidthComparison
 public import FujimotoOrigami.CalibrationWidthFastCheck
+public import FujimotoOrigami.CalibrationWidthRefinementBinding
 public import FujimotoOrigami.Twist
 public import FujimotoOrigami.TwistFolding
 public import FujimotoOrigami.TwistGluing

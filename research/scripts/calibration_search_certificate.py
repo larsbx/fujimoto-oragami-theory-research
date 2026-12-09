@@ -330,7 +330,8 @@ def certificate_source(cert, expected, block_size=24, alternate=None, alternate_
 
 def module_files(source, output_dir, group_size=16, *,
                  engine_module="FujimotoOrigami.CalibrationSearchCertificate",
-                 engine_namespace="Fujimoto.Calibration.Search", check_imports=()):
+                 engine_namespace="Fujimoto.Calibration.Search", check_imports=(),
+                 certificate_header="theorem certificate : Certificate cfg book front chosen where"):
     """Split data and leaf proofs to bound Lean's elaboration memory.
 
     The final theorem imports every checked leaf proof and checks every seam.
@@ -347,7 +348,7 @@ def module_files(source, output_dir, group_size=16, *,
     ns = lines.index("namespace CalibrationReplay")
     first = next(i for i, line in enumerate(lines) if line.startswith("def b0 : Book"))
     book_line = next(i for i, line in enumerate(lines) if line.startswith("def book : Book"))
-    final_start = lines.index("theorem certificate : Certificate cfg book front chosen where")
+    final_start = lines.index(certificate_header)
     intro = [line for line in lines[ns + 1:first] if not line.startswith("--")]
     definitions = []
     for line in lines[first:book_line]:

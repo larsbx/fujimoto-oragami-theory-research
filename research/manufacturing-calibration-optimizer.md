@@ -7,6 +7,12 @@
 grammar, budgets, uncertainty contract and unexecuted
 [validation protocol](manufacturing-calibration-profiles.md).
 
+**Follow-on:** [calibration VI](manufacturing-calibration-refinement.md)
+retains this exact-only checker as a valid special case, but no longer
+requires exactness of dominated rows. It adds nested rational refinement,
+real objective semantics, covered outer frontiers, and separately checked
+robust choice/refusal even when some objective bounds remain unresolved.
+
 ## 1. The complete width-function state
 
 A search still has a fixed query, beginning at normalized mark 1.
