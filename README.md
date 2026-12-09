@@ -48,6 +48,7 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `research/scripts/calibration_profiles.py` | Nonuniform width-aware bounded Pareto selector and ordinary Lean replay |
 | `research/scripts/calibration_search_certificate.py` | Exact catalogue and Pareto proof export, independent full-map replay and modular ordinary Lean checking |
 | `research/scripts/calibration_width.py` | Source-bound exact rational width reports, independent dimensional checking and Lean witnesses |
+| `research/manufacturing-calibration-optimizer.md` | Continuation-preserving width-function catalogue, exact Pareto and rigorous unresolved enclosures |
 | `research/manufacturing-calibration-width.md` | Correlated-width extrema, geometric error transfer and sharper model comparison |
 | `research/manufacturing-calibration-search.md` | Finite search completeness theorem and certificate/reproduction boundaries |
 | `research/manufacturing-calibration-profiles.md` | Second calibration increment, dimension-aware selector and six-arm paper study |

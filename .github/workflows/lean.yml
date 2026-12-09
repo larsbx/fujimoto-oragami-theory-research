@@ -88,6 +88,27 @@ jobs:
         run: |
           set -o pipefail
           lake env lean research/scripts/calibration_width_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/calibration_width_axioms.lean
+  width-optimizer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Check width-function state, exact-or-enclosed objectives, and refusal controls
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s research/scripts -p test_calibration_width_optimizer.py -v
+          for inv in calibration_width_optimizer_controls calibration_width_optimizer_axioms calibration_width_optimizer_literals; do
+            lake env lean "research/scripts/$inv.lean" | python3 research/scripts/check_spectre_axioms.py "research/scripts/$inv.lean"
+          done
+      - name: Fresh exact width-aware catalogue and real-run Pareto acceptance
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          for case in fraction-tight nominal-tight; do
+            python3 research/scripts/calibration_width_optimizer.py --case "$case" \
+              --output "$tmp/$case.json" --proof-dir "$tmp/$case-proof" --replay --jobs 1
+          done
   specimens:
     runs-on: ubuntu-latest
     steps:

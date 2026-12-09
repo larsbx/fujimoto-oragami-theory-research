@@ -328,7 +328,9 @@ def certificate_source(cert, expected, block_size=24, alternate=None, alternate_
     return "\n".join(src) + "\n"
 
 
-def module_files(source, output_dir, group_size=16):
+def module_files(source, output_dir, group_size=16, *,
+                 engine_module="FujimotoOrigami.CalibrationSearchCertificate",
+                 engine_namespace="Fujimoto.Calibration.Search", check_imports=()):
     """Split data and leaf proofs to bound Lean's elaboration memory.
 
     The final theorem imports every checked leaf proof and checks every seam.
@@ -372,7 +374,7 @@ def module_files(source, output_dir, group_size=16):
         head = ([] if final else ["module"]) + [
             ("import " if final else "public import ") + i for i in imports
         ] + [
-            "open Fujimoto.Calibration", "open Fujimoto.Calibration.Search",
+            "open Fujimoto.Calibration", "open " + engine_namespace,
             "set_option maxRecDepth 12000", "set_option maxHeartbeats 30000000",
         ]
         if not final:
@@ -388,14 +390,14 @@ def module_files(source, output_dir, group_size=16):
     data_parts = []
     for i in range(0, len(leaf_defs), group_size):
         data_parts.append(write(
-            f"Data{i // group_size:03}", ["FujimotoOrigami.CalibrationSearchCertificate"],
+            f"Data{i // group_size:03}", [engine_module],
             [line for d in leaf_defs[i:i + group_size] for line in d],
         ))
-    data = write("Data", ["FujimotoOrigami.CalibrationSearchCertificate", *data_parts],
+    data = write("Data", [engine_module, *data_parts],
                  intro + [line for d in fork_defs for line in d] + [lines[book_line]])
     check_parts = []
     for i in range(0, len(leaf_checks), group_size):
-        check_parts.append(write(f"Check{i // group_size:03}", [data],
+        check_parts.append(write(f"Check{i // group_size:03}", [data, *check_imports],
                                  [line.removeprefix("private ") for line in leaf_checks[i:i + group_size]]))
     write("Main", [lines[0].removeprefix("import "), data, *check_parts],
           fork_checks + [""] + lines[final_start:], final=True)
