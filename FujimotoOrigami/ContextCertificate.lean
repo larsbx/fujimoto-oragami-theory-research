@@ -166,4 +166,89 @@ theorem refuse_of_replay (A : Matrix (Fin d) (Fin d) ℚ) (b : ℕ → Fin d →
       k ≠ j ∧ W j ⬝ᵥ h n + u j ≤ W k ⬝ᵥ h n + u k :=
   ⟨replay A b ε c h0, rfl, fun t _ => replay_faithful A b ε c h0 t, hkj, hm⟩
 
+/-! ### Time-varying transitions
+
+Selective state-space models (Mamba) change the transition every step. The error
+injected at step `s` reaches step `n` through `phi A (s+1) n = A (n-1) ⋯ A (s+1)`.
+The constant case above is `A := fun _ => A₀`. Literal certificates at model scale are
+not kernel-decided; these theorems state the soundness the external producer and
+checker rely on. -/
+
+/-- The transport `A (n-1) * ⋯ * A m` (identity when `n ≤ m`). -/
+def phi (A : ℕ → Matrix (Fin d) (Fin d) ℚ) (m : ℕ) : ℕ → Matrix (Fin d) (Fin d) ℚ
+  | 0 => 1
+  | n + 1 => if n + 1 ≤ m then 1 else A n * phi A m n
+
+/-- The time-varying recurrence with additive errors. -/
+def runT (A : ℕ → Matrix (Fin d) (Fin d) ℚ) (b e : ℕ → Fin d → ℚ) (h0 : Fin d → ℚ) :
+    ℕ → Fin d → ℚ
+  | 0 => h0
+  | n + 1 => A n *ᵥ runT A b e h0 n + b n + e n
+
+theorem runT_split (A : ℕ → Matrix (Fin d) (Fin d) ℚ) (b e : ℕ → Fin d → ℚ) (h0 : Fin d → ℚ)
+    (n : ℕ) :
+    runT A b e h0 n = runT A b 0 h0 n + ∑ s ∈ range n, phi A (s + 1) n *ᵥ e s := by
+  induction n with
+  | zero => simp [runT]
+  | succ n ih =>
+    have step : ∀ s ∈ range n, A n *ᵥ (phi A (s + 1) n *ᵥ e s) = phi A (s + 1) (n + 1) *ᵥ e s :=
+      fun s hs => by
+        have := mem_range.1 hs
+        rw [mulVec_mulVec, phi, ite_eq_right (by omega)]
+    have last : phi A (n + 1) (n + 1) = 1 := by rw [phi, ite_eq_left le_rfl]
+    simp only [runT, ih, mulVec_add, mulVec_sum, sum_range_succ, Pi.zero_apply, add_zero, last,
+      one_mulVec]
+    rw [sum_congr rfl step]
+    ac_rfl
+
+/-- The errors a trajectory injects relative to the unrounded time-varying step. -/
+def errorsT (A : ℕ → Matrix (Fin d) (Fin d) ℚ) (b h : ℕ → Fin d → ℚ) : ℕ → Fin d → ℚ :=
+  fun t => h (t + 1) - (A t *ᵥ h t + b t)
+
+theorem runT_errors (A : ℕ → Matrix (Fin d) (Fin d) ℚ) (b h : ℕ → Fin d → ℚ) (n : ℕ) :
+    runT A b (errorsT A b h) (h 0) n = h n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [runT, ih, errorsT]
+
+/-- The correlated width with time-varying transport. -/
+def widthT (A : ℕ → Matrix (Fin d) (Fin d) ℚ) (ε : ℕ → ℚ) (w : Fin d → ℚ) (n : ℕ) : ℚ :=
+  ∑ s ∈ range n, ε s * ∑ i, |(w ᵥ* phi A (s + 1) n) i|
+
+theorem marginT_lower (A : ℕ → Matrix (Fin d) (Fin d) ℚ) (b e : ℕ → Fin d → ℚ)
+    (h0 w : Fin d → ℚ) (ε : ℕ → ℚ) (n : ℕ) (he : ∀ s < n, ∀ i, |e s i| ≤ ε s) :
+    w ⬝ᵥ runT A b 0 h0 n - widthT A ε w n ≤ w ⬝ᵥ runT A b e h0 n := by
+  rw [runT_split A b e, dotProduct_add, dotProduct_sum]
+  have : -widthT A ε w n ≤ ∑ s ∈ range n, w ⬝ᵥ (phi A (s + 1) n *ᵥ e s) := by
+    unfold widthT
+    rw [← sum_neg_distrib]
+    refine sum_le_sum fun s hs => ?_
+    rw [dotProduct_mulVec]
+    exact neg_le_of_abs_le (dot_bound (he s (mem_range.1 hs)))
+  linarith
+
+/-- Soundness of an accept verdict for time-varying transitions and an arbitrary rounding
+schedule: if every rival's width is below its nominal margin, every faithful trajectory
+keeps `j` strictly on top. -/
+theorem acceptT (A : ℕ → Matrix (Fin d) (Fin d) ℚ) (b : ℕ → Fin d → ℚ) (ε : ℕ → ℚ)
+    (W : Matrix (Fin V) (Fin d) ℚ) (u : Fin V → ℚ) (h0 : Fin d → ℚ) (n : ℕ) (j : Fin V)
+    (hpos : ∀ t < n, 0 < ε t)
+    (hk : ∀ k, k ≠ j → widthT A ε (W j - W k) n < (W j - W k) ⬝ᵥ runT A b 0 h0 n + (u j - u k))
+    (h : ℕ → Fin d → ℚ) (h_zero : h 0 = h0)
+    (hstep : ∀ t < n, Faithful (ε t) (A t *ᵥ h t + b t) (h (t + 1))) :
+    ∀ k : Fin V, k ≠ j → W k ⬝ᵥ h n + u k < W j ⬝ᵥ h n + u j := by
+  intro k hkj
+  have he : ∀ s < n, ∀ i, |errorsT A b h s i| ≤ ε s := fun s hs i => by
+    simpa [errorsT] using faithful_error (hpos s hs) (hstep s hs) i
+  have key := marginT_lower A b (errorsT A b h) (h 0) (W j - W k) ε n he
+  rw [runT_errors, h_zero] at key
+  have := hk k hkj
+  simp only [sub_dotProduct] at key this
+  linarith
+
+/-- A positive rescaling of the readout (the final RMSNorm) does not change the order of
+logits, so the decision may be certified before normalisation. -/
+theorem order_of_pos_scale {x y c : ℚ} (hc : 0 < c) : c * x < c * y ↔ x < y :=
+  mul_lt_mul_iff_of_pos_left hc
+
 end Fujimoto.ContextCertificate

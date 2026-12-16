@@ -43,6 +43,62 @@ One model at four precisions (`context-certificate/instances/ladder-f*.json`). T
 
 At f = 3 the uncorrelated interval baseline leaves a margin of 1793/4096 − 977/2048 = −161/4096 < 0 and cannot certify the token. The correlated width certifies it.
 
+## Public weights: Mamba-130m, last-layer recurrent state
+
+Model: `state-spaces/mamba-130m-hf` (Apache-2.0, float32, 24 layers, state 1536 × 16 per layer,
+vocabulary 50,280), `model.safetensors` sha256 `1a5ed29c…cbea`.
+
+**What is certified.** Faithful fixed-point rounding of the **last layer's SSM state** at every
+prompt step, h_t = R_t(Ābar_t ⊙ h_{t−1} + drive_t), with every other computation exact. In the last layer
+the decision is affine in the state, so the restriction loses nothing:
+- no later layer reads the state;
+- the final RMSNorm divides g ⊙ r by a positive scalar, which preserves the argmax (`order_of_pos_scale`);
+- the SiLU gate, D·u, out_proj and residual are fixed by the prompt.
+
+Soundness for time-varying transitions is `acceptT`, via `runT_split` and `marginT_lower`.
+
+**Pipeline.**
+1. `mamba_reference.py` is the declared, uncertified extraction: a float64 NumPy forward pass straight
+   from safetensors. It matches Transformers in argmax on every prompt tried, with max logit difference
+   2·10⁻⁵ (Transformers computes RMSNorm statistics in float32). It exports Ābar_t, drive_t, C, D·u, gate
+   and residual as float64 literals, which are exact dyadic rationals, and the float32 weights Wout, g, L.
+2. `context_certificate_ssm.py` computes the rival-independent factor κ exactly, so width_k = Σ_c |q_k[c]| κ_c
+   with q_k = Woutᵀ(g ⊙ (L_j − L_k)).
+3. A float64 screen with explicit γ_n rounding-error bounds clears rivals. Every rival it does not clear is
+   recomputed exactly, ordered from smallest slack, and stops at the first replayed refutation or at a
+   cap; unexamined rivals can only make the verdict unresolved.
+4. `check_context_certificate_ssm.py` re-derives κ by a backward sweep, runs its own screen in a different
+   evaluation order, replays witnesses with its own code, and never trusts the producer's screen.
+
+**Results** (`context-certificate/mamba-130m/*.reports.json`). Verdict by fractional bits f, lattice 2^−f:
+
+| Prompt (tokens) | Next token | f ≤ 7 | f = 8 | f ≥ 9 |
+| --- | --- | --- | --- | --- |
+| "The capital of France is" (5) | " in" | refuse: at f = 7 a replayed rounding makes " Paris" win | unresolved: " Paris", " the" (witnesses realise +0.52, +0.40) | **accept**, all 50,279 rivals cleared by the screen |
+| "Origami is the art of" (7) | " creating" | refuse: " drawing" | unresolved: " making", " drawing" | **accept** |
+| "def fibonacci(n):⏎    return" (10) | " fib" | refuse: " n" | unresolved: " n" | **accept** |
+
+- **Threshold.** All three prompts flip at the same bit: provably not robust at 7 fractional bits,
+  provably robust from 9, with one undecided bit between.
+- **Precision.** The nominal state peaks at |h| = 42.5, so a 16-bit fixed-point state (sign, 6 integer,
+  9 fractional bits) preserves the next token on these prompts under any faithful rounding. Overflow on
+  rounded trajectories is not modelled.
+- **Correlation.** For a diagonal recurrence the correlated width equals per-coordinate interval
+  propagation. The ladder's advantage needs cross-coordinate mixing; here the gain comes from the exact
+  readout and the rival-independent factorisation, not from correlation.
+
+**Reproduce.** Download the pinned checkpoint, then run:
+
+```sh
+python3 research/scripts/mamba_reference.py MODEL_DIR --ids 510 5347 273 6181 310 \
+  --prompt "The capital of France is" --out-npz france.npz --out-meta france.json
+python3 research/scripts/context_certificate_ssm.py france.npz france.json --bits 7 8 9 --output r.json
+python3 research/scripts/check_context_certificate_ssm.py r.json france.npz france.json
+```
+
+The 160 MB extracted arrays are not committed. The metadata pins the model, config and extraction
+script hashes.
+
 ## Evidence
 
 | Kind | Item |
@@ -50,9 +106,11 @@ At f = 3 the uncorrelated interval baseline leaves a margin of 1793/4096 − 977
 | Lean theorem | `FujimotoOrigami/ContextCertificate.lean`: `faithful_error`, `run_split`, `run_errors`, `margin_lower`, `width_attained`, `accept_of_check`, `replay_faithful`, `refuse_of_replay`; axioms audited (`context_certificate_axioms.lean`) |
 | Kernel controls | `context_certificate_controls.lean`: check true at f = 3, false at f = 0, 1, 2; f = 0 flip replay; the charter's x ↦ R(x/2 + 1/4) counterexample keeps 0 and 1 apart for 8 steps |
 | Executable | `context_certificate.py` (producer, Lean export only for accept/refuse); `check_context_certificate.py` (independent: backward-recurrence gains, its own tie rule, its own replay) |
+| SSM executables | `mamba_reference.py` (extraction), `context_certificate_ssm.py`, `check_context_certificate_ssm.py`; the independent checker confirmed every committed f = 7, 8, 9 and 20 report |
+| SSM tests | `test_context_certificate_ssm.py`: exhaustive soundness on tiny diagonal SSMs, a screen that never wrongly clears, exact width agreement with the general certificate for constant Ābar, checker tamper controls; a mutated κ recurrence fails two tests |
 | Tests | `test_context_certificate.py`: 400 seeded random instances against exhaustive enumeration (accept ⇒ no flip, refuse ⇒ flip, lower ≤ truth ≤ realised, correlated ≤ interval width); pinned ladder; tamper controls (substituted weight, omitted or reordered steps, non-faithful witness entry, flipped witness bit, forged accept, forged bound, stale source, cross-instance, duplicate or missing rivals, unknown keys) |
 
-## Obligation ledger (2026-12-16)
+## Obligation ledger (2026-12-16, updated)
 
 | Item | State |
 | --- | --- |
@@ -60,10 +118,12 @@ At f = 3 the uncorrelated interval baseline leaves a margin of 1793/4096 − 977
 | Correlated-width soundness and box sharpness | proved |
 | Three-way decision with replayed witnesses | checked; Lean witnesses for accept and refuse |
 | Floating-point formats (bf16, Q4_K block scales), overflow | open |
-| Lean statement binding tokens and embedding (currently the drive b is bound only by the instance hash) | open |
+| Lean statement binding tokens and embedding (currently the drive b is bound only by the instance hash) | open; for Mamba the extraction step is declared and uncertified |
+| Time-varying transitions (selective SSMs) | proved (`acceptT`); diagonal κ factorisation is tested (exhaustive, and agreement with the general certificate), not proved |
+| Float screen | sound by γ_n accounting; tested never to clear a rival that exact arithmetic does not; not formalised |
 | Tighter enclosure using lattice structure of eₛ (closes "box loose" cases) | open |
 | Stronger witness search (closes "missed flip" cases) | open |
-| Public weights instance | open; only a synthetic instance so far |
+| Public weights instance | done for Mamba-130m's last-layer state (3 prompts); all-layer rounding is open (later layers are nonlinear in earlier states) |
 | Per-step precision Pareto (obligation 5) | open; the semantics already allows a per-step fₜ |
 | Softmax (obligation 6) | refused by construction |
 

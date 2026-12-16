@@ -171,7 +171,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
       - name: Check soundness against enumeration, ladder verdicts and tamper controls
-        run: python3 -m unittest discover -s research/scripts -p test_context_certificate.py -v
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s research/scripts -p test_context_certificate.py -v
+          python3 -m unittest discover -s research/scripts -p test_context_certificate_ssm.py -v
       - name: Fresh certificates, independent replay and kernel witnesses
         run: |
           set -euo pipefail
