@@ -170,6 +170,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy for the SSM certificate
+        run: python3 -m pip install numpy==2.3.5
       - name: Check soundness against enumeration, ladder verdicts and tamper controls
         run: |
           set -euo pipefail
