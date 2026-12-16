@@ -47,6 +47,7 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `FujimotoOrigami/SpectreTransport.lean` | Closed-frame transport obstruction and neutral seven-port alphabet |
 | `FujimotoOrigami/SpectreCollar.lean` | Neutral three-arm layer/terminal interface |
 | `FujimotoOrigami/SpectreIntercell.lean` | Source-bound tripod obstruction to whole vertex layer blocks |
+| `FujimotoOrigami/ContextCertificate.lean` | Faithful-rounding error transport, sharp correlated width, kernel-checked accept/refuse for next-token decisions |
 | `research/scripts/mixed_cost_check.py` | Exhaustive check of the mixed-cost conjecture and ideal minimum-count witness reconstruction |
 | `research/scripts/calibration_selector.py` | Exact tolerance-aware bounded selector and Lean witness generation |
 | `research/scripts/calibration_profiles.py` | Nonuniform width-aware bounded Pareto selector and ordinary Lean replay |
@@ -59,6 +60,9 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `research/manufacturing-calibration-search.md` | Finite search completeness theorem and certificate/reproduction boundaries |
 | `research/manufacturing-calibration-profiles.md` | Second calibration increment, dimension-aware selector and six-arm paper study |
 | `research/manufacturing-calibration.md` | Conditional calibration results, exact replay and unexecuted matched paper experiment |
+| `research/scripts/context_certificate.py` | Exact next-token certificate producer and Lean witness export; independent `check_context_certificate.py` |
+| `research/llm-context-certificate.md` | Quantised next-token certificate: semantics, ladder results and obligation ledger |
+| `research/directions/llm-context-transport.md` | Research charter: origami error-transport results applied to context maps on finite tensor lattices |
 | `research/spectre-fujimoto.md` | Spectre source contract, obstructions, abstract interface, verification and remaining geometry obligations |
 | `research/spectre-junctions.md` | D3.3b/D3.4 exact neutral-port junctions, closed collar witnesses and intercell obstruction |
 | `research/finite-regime.md` | Research scaffold: the approximations compared after finitely many folds, with open obligations |

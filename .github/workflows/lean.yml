@@ -165,3 +165,27 @@ jobs:
           python3 research/scripts/calibration_profile_specimens.py --output-dir "$tmp"
           python3 research/scripts/check_calibration_profile_specimens.py "$tmp"
           python3 research/scripts/calibration_observations.py --plan "$tmp/fujimoto-calibration-profile-plan.json" --observations "$tmp/fujimoto-calibration-profile-measurements.csv" --output "$tmp/checked.csv"
+  context-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Check soundness against enumeration, ladder verdicts and tamper controls
+        run: python3 -m unittest discover -s research/scripts -p test_context_certificate.py -v
+      - name: Fresh certificates, independent replay and kernel witnesses
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          for f in 0 1 2 3; do
+            inst=research/context-certificate/instances/ladder-f$f.json
+            python3 research/scripts/context_certificate.py "$inst" --output "$tmp/f$f.json" --lean-output "$tmp/f$f.lean"
+            python3 research/scripts/check_context_certificate.py "$tmp/f$f.json" "$inst"
+          done
+          for f in 0 3; do lake env lean "$tmp/f$f.lean"; done
+          test ! -e "$tmp/f1.lean" && test ! -e "$tmp/f2.lean"
+          lake env lean research/scripts/context_certificate_controls.lean
+      - name: Audit context-certificate theorem axioms
+        run: |
+          set -o pipefail
+          lake env lean research/scripts/context_certificate_axioms.lean | python3 research/scripts/check_spectre_axioms.py research/scripts/context_certificate_axioms.lean

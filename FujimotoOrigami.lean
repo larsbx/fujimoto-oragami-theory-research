@@ -38,3 +38,4 @@ public import FujimotoOrigami.SpectreCorner
 public import FujimotoOrigami.SpectreTransport
 public import FujimotoOrigami.SpectreCollar
 public import FujimotoOrigami.SpectreIntercell
+public import FujimotoOrigami.ContextCertificate

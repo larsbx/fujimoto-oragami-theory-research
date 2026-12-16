@@ -1,7 +1,7 @@
 # Context transport on finite tensor lattices
 
 **Research direction:** `research/llm-context-transport`  
-**Status:** proposed research charter; no new theorem or empirical result is asserted here.  
+**Status:** proposed research charter; first increment of obligations 1 and 4 in [llm-context-certificate.md](../llm-context-certificate.md).  
 **Common verified source base:** [`f55215556db2f0ce2e360447fae0924a7a35d931`](https://github.com/larsbx/fujimoto-oragami-theory-research/commit/f55215556db2f0ce2e360447fae0924a7a35d931) (merged PR #15, December 9, 2026).
 
 ## Research foundation
