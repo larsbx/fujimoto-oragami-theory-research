@@ -1,0 +1,19 @@
+{
+ "model": "state-spaces/mamba-130m-hf",
+ "license": "apache-2.0",
+ "model_sha256": "1a5ed29c492ef4d485df3b7c2c8109771696589855b2162ad1ba618b6067cbea",
+ "config_sha256": "784825b6b6cdde47a1602278db0e66d6764169af4a8e662404701bc636a2686a",
+ "extraction_sha256": "b8aaa14d74f80cfb85a9da728a7d845c9a80573e0055768775891735b3969d59",
+ "prompt": "Origami is the art of",
+ "ids": [
+  3980,
+  304,
+  7588,
+  310,
+  253,
+  1445,
+  273
+ ],
+ "layer": 23,
+ "float_argmax": 6153
+}
