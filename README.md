@@ -62,7 +62,7 @@ All results are stated over an arbitrary field of characteristic 0. Irrationals 
 | `research/manufacturing-calibration.md` | Conditional calibration results, exact replay and unexecuted matched paper experiment |
 | `research/scripts/context_certificate.py` | Exact next-token certificate producer and Lean witness export; independent `check_context_certificate.py` |
 | `research/scripts/context_certificate_ssm.py` | Diagonal selective-SSM certificate with sound float screen; `mamba_reference.py` extraction and independent `check_context_certificate_ssm.py` |
-| `research/context-certificate/mamba-130m/` | Mamba-130m last-layer state reports: refuse at ≤ 7, unresolved at 8, accept at ≥ 9 fractional bits on three prompts |
+| `research/context-certificate/mamba-130m/` | Mamba-130m last-layer state reports: refuse at ≤ 7, unresolved at 8, accept at ≥ 9 fractional bits on three prompts; `allayer/`: all 24 layers rounded, rigorous Arb-replayed refutations up to 15–16 fractional bits |
 | `research/llm-context-certificate.md` | Quantised next-token certificate: semantics, ladder results and obligation ledger |
 | `research/directions/llm-context-transport.md` | Research charter: origami error-transport results applied to context maps on finite tensor lattices |
 | `research/spectre-fujimoto.md` | Spectre source contract, obstructions, abstract interface, verification and remaining geometry obligations |

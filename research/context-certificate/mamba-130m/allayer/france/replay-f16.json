@@ -1,0 +1,12 @@
+{
+ "f": 16,
+ "target": 275,
+ "rival": 253,
+ "margin_mid": -1.322062839657514,
+ "margin_rad": 8.938818435858312e-152,
+ "refuted": true,
+ "overridden_directions": 0,
+ "min_rounding_slack": 7.497680785547725e-16,
+ "precision_bits": 768,
+ "final_x_radius": 3.022725649132113e-153
+}

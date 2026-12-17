@@ -99,6 +99,60 @@ python3 research/scripts/check_context_certificate_ssm.py r.json france.npz fran
 The 160 MB extracted arrays are not committed. The metadata pins the model, config and extraction
 script hashes.
 
+## All 24 layers rounded (Mamba-130m)
+
+Semantics: every layer's SSM state is rounded faithfully onto 2^−f ℤ at every prompt step, and all
+other computation is real-valued and exact. Later layers read earlier states through RMSNorm, conv,
+SiLU, softplus and exp, so the decision is no longer affine in the errors and `acceptT` does not apply.
+
+**Refuting is rigorous.**
+1. `mamba_allayer_search.py` (PyTorch) proposes a rounding: straight-through greedy floor/ceil along
+   the margin gradient, 4 rounds.
+2. `mamba_allayer_replay.py` (python-flint/Arb, 768 bits) replays that rounding in the real-valued
+   model. Each chosen lattice value v must satisfy |v − x| < ε for the whole Arb ball enclosing the
+   pre-rounding value x, so v ∈ {⌊x⌋, ⌈x⌉} whatever x is inside the ball and the trajectory is faithful.
+3. The refutation holds iff the final ball (L_j − L_k)·(g ⊙ r_T) lies entirely at or below 0. The final
+   RMSNorm is a positive scale, so it can be dropped.
+
+**Results** (`context-certificate/mamba-130m/allayer/`; witnesses pinned in `witnesses.sha256`):
+
+| Prompt | First-order estimate | Rigorous refutation | Margin at that f | Search finds no flip from |
+| --- | --- | --- | --- | --- |
+| France → " in" | 17.4 bits | f = 14, 15, 16 (rival " the") | −1.322 ± 10⁻¹⁵¹ | f = 17 |
+| Origami → " creating" | 16.5 bits | f = 15 (rival 2403) | −4.359 ± 10⁻¹⁵⁰ | f = 16 |
+| fib → " fib" | 17.2 bits | f = 16 (rival " n") | −3.124 ± 10⁻¹⁴⁸ | f = 17 |
+
+- No replay had to override a proposed direction.
+- The smallest rounding slack, ε − |v − x|, was 7.5·10⁻¹⁶ against ball radii of about 10⁻¹⁵⁰.
+
+**Reading.**
+- With every layer rounded, the next token on these prompts is provably *not* robust at 16 (France,
+  fib) or 15 (origami) fractional bits. Last-layer rounding needed only 9.
+- The first-order width per layer is roughly uniform, about 2¹⁵ ε, over layers 0–20; the last three
+  layers contribute about 1% (`search.json`, `per_layer`).
+- The fragility therefore lives in the early and middle layers' states. The last-layer-only
+  certificate measured the least sensitive layer.
+
+**Accepting is open (negative result).**
+- The first-order width is a linearisation, not a bound.
+- Naive interval (box) propagation through the nonlinear layers is vacuous. Even with ε = 2⁻⁴⁰ the box
+  radius grows from about 10⁻⁹ to 10⁻⁵, 0.1, 10⁹ and 10¹⁸³ over the first four layers. Every coordinate
+  of the 1536-wide hidden state is treated as independent.
+- Arb shows the same blow-up from 2⁻⁷⁶⁸, about 2¹⁰ per layer. That is why the replay runs at 768 bits:
+  at 256 bits a ball straddled the lattice in layer 22.
+- A sound all-layer accept needs correlated propagation through the nonlinearities: zonotopes (DeepZ /
+  DeepPoly style, with error symbols for the 24 · T · 1536 · 16 rounding terms) or a Lipschitz/Taylor
+  model per layer. It stays open. The first-order estimate puts the true threshold at about 17–18 bits,
+  so a tight method should close it within one or two bits of the refutations; that is a conjecture.
+
+**Reproduce** (one witness, about 2.5 min):
+
+```sh
+python3 research/scripts/mamba_allayer_replay.py MODEL_DIR \
+  research/context-certificate/mamba-130m/allayer/france/witness-f16-k253.npz \
+  --ids 510 5347 273 6181 310 --bits 16 --target 275 --rival 253
+```
+
 ## Evidence
 
 | Kind | Item |
@@ -107,10 +161,11 @@ script hashes.
 | Kernel controls | `context_certificate_controls.lean`: check true at f = 3, false at f = 0, 1, 2; f = 0 flip replay; the charter's x ↦ R(x/2 + 1/4) counterexample keeps 0 and 1 apart for 8 steps |
 | Executable | `context_certificate.py` (producer, Lean export only for accept/refuse); `check_context_certificate.py` (independent: backward-recurrence gains, its own tie rule, its own replay) |
 | SSM executables | `mamba_reference.py` (extraction), `context_certificate_ssm.py`, `check_context_certificate_ssm.py`; the independent checker confirmed every committed f = 7, 8, 9 and 20 report |
+| All-layer executables | `mamba_allayer_search.py` (witness search, first-order widths), `mamba_allayer_replay.py` (Arb ball replay, the only trusted step) |
 | SSM tests | `test_context_certificate_ssm.py`: exhaustive soundness on tiny diagonal SSMs, a screen that never wrongly clears, exact width agreement with the general certificate for constant Ābar, checker tamper controls; a mutated κ recurrence fails two tests |
 | Tests | `test_context_certificate.py`: 400 seeded random instances against exhaustive enumeration (accept ⇒ no flip, refuse ⇒ flip, lower ≤ truth ≤ realised, correlated ≤ interval width); pinned ladder; tamper controls (substituted weight, omitted or reordered steps, non-faithful witness entry, flipped witness bit, forged accept, forged bound, stale source, cross-instance, duplicate or missing rivals, unknown keys) |
 
-## Obligation ledger (2026-12-16, updated)
+## Obligation ledger (2026-12-17)
 
 | Item | State |
 | --- | --- |
@@ -123,7 +178,8 @@ script hashes.
 | Float screen | sound by γ_n accounting; tested never to clear a rival that exact arithmetic does not; not formalised |
 | Tighter enclosure using lattice structure of eₛ (closes "box loose" cases) | open |
 | Stronger witness search (closes "missed flip" cases) | open |
-| Public weights instance | done for Mamba-130m's last-layer state (3 prompts); all-layer rounding is open (later layers are nonlinear in earlier states) |
+| Public weights instance | done for Mamba-130m's last-layer state (3 prompts) |
+| All-layer rounding | refutation rigorous by Arb replay (France f ≤ 16, origami f ≤ 15, fib f ≤ 16); sound accept open: box propagation vacuous, needs zonotope/Taylor-model propagation |
 | Per-step precision Pareto (obligation 5) | open; the semantics already allows a per-step fₜ |
 | Softmax (obligation 6) | refused by construction |
 
