@@ -133,19 +133,75 @@ SiLU, softplus and exp, so the decision is no longer affine in the errors and `a
 - The fragility therefore lives in the early and middle layers' states. The last-layer-only
   certificate measured the least sensitive layer.
 
-**Accepting is open (negative result).**
-- The first-order width is a linearisation, not a bound.
-- Naive interval (box) propagation through the nonlinear layers is vacuous. Even with ε = 2⁻⁴⁰ the box
-  radius grows from about 10⁻⁹ to 10⁻⁵, 0.1, 10⁹ and 10¹⁸³ over the first four layers. Every coordinate
-  of the 1536-wide hidden state is treated as independent.
-- Arb shows the same blow-up from 2⁻⁷⁶⁸, about 2¹⁰ per layer. That is why the replay runs at 768 bits:
-  at 256 bits a ball straddled the lattice in layer 22.
-- A sound all-layer accept needs correlated propagation through the nonlinearities: zonotopes (DeepZ /
-  DeepPoly style, with error symbols for the 24 · T · 1536 · 16 rounding terms) or a Lipschitz/Taylor
-  model per layer. It stays open. The first-order estimate puts the true threshold at about 17–18 bits,
-  so a tight method should close it within one or two bits of the refutations; that is a conjecture.
+**Accepting by zonotope propagation** (`mamba_zonotope.py`). The semantics is the same real-valued
+model, with every layer's state perturbed by any |e| < ε at every step. That covers every faithful
+rounding. Every value is a zonotope c + Gε + diag(r)η: ε are shared symbols, η are private to one
+element.
+- **Linear maps** act exactly on (c, G).
+- **Elementwise nonlinearities** are linearised at the centre. The Taylor remainder
+  ½·sup|φ''|·ρ² goes to r (silu ≤ ½, softplus ≤ ¼, rsqrt on [max(c − ρ, ε_norm), ·]).
+- **The selective scan** is linearised as a whole.
+  - Its first-order part keeps the shared generators exactly.
+  - Its second-order remainder (exp curvature, (Ã − A)·d, δv·δB, δC·d) is bounded by an interval
+    recurrence.
+  - exp(AΔ̃) is bounded through max(Δ − ρ, 0), because trained |A| reaches about 10⁴.
+  - Rounding errors are boxed per (t, c).
+- **The decision** is linear: the final RMSNorm is a positive scale, so each rival's bound is
+  (L_j − L_k)·(g ⊙ x_T) over the zonotope.
+- **Floating point** is accounted for by adding TAU·Σ|terms| (TAU = 2⁻³⁶) to every operation, as in
+  the float screen. This assumes NumPy's exp/log1p/sqrt are accurate to 2¹³ ulp. It is sound by
+  accounting and tested, not formalised.
 
-**Reproduce** (one witness, about 2.5 min):
+What made it work, each step found by measuring growth per layer:
+
+| Variant | Residual radius growth per layer |
+| --- | --- |
+| interval boxes | vacuous by layer 4 at ε = 2⁻⁴⁰ |
+| zonotope + order reduction to K generators (ℓ1, Girard or PCA boxing) | ×3–10 even at ε = 2⁻⁴⁰, because reduction destroys correlation |
+| no reduction: keep all 7,680 · 24 generators, float32 storage, two passes per layer | roughly additive at first order |
+| + lift private radii to local generators at in_proj, x_proj, dt_proj | removes ×10 per-projection amplification of second-order terms; stable through 24 layers at ε = 2⁻²⁴ |
+
+Without reduction the generator part of a layer is its nominal Jacobian applied column by column.
+Each layer therefore runs twice:
+1. column chunks in "record" mode, accumulating Σ|G| per node;
+2. once in "replay" mode, computing private radii and remainders from those sums.
+
+The cost is about 1 h and about 5 GB per prompt at T = 5. Both grow with T², T³.
+
+**Results.**
+
+| Prompt | f = 22 | f = 23 | f = 24 |
+| --- | --- | --- | --- |
+| France → " in" | diverges (layer 12) | diverges (radius ×2 per layer from layer 11; stopped) | **accept**: all 50,279 rivals (50,176 by box screen, 103 by exact zonotope); worst lower bound +0.231 (rival 3052, centre 72.2); " the" clears with first-order width ≈ 0.044 |
+
+So for France, with every layer's state rounded, the next token is:
+- **provably not robust at ≤ 16 fractional bits** (Arb-replayed witness);
+- **provably robust at 24 fractional bits** (zonotope).
+
+The bracket is 8 bits. The first-order estimate (17.4 bits) and the search (no flip at 17) suggest
+most of the gap belongs to the method. At f = 24 the bound's private part is still small, but the
+residual radius grows ×2–10 in the last four layers. A Taylor model of order 2, or symbolic
+remainders, would be the next lever.
+
+**Soundness evidence** (`test_mamba_zonotope.py`, NumPy only, in CI):
+- Every sampled point lies inside the enclosure. Shared ε and private η are pushed to vertices,
+  state errors are taken at ±ε(1 − 2⁻³⁰) and at floor/ceil.
+- This is checked for each primitive, the scan, a layer with purely private input, and full tiny
+  3-layer models at ε from 2⁻⁷ to 2⁻²⁰.
+- Two-pass results equal one-pass results for chunk sizes 1, 6 and 10⁶.
+- Removing any one of these terms breaks a test: the Taylor remainder, the product remainder, the
+  rounding box, the scan remainder, the exp curvature, (Ã − A)·d, δv·δB, C's private radius, the
+  replayed generator sums, Δ's recorded sums, the lift, or the local box.
+- Only the floating-point slack terms (TAU, and the float32 storage loss) survive mutation. They sit
+  far below sampling resolution.
+
+**Reproduce.** Zonotope accept (about 1 h, 5 GB):
+
+```sh
+python3 research/scripts/mamba_zonotope.py MODEL_DIR --ids 510 5347 273 6181 310 --target 275 --bits 24
+```
+
+Replay one witness (about 2.5 min):
 
 ```sh
 python3 research/scripts/mamba_allayer_replay.py MODEL_DIR \
@@ -161,7 +217,8 @@ python3 research/scripts/mamba_allayer_replay.py MODEL_DIR \
 | Kernel controls | `context_certificate_controls.lean`: check true at f = 3, false at f = 0, 1, 2; f = 0 flip replay; the charter's x ↦ R(x/2 + 1/4) counterexample keeps 0 and 1 apart for 8 steps |
 | Executable | `context_certificate.py` (producer, Lean export only for accept/refuse); `check_context_certificate.py` (independent: backward-recurrence gains, its own tie rule, its own replay) |
 | SSM executables | `mamba_reference.py` (extraction), `context_certificate_ssm.py`, `check_context_certificate_ssm.py`; the independent checker confirmed every committed f = 7, 8, 9 and 20 report |
-| All-layer executables | `mamba_allayer_search.py` (witness search, first-order widths), `mamba_allayer_replay.py` (Arb ball replay, the only trusted step) |
+| All-layer executables | `mamba_allayer_search.py` (witness search, first-order widths), `mamba_allayer_replay.py` (Arb ball replay, trusted for refutation), `mamba_zonotope.py` (zonotope accept) |
+| All-layer tests | `test_mamba_zonotope.py`: enclosure of vertex-sampled points for every primitive, the scan, a private-input layer and tiny full models; two-pass = one-pass; every soundness term mutation-killed |
 | SSM tests | `test_context_certificate_ssm.py`: exhaustive soundness on tiny diagonal SSMs, a screen that never wrongly clears, exact width agreement with the general certificate for constant Ābar, checker tamper controls; a mutated κ recurrence fails two tests |
 | Tests | `test_context_certificate.py`: 400 seeded random instances against exhaustive enumeration (accept ⇒ no flip, refuse ⇒ flip, lower ≤ truth ≤ realised, correlated ≤ interval width); pinned ladder; tamper controls (substituted weight, omitted or reordered steps, non-faithful witness entry, flipped witness bit, forged accept, forged bound, stale source, cross-instance, duplicate or missing rivals, unknown keys) |
 
@@ -179,7 +236,7 @@ python3 research/scripts/mamba_allayer_replay.py MODEL_DIR \
 | Tighter enclosure using lattice structure of eₛ (closes "box loose" cases) | open |
 | Stronger witness search (closes "missed flip" cases) | open |
 | Public weights instance | done for Mamba-130m's last-layer state (3 prompts) |
-| All-layer rounding | refutation rigorous by Arb replay (France f ≤ 16, origami f ≤ 15, fib f ≤ 16); sound accept open: box propagation vacuous, needs zonotope/Taylor-model propagation |
+| All-layer rounding | refutation rigorous by Arb replay (France f ≤ 16, origami f ≤ 15, fib f ≤ 16); accept by zonotope propagation at f = 24 (France); 8-bit gap between the two |
 | Per-step precision Pareto (obligation 5) | open; the semantics already allows a per-step fₜ |
 | Softmax (obligation 6) | refused by construction |
 

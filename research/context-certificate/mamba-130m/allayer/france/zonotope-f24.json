@@ -1,0 +1,56 @@
+{
+ "ids": [
+  510,
+  5347,
+  273,
+  6181,
+  310
+ ],
+ "target": 275,
+ "results": [
+  {
+   "bits": 24,
+   "target": 275,
+   "accept": true,
+   "worst_rival": 3052,
+   "worst_lower": 0.23082670693116825,
+   "worst_centre": 72.20275914873548,
+   "screen_cleared": 50176,
+   "exact_checked": 103,
+   "failing": 0,
+   "generators": 184320
+  }
+ ],
+ "code": "research/scripts/mamba_zonotope.py at commit ec79bc5",
+ "model_sha256": "1a5ed29c\u2026cbea (state-spaces/mamba-130m-hf model.safetensors)",
+ "radius_per_layer": [
+  9.461e-05,
+  0.0002322,
+  0.0003937,
+  0.0004861,
+  0.0006769,
+  0.0007805,
+  0.0009914,
+  0.001595,
+  0.002169,
+  0.002582,
+  0.003452,
+  0.004431,
+  0.005821,
+  0.007936,
+  0.009843,
+  0.01265,
+  0.0149,
+  0.01784,
+  0.02414,
+  0.03578,
+  0.06099,
+  0.1693,
+  0.3486,
+  3.531
+ ],
+ "diverged": {
+  "22": "radius inf at layer 13",
+  "23": "stopped at layer 14, radius doubling per layer (0.104)"
+ }
+}

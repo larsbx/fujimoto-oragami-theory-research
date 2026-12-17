@@ -309,33 +309,35 @@ def rival_q(W, target):
     return (E[target] - E) * g
 
 
-def layer_twopass(eps, x, W, l, cfg, chunk):
-    """One layer on a residual whose generators are kept exactly (float32 storage), column chunk by chunk."""
+def layer_twopass(eps, x, W, l, cfg, chunk, buf):
+    """One layer on a residual whose generators are kept exactly in buf (float32), updated in place:
+    columns are independent, so each chunk's output overwrites its own input columns."""
     rec = ZOps(eps, "record")
-    loss = 0.0
     rep = ZOps(eps, "replay" if x.m else None)
-    new_cols = x.c.shape[0] * cfg["intermediate_size"]
-    G = np.empty(x.c.shape + (x.m + new_cols,), dtype=np.float32)
-    for j in range(0, x.m, chunk):
-        e = min(j + chunk, x.m)
+    m, loss = x.m, 0.0
+    gen_in = x.gen if m else 0.0  # before the in-place pass overwrites x's columns
+    for j in range(0, m, chunk):
+        e = min(j + chunk, m)
         rec.k = 0
-        out = layer(rec, Z(x.c, x.G[..., j:e].astype(np.float64), np.zeros_like(x.r)), W, l, cfg)
-        G[..., j:e] = out.G
-        loss = loss + up(np.abs(out.G - G[..., j:e]).sum(-1))
+        out = layer(rec, Z(x.c, buf[..., j:e].astype(np.float64), np.zeros_like(x.r)), W, l, cfg)
+        buf[..., j:e] = out.G
+        loss = loss + up(np.abs(out.G - buf[..., j:e]).sum(-1))
         del out
     rep.table = rec.acc
-    out = layer(rep, Z(x.c, np.zeros(x.c.shape + (0,)), x.r, x.gen if x.m else 0.0), W, l, cfg)
-    assert out.m == new_cols
-    G[..., x.m:] = out.G
-    loss = loss + up(np.abs(out.G - G[..., x.m:]).sum(-1))
-    return Z(out.c, G, up(out.r + loss))
+    out = layer(rep, Z(x.c, np.zeros(x.c.shape + (0,)), x.r, gen_in), W, l, cfg)
+    n = out.m
+    buf[..., m:m + n] = out.G
+    loss = loss + up(np.abs(out.G - buf[..., m:m + n]).sum(-1))
+    return Z(out.c, buf[..., :m + n], up(out.r + loss))
 
 
 def forward_twopass(W, cfg, ids, eps, chunk=2048, log=None):
-    x = Z.const(W["backbone.embeddings.weight"].astype(np.float64)[list(ids)])
-    x = Z(x.c, x.G.astype(np.float32), x.r)
-    for l in range(cfg["num_hidden_layers"]):
-        x = layer_twopass(eps, x, W, l, cfg, chunk)  # the previous residual is freed here
+    c = W["backbone.embeddings.weight"].astype(np.float64)[list(ids)]
+    L, T, DI = cfg["num_hidden_layers"], len(ids), cfg["intermediate_size"]
+    buf = np.empty(c.shape + (L * T * DI,), dtype=np.float32)
+    x = Z(c, buf[..., :0], np.zeros(c.shape))
+    for l in range(L):
+        x = layer_twopass(eps, x, W, l, cfg, chunk, buf)
         if log:
             log(l, x)
     return x
