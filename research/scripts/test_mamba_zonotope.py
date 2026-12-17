@@ -61,6 +61,9 @@ class Primitives(Enclosure):
         W = np.random.default_rng(1).normal(size=(4, 3))
         self.check_op("lift", lambda z: ZOps(0).linear_lift(z, W), lambda x: x @ W.T, [(2, 3)])
 
+    def test_lift(self):
+        self.check_op("lift", ZOps(0).lift, lambda x: x, [(2, 3)])
+
     def test_conv(self):
         k, b = np.random.default_rng(3).normal(size=(3, 4)), np.ones(3)
         self.check_op("conv", lambda z: ZOps(0).conv(z, k, b), lambda x: PointOps.conv(x, k, b), [(5, 3)])

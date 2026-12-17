@@ -159,14 +159,17 @@ What made it work, each step found by measuring growth per layer:
 | interval boxes | vacuous by layer 4 at ε = 2⁻⁴⁰ |
 | zonotope + order reduction to K generators (ℓ1, Girard or PCA boxing) | ×3–10 even at ε = 2⁻⁴⁰, because reduction destroys correlation |
 | no reduction: keep all 7,680 · 24 generators, float32 storage, two passes per layer | roughly additive at first order |
-| + lift private radii to local generators at in_proj, x_proj, dt_proj | removes ×10 per-projection amplification of second-order terms; stable through 24 layers at ε = 2⁻²⁴ |
+| + lift private radii to local generators before in_proj and after x_proj; box local generators per (t, c) before out_proj | removes the ×10 per-projection amplification of second-order terms (boxed radii through \|W\|); stable through 24 layers at ε = 2⁻²⁴ |
+| same without the in_proj lift | diverges by layer 8 at ε = 2⁻²⁴ |
+| lifting before x_proj instead of after | 6% tighter at layer 8, but T·1536 local columns on 1536-wide tensors: O(T²) memory, 11.6 GB at T = 7 |
 
 Without reduction the generator part of a layer is its nominal Jacobian applied column by column.
 Each layer therefore runs twice:
 1. column chunks in "record" mode, accumulating Σ|G| per node;
 2. once in "replay" mode, computing private radii and remainders from those sums.
 
-The cost is about 1 h and about 5 GB per prompt at T = 5. Both grow with T², T³.
+The cost is about 1 h and 5 GB at T = 5. The float32 generator buffer is 24·T²·1536·768·4 bytes, so 5.5 GB at T = 7 and
+11.3 GB at T = 10. The fib prompt (T = 10) does not fit this 15 GB machine.
 
 **Results.**
 

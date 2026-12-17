@@ -121,6 +121,15 @@ class ZOps:
         fp = TAU * ((np.abs(z.c) + z.gen + z.r) @ np.abs(W).T + (0 if b is None else np.abs(b)))
         return self._out(Z(c, np.concatenate([np.matmul(W, z.G), new.reshape(T, W.shape[0], T * d)], -1), up(fp)))
 
+    def lift(self, z):
+        """Lift the private radii to fresh shared generators, one per element (exact)."""
+        if self.mode == "record":
+            return self._out(z)
+        n = z.r.size
+        new = np.zeros((n, n))
+        new[np.arange(n), np.arange(n)] = z.r.reshape(-1)
+        return self._out(Z(z.c, np.concatenate([z.G, new.reshape(z.r.shape + (n,))], -1), np.zeros_like(z.r), z.extra))
+
     def localbox(self, z, m0):
         """Box the generators created inside this layer (columns m0 onward) into the private radius."""
         if self.mode == "record":
@@ -253,6 +262,7 @@ class PointOps:
     linear = staticmethod(lambda x, W, b=None: x @ W.T + (0 if b is None else b))
     linear_lift = linear
     localbox = staticmethod(lambda z, m0: z)
+    lift = staticmethod(lambda z: z)
     add = staticmethod(np.add)
     mul = staticmethod(np.multiply)
     scale = staticmethod(np.multiply)
@@ -284,9 +294,9 @@ def layer(ops, x, W, l, cfg):
     xz = ops.linear_lift(hin, W[p + "in_proj.weight"].astype(np.float64))
     u0, gate = xz[..., :DI], xz[..., DI:]
     u = ops.silu(ops.conv(u0, W[p + "conv1d.weight"][:, 0, :].astype(np.float64), W[p + "conv1d.bias"].astype(np.float64)))
-    proj = ops.linear_lift(u, W[p + "x_proj.weight"].astype(np.float64))
+    proj = ops.lift(ops.linear(u, W[p + "x_proj.weight"].astype(np.float64)))
     dtr, B, C = proj[..., :R], proj[..., R:R + DS], proj[..., R + DS:R + 2 * DS]
-    delta = ops.softplus(ops.linear_lift(dtr, W[p + "dt_proj.weight"].astype(np.float64), W[p + "dt_proj.bias"].astype(np.float64)))
+    delta = ops.softplus(ops.linear(dtr, W[p + "dt_proj.weight"].astype(np.float64), W[p + "dt_proj.bias"].astype(np.float64)))
     A = -np.exp(W[p + "A_log"].astype(np.float64))
     y = ops.ssm(delta, ops.mul(delta, u), B, C, A, W[p + "D"].astype(np.float64), u)
     y = ops.localbox(ops.mul(y, ops.silu(gate)), getattr(x, "m", 0))
