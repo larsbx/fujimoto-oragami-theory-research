@@ -185,10 +185,44 @@ Brackets with every layer's state rounded, refutation (Arb replay) vs accept (zo
 - origami: **(15, 27]**. The accept at 27 has a wide margin (+9.6 of 10.4), so a lower f likely
   passes too; each run takes about 4 h at T = 7, so it was not bisected.
 
-The first-order estimates (17.4 and 16.5 bits) and the search (no flip one bit above the
-refutation) suggest most of each gap belongs to the method. At the accepting precisions the private
-part stays small, but the residual radius grows ×2–4 per layer in the last four layers. A Taylor
-model of order 2, or symbolic remainders, would be the next lever.
+**Where the gap comes from** (France, f = 24; the diagnostics are in the scratch scripts, not CI).
+
+1. *Not first order.* An unsound run with every remainder removed gives margin spreads within 13%
+   of the exact linear widths from autograd (rival 3052: 0.0649 against 0.0576; " the": 0.0495
+   against 0.0439). Boxing rounding errors per (t, c) and keeping all generators costs almost nothing.
+2. *Second-order remainders, boxed per element.* Each lifted column's contribution to the margin is
+   linear in its private radius r_y[t, c], which splits the exact spread by source:
+
+   | Rival | rounding | scan remainder | scan private | gate silu | y·silu(g) | boxed local generators | total |
+   | --- | --- | --- | --- | --- | --- | --- | --- |
+   | 671 | 0.056 | 0.020 | 0.008 | 0.009 | 0.030 | 0.395 | 0.518 |
+   | 253 " the" | 0.049 | 0.015 | 0.006 | 0.006 | 0.022 | 0.274 | 0.373 |
+
+   The local generators carry the RMSNorm and conv-silu remainders lifted at in_proj and x_proj.
+3. *The reported worst bound was a screen value.* The exact bounds at f = 24 are far from marginal:
+   rival 671 is about +37.1 (screen +0.217) and " the" is +3.82. `certify` now always bounds the
+   200 lowest screened rivals exactly. What fails below 24 bits is the radius diverging, not the margin.
+
+Two sound refinements followed from this.
+- **Local curvature intervals** for silu'' and softplus'' on [c − ρ, c + ρ] replace the global ½
+  and ¼. At the typical dt pre-activation of −5, softplus'' ≈ 0.0066.
+- **A rank-one RMSNorm scale.** inv is one scalar per step, so its radius is lifted before x·inv and
+  stays one symbol instead of 768 boxes |x_i|·r_inv. Those boxes cost most on the outlier coordinates
+  (|x_i| up to about 800).
+
+Together they shrink the f = 24 spreads by about 1.5–2× and the f = 22 radius at layer 7 from
+1.07·10⁻² to 7.2·10⁻³ (pure first-order scaling: 6.4·10⁻³). f = 22 still diverges from layer 11.
+There the private radii are ≤ 3·10⁻³ against generators of about 2·10⁻², yet the residual radius at
+layer 12 is 0.15 against about 0.014 for first order. The generators have become mostly lifted
+second-order mass from many small, comparable sources: δx² in RMSNorm, products, scan, gate.
+
+**Next lever: second order in the margin direction.** Per-element boxing charges every one of the
+roughly 10⁴ remainders per node at its own worst vertex simultaneously, and in the margin they add
+without cancellation. The actual second-order term is a quadratic form εᵀQε in the shared symbols.
+Bounding it in the margin direction, with adjoint sensitivities and a spectral or sign-split bound on
+Q, could recover cancellation of order √(#elements). This is a separate project. It needs a rigorous
+upper bound on ‖D·G‖₂ for 7680 × 184k matrices (Hölder and Frobenius bounds give nothing back), and
+is not attempted here.
 
 **Soundness evidence** (`test_mamba_zonotope.py`, NumPy only, in CI):
 - Every sampled point lies inside the enclosure. Shared ε and private η are pushed to vertices,
