@@ -52,5 +52,18 @@
  "diverged": {
   "22": "radius inf at layer 13",
   "23": "stopped at layer 14, radius doubling per layer (0.104)"
+ },
+ "reproduced": {
+  "code": "research/scripts/mamba_zonotope.py at commit 4d2f319 with --lift-xproj-input",
+  "bits": 24,
+  "target": 275,
+  "accept": true,
+  "worst_rival": 3052,
+  "worst_lower": 0.2248895715121222,
+  "worst_centre": 72.20275914873548,
+  "screen_cleared": 50176,
+  "exact_checked": 103,
+  "failing": 0,
+  "generators": 184320
  }
 }

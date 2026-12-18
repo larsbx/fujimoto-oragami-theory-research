@@ -175,7 +175,7 @@ The cost is about 1 h and 5 GB at T = 5. The float32 generator buffer is 24·T²
 
 | Prompt (T) | Lift | Diverges or stalls | Accepted at | Worst rival bound |
 | --- | --- | --- | --- | --- |
-| France → " in" (5) | x_proj input | f = 22 (inf at layer 13), f = 23 (×2 per layer from layer 11) | **f = 24**: all 50,279 rivals (50,176 by box screen, 103 exact) | +0.231 (rival 3052, centre 72.2) |
+| France → " in" (5) | x_proj input | f = 22 (inf at layer 13), f = 23 (×2 per layer from layer 11) | **f = 24**: all 50,279 rivals (50,176 by box screen, 103 exact) | +0.231 (rival 3052, centre 72.2); +0.225 when reproduced on the current code |
 | France (5) | x_proj output | f = 24: ≈ 60% looser by layer 16 (run stopped by a machine restart) | — | — |
 | Origami → " creating" (7) | x_proj output | f = 24 (×2 per layer from layer 12; stopped) | **f = 27**: all rivals by box screen | +9.59 (rival 2403, centre 10.36) |
 | fib → " fib" (10) | — | not run: the generator buffer alone is 11.3 GB | — | — |
