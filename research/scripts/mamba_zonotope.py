@@ -223,7 +223,9 @@ class ZOps:
         s = self._out(Z(s.c / n + eps, s.G / n, up(s.r / n + TAU * (np.abs(s.c) / n + s.rad / n + eps)), s.extra / n))
         inv = self.elementwise(s, lambda x: x ** -0.5, lambda x: -0.5 * x ** -1.5,
                                lambda lo, hi: widen(0.75 * hi ** -2.5, 0.75 * np.maximum(lo, eps) ** -2.5))
-        return self.scale(self.mul(z, inv), w)
+        # inv is one scalar per row: lift its radius (one column per row) so x·inv keeps it rank one
+        # instead of d independent boxes |x_i|·r_inv.
+        return self.scale(self.mul(z, self.lift(inv)), w)
 
     def ssm(self, delta, v, B, C, A, Dv, u):
         """y_t[c] = Σ_n h_t[c,n] C_t[n] + D_c u_t[c] with h_t = (exp(Δ_t A) ⊙ h_{t−1} + v_t B_t) + e_t, |e_t| < eps."""
@@ -398,20 +400,28 @@ def margin_lower(q, z, chunk=8192):
     return q @ z.c - up(spread + np.abs(q) @ z.r + fp)
 
 
-def certify(W, cfg, ids, target, bits, chunk=2048, exact_cap=20000, log=None):
+def certify(W, cfg, ids, target, bits, chunk=2048, exact_cap=20000, refine=200, log=None):
+    """Box-screen every rival, then bound exactly every rival the screen does not clear (up to
+    exact_cap) and the `refine` lowest it does clear, so the reported worst bound is an exact one."""
     x = forward_twopass(W, cfg, ids, 2.0 ** -bits, chunk, log)[-1]
     q = np.delete(rival_q(W, target), target, axis=0)
     rivals = np.delete(np.arange(q.shape[0] + 1), target)
     centre = q @ x.c
     box = np.nan_to_num(centre - up(np.abs(q) @ x.rad + TAU * (np.abs(q) @ (np.abs(x.c) + x.rad))), nan=-np.inf)
     lower = box.copy()
-    open_ = np.flatnonzero(box <= 0)
-    exact = open_[np.argsort(box[open_])[::-1]][:exact_cap]  # best chances first
+    order = np.argsort(box)
+    open_ = order[box[order] <= 0]
+    exact = np.concatenate([open_[::-1][:exact_cap], order[open_.size:open_.size + refine]])
     if exact.size:
-        lower[exact] = np.nan_to_num(margin_lower(q[exact], x), nan=-np.inf)
+        lower[exact] = np.maximum(box[exact], np.nan_to_num(margin_lower(q[exact], x), nan=-np.inf))
+    unchecked = np.setdiff1d(np.arange(rivals.size), exact)
     worst = int(np.argmin(lower))
+    lowest = exact[np.argsort(lower[exact])[:5]] if exact.size else []
     return dict(bits=bits, target=target, accept=bool(lower.min() > 0),
                 worst_rival=int(rivals[worst]), worst_lower=float(lower[worst]), worst_centre=float(centre[worst]),
+                worst_is_exact=bool(worst in set(exact.tolist())),
+                lowest_exact=[dict(rival=int(rivals[i]), centre=float(centre[i]), lower=float(lower[i])) for i in lowest],
+                min_box_unchecked=float(box[unchecked].min()) if unchecked.size else None,
                 screen_cleared=int(rivals.size - open_.size), exact_checked=int(exact.size),
                 failing=int((lower <= 0).sum()), generators=int(x.m))
 
