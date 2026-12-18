@@ -294,7 +294,9 @@ def layer(ops, x, W, l, cfg):
     xz = ops.linear_lift(hin, W[p + "in_proj.weight"].astype(np.float64))
     u0, gate = xz[..., :DI], xz[..., DI:]
     u = ops.silu(ops.conv(u0, W[p + "conv1d.weight"][:, 0, :].astype(np.float64), W[p + "conv1d.bias"].astype(np.float64)))
-    proj = ops.lift(ops.linear(u, W[p + "x_proj.weight"].astype(np.float64)))
+    Wx = W[p + "x_proj.weight"].astype(np.float64)
+    # Lifting u's radii (T·d_inner local columns) is tighter; lifting the 80-wide output fits larger T.
+    proj = ops.linear_lift(u, Wx) if cfg.get("lift_xproj_input") else ops.lift(ops.linear(u, Wx))
     dtr, B, C = proj[..., :R], proj[..., R:R + DS], proj[..., R + DS:R + 2 * DS]
     delta = ops.softplus(ops.linear(dtr, W[p + "dt_proj.weight"].astype(np.float64), W[p + "dt_proj.bias"].astype(np.float64)))
     A = -np.exp(W[p + "A_log"].astype(np.float64))
@@ -388,9 +390,12 @@ def main():
     p.add_argument("--target", type=int, required=True)
     p.add_argument("--bits", type=int, nargs="+", required=True)
     p.add_argument("--chunk", type=int, default=2048, help="generator columns per pass")
+    p.add_argument("--lift-xproj-input", action="store_true",
+                   help="lift x_proj's input radii (tighter, O(T^2) memory) instead of its output's")
     p.add_argument("--output", type=Path)
     a = p.parse_args()
     cfg = json.loads((a.model_dir / "config.json").read_text())
+    cfg["lift_xproj_input"] = a.lift_xproj_input
     W = load_safetensors(a.model_dir / "model.safetensors")
     out = []
     for f in a.bits:

@@ -1,0 +1,75 @@
+{
+ "ids": [
+  3980,
+  304,
+  7588,
+  310,
+  253,
+  1445,
+  273
+ ],
+ "target": 6153,
+ "results": [
+  {
+   "bits": 27,
+   "target": 6153,
+   "accept": true,
+   "worst_rival": 2403,
+   "worst_lower": 9.591290668938418,
+   "worst_centre": 10.356128267924078,
+   "screen_cleared": 50279,
+   "exact_checked": 0,
+   "failing": 0,
+   "generators": 258048
+  }
+ ],
+ "code": "research/scripts/mamba_zonotope.py at commit 0dc5978",
+ "model_sha256": "1a5ed29c\u2026cbea (state-spaces/mamba-130m-hf model.safetensors)",
+ "radius_per_layer": [
+  1.207e-05,
+  3.043e-05,
+  5.821e-05,
+  7.921e-05,
+  0.000118,
+  0.0001487,
+  0.0002268,
+  0.0003737,
+  0.000457,
+  0.0005333,
+  0.0005536,
+  0.0006208,
+  0.0007306,
+  0.000906,
+  0.001128,
+  0.001262,
+  0.001487,
+  0.001616,
+  0.002006,
+  0.002588,
+  0.00556,
+  0.01258,
+  0.02114,
+  0.08394
+ ],
+ "f24": {
+  "stopped_after_layer": 14,
+  "radius_per_layer": [
+   9.547e-05,
+   0.0002422,
+   0.0004682,
+   0.0006497,
+   0.001003,
+   0.001294,
+   0.002008,
+   0.003395,
+   0.004558,
+   0.007012,
+   0.01014,
+   0.01503,
+   0.02166,
+   0.04135,
+   0.08797
+  ],
+  "reason": "radius doubling per layer from layer 12, as in diverging runs"
+ }
+}

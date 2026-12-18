@@ -182,6 +182,18 @@ class Model(Enclosure):
             np.testing.assert_allclose(two.c, one.c, rtol=0, atol=0)
             np.testing.assert_allclose(two.rad, one.rad, rtol=1e-6)
 
+    def test_tight_xproj_lift_is_sound_and_consistent(self):
+        cfg = dict(CFG, lift_xproj_input=True)
+        W, ids = tiny_model(4), [3, 1, 4, 1]
+        eps = 2.0 ** -10
+        one = forward(ZOps(eps), W, cfg, ids, start=Z.const)
+        two = forward_twopass(W, cfg, ids, eps, 5)
+        np.testing.assert_allclose(two.rad, one.rad, rtol=1e-6)
+        g = np.random.default_rng(12)
+        for _ in range(40):
+            x = forward(PointOps(lambda pre: pre + g.uniform(-eps, eps, pre.shape)), W, cfg, ids)
+            self.assertInside(two, x, "tight x_proj lift")
+
     def test_centre_is_unrounded_forward(self):
         W, ids = tiny_model(7), [0, 5, 9]
         z = forward_twopass(W, CFG, ids, 2.0 ** -20, 4)

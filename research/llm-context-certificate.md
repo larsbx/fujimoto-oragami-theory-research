@@ -173,18 +173,22 @@ The cost is about 1 h and 5 GB at T = 5. The float32 generator buffer is 24·T²
 
 **Results.**
 
-| Prompt | f = 22 | f = 23 | f = 24 |
-| --- | --- | --- | --- |
-| France → " in" | diverges (layer 12) | diverges (radius ×2 per layer from layer 11; stopped) | **accept**: all 50,279 rivals (50,176 by box screen, 103 by exact zonotope); worst lower bound +0.231 (rival 3052, centre 72.2); " the" clears with first-order width ≈ 0.044 |
+| Prompt (T) | Lift | Diverges or stalls | Accepted at | Worst rival bound |
+| --- | --- | --- | --- | --- |
+| France → " in" (5) | x_proj input | f = 22 (inf at layer 13), f = 23 (×2 per layer from layer 11) | **f = 24**: all 50,279 rivals (50,176 by box screen, 103 exact) | +0.231 (rival 3052, centre 72.2) |
+| France (5) | x_proj output | f = 24: ≈ 60% looser by layer 16 (run stopped by a machine restart) | — | — |
+| Origami → " creating" (7) | x_proj output | f = 24 (×2 per layer from layer 12; stopped) | **f = 27**: all rivals by box screen | +9.59 (rival 2403, centre 10.36) |
+| fib → " fib" (10) | — | not run: the generator buffer alone is 11.3 GB | — | — |
 
-So for France, with every layer's state rounded, the next token is:
-- **provably not robust at ≤ 16 fractional bits** (Arb-replayed witness);
-- **provably robust at 24 fractional bits** (zonotope).
+Brackets with every layer's state rounded, refutation (Arb replay) vs accept (zonotope):
+- France: **(16, 24]**, i.e. provably flippable at 16 fractional bits, provably robust at 24;
+- origami: **(15, 27]**. The accept at 27 has a wide margin (+9.6 of 10.4), so a lower f likely
+  passes too; each run takes about 4 h at T = 7, so it was not bisected.
 
-The bracket is 8 bits. The first-order estimate (17.4 bits) and the search (no flip at 17) suggest
-most of the gap belongs to the method. At f = 24 the bound's private part is still small, but the
-residual radius grows ×2–10 in the last four layers. A Taylor model of order 2, or symbolic
-remainders, would be the next lever.
+The first-order estimates (17.4 and 16.5 bits) and the search (no flip one bit above the
+refutation) suggest most of each gap belongs to the method. At the accepting precisions the private
+part stays small, but the residual radius grows ×2–4 per layer in the last four layers. A Taylor
+model of order 2, or symbolic remainders, would be the next lever.
 
 **Soundness evidence** (`test_mamba_zonotope.py`, NumPy only, in CI):
 - Every sampled point lies inside the enclosure. Shared ε and private η are pushed to vertices,
@@ -198,10 +202,11 @@ remainders, would be the next lever.
 - Only the floating-point slack terms (TAU, and the float32 storage loss) survive mutation. They sit
   far below sampling resolution.
 
-**Reproduce.** Zonotope accept (about 1 h, 5 GB):
+**Reproduce.** Zonotope accepts (France about 1 h and 5 GB; origami about 4 h and 7 GB):
 
 ```sh
-python3 research/scripts/mamba_zonotope.py MODEL_DIR --ids 510 5347 273 6181 310 --target 275 --bits 24
+python3 research/scripts/mamba_zonotope.py MODEL_DIR --ids 510 5347 273 6181 310 --target 275 --bits 24 --lift-xproj-input
+python3 research/scripts/mamba_zonotope.py MODEL_DIR --ids 3980 304 7588 310 253 1445 273 --target 6153 --bits 27
 ```
 
 Replay one witness (about 2.5 min):
@@ -239,7 +244,7 @@ python3 research/scripts/mamba_allayer_replay.py MODEL_DIR \
 | Tighter enclosure using lattice structure of eₛ (closes "box loose" cases) | open |
 | Stronger witness search (closes "missed flip" cases) | open |
 | Public weights instance | done for Mamba-130m's last-layer state (3 prompts) |
-| All-layer rounding | refutation rigorous by Arb replay (France f ≤ 16, origami f ≤ 15, fib f ≤ 16); accept by zonotope propagation at f = 24 (France); 8-bit gap between the two |
+| All-layer rounding | refutation rigorous by Arb replay (France f ≤ 16, origami f ≤ 15, fib f ≤ 16); accept by zonotope propagation at f = 24 (France) and 27 (origami); fib (T = 10) exceeds memory |
 | Per-step precision Pareto (obligation 5) | open; the semantics already allows a per-step fₜ |
 | Softmax (obligation 6) | refused by construction |
 
