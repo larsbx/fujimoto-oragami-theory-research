@@ -175,7 +175,7 @@ The cost is about 1 h and 5 GB at T = 5. The float32 generator buffer is 24·T²
 
 | Prompt (T) | Lift | Diverges or stalls | Accepted at | Worst rival bound |
 | --- | --- | --- | --- | --- |
-| France → " in" (5) | x_proj input | f = 22 (inf at layer 13), f = 23 (×2 per layer from layer 11) | **f = 24**: all 50,279 rivals (50,176 by box screen, 103 exact) | +0.231 (rival 3052, centre 72.2); +0.225 when reproduced on the current code |
+| France → " in" (5) | x_proj input | f = 22 (inf at layer 13), f = 23 (×2 per layer from layer 11) | **f = 24**: all 50,279 rivals (50,176 by box screen, 103 exact) | +0.231 screen (rival 3052, centre 72.2); exact on the current code: **+4.09** (rival 253 " the", centre 4.19), all 202 exact checks pass |
 | France (5) | x_proj output | f = 24: ≈ 60% looser by layer 16 (run stopped by a machine restart) | — | — |
 | Origami → " creating" (7) | x_proj output | f = 24 (×2 per layer from layer 12; stopped) | **f = 27**: all rivals by box screen | +9.59 (rival 2403, centre 10.36) |
 | fib → " fib" (10) | — | not run: the generator buffer alone is 11.3 GB | — | — |
@@ -200,7 +200,8 @@ Brackets with every layer's state rounded, refutation (Arb replay) vs accept (zo
 
    The local generators carry the RMSNorm and conv-silu remainders lifted at in_proj and x_proj.
 3. *The reported worst bound was a screen value.* The exact bounds at f = 24 are far from marginal:
-   rival 671 is about +37.1 (screen +0.217) and " the" is +3.82. `certify` now always bounds the
+   rival 671 is about +37.1 (screen +0.217) and " the" is +3.82 (+4.09 on the final code, the exact
+   worst over all rivals; `allayer/france/zonotope-f24-exact.json`). `certify` now always bounds the
    200 lowest screened rivals exactly. What fails below 24 bits is the radius diverging, not the margin.
 
 Two sound refinements followed from this.

@@ -1,0 +1,58 @@
+{
+ "ids": [
+  510,
+  5347,
+  273,
+  6181,
+  310
+ ],
+ "target": 275,
+ "results": [
+  {
+   "bits": 24,
+   "target": 275,
+   "accept": true,
+   "worst_rival": 253,
+   "worst_lower": 4.08728528174546,
+   "worst_centre": 4.190053564772995,
+   "worst_is_exact": true,
+   "lowest_exact": [
+    {
+     "rival": 253,
+     "centre": 4.190053564772995,
+     "lower": 4.08728528174546
+    },
+    {
+     "rival": 7785,
+     "centre": 8.109064696551513,
+     "lower": 7.933963768038404
+    },
+    {
+     "rival": 247,
+     "centre": 9.337827423536112,
+     "lower": 9.220211383047944
+    },
+    {
+     "rival": 4441,
+     "centre": 15.30560001278809,
+     "lower": 15.173763649458614
+    },
+    {
+     "rival": 417,
+     "centre": 21.167959010944344,
+     "lower": 21.0517643658233
+    }
+   ],
+   "min_box_unchecked": 82.65343341739027,
+   "screen_cleared": 50277,
+   "exact_checked": 202,
+   "failing": 0,
+   "generators": 184320
+  }
+ ],
+ "code": "f41957e",
+ "flags": [
+  "--lift-xproj-input"
+ ],
+ "note": "current code: local curvature, rank-one RMSNorm scale, exact bounds for the 200 lowest screened rivals"
+}
