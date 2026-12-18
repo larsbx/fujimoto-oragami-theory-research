@@ -43,7 +43,38 @@ def up(x):
 
 
 def sigmoid(x):
-    return 0.5 * (1 + np.tanh(0.5 * x))
+    """σ without cancellation: 1/(1 + e^−x) for x ≥ 0, e^x/(1 + e^x) otherwise."""
+    e = np.exp(-np.abs(x))
+    return np.where(x >= 0, 1 / (1 + e), e / (1 + e))
+
+
+def widen(lo, hi, absolute=2.0 ** -1000):
+    """Outward widening of a computed interval, covering the float error of its endpoints."""
+    slack = TAU * (np.abs(lo) + np.abs(hi)) + absolute
+    return lo - slack, hi + slack
+
+
+def _bell(lo, hi):
+    """σ(x)(1 − σ(x)) on [lo, hi]: even and decreasing in |x|. Returns (at the far end, at the point nearest 0)
+    and those two |x| values."""
+    near = np.abs(np.clip(0.0, lo, hi))
+    far = np.maximum(np.abs(lo), np.abs(hi))
+    bell = lambda x: sigmoid(x) * sigmoid(-x)
+    return bell(far), bell(near), near, far
+
+
+def curv_softplus(lo, hi):
+    """softplus'' = σ(1 − σ) ∈ (0, ¼]."""
+    b_far, b_near, _, _ = _bell(lo, hi)
+    return widen(b_far, b_near, 1e-14)
+
+
+def curv_silu(lo, hi):
+    """silu'' = σ(1 − σ)·(2 − x·tanh(x/2)); x·tanh(x/2) is even and increasing in |x|."""
+    b_far, b_near, near, far = _bell(lo, hi)
+    h_lo, h_hi = 2 - far * np.tanh(far / 2), 2 - near * np.tanh(near / 2)
+    prods = np.stack([b_far * h_lo, b_far * h_hi, b_near * h_lo, b_near * h_hi])
+    return widen(prods.min(0), prods.max(0), 1e-14)  # absolute: 2 − x·tanh(x/2) cancels near its root
 
 
 @dataclass(frozen=True)
@@ -168,27 +199,30 @@ class ZOps:
         w = np.asarray(w, dtype=np.float64)
         return self._out(Z(z.c * w, z.G * w[..., None], up(z.r * np.abs(w) + TAU * np.abs(w) * (np.abs(z.c) + z.rad))))
 
-    def elementwise(self, z, f, df, m2):
-        """φ(z) with |φ''| bounded by m2(lo, hi) on the enclosure [c − ρ, c + ρ]."""
+    def elementwise(self, z, f, df, curv):
+        """φ(z), linearised at the centre, with φ'' enclosed by curv(lo, hi) = (κ⁻, κ⁺) on
+        [lo, hi] = [c − ρ, c + ρ]: the remainder ½φ''(ξ)δ² has modulus ≤ ½ρ²·max(|κ⁻|, |κ⁺|).
+        (The centre stays at φ(c): the generator pass must linearise at the same points as the
+        radius pass, and only the latter knows ρ.)"""
         rho = z.rad
         fc, d = f(z.c), df(z.c)
-        r = np.abs(d) * z.r + 0.5 * m2(z.c - rho, z.c + rho) * rho * rho
+        k_lo, k_hi = curv(z.c - rho, z.c + rho)
+        r = np.abs(d) * z.r + 0.5 * rho * rho * np.maximum(np.abs(k_lo), np.abs(k_hi))
         return self._out(Z(fc, d[..., None] * z.G, up(r + TAU * (np.abs(fc) + np.abs(d) * rho))))
 
     def silu(self, z):
-        return self.elementwise(z, lambda x: x * sigmoid(x), lambda x: sigmoid(x) * (1 + x * (1 - sigmoid(x))),
-                                lambda lo, hi: np.full_like(lo, 0.5))
+        return self.elementwise(z, lambda x: x * sigmoid(x), lambda x: sigmoid(x) * (1 + x * (1 - sigmoid(x))), curv_silu)
 
     def softplus(self, z):
-        return self.elementwise(z, lambda x: np.logaddexp(0, x), sigmoid, lambda lo, hi: np.full_like(lo, 0.25))
+        return self.elementwise(z, lambda x: np.logaddexp(0, x), sigmoid, curv_softplus)
 
     def rmsnorm(self, z, w, eps):
-        sq = self.elementwise(z, np.square, lambda x: 2 * x, lambda lo, hi: np.full_like(lo, 2.0))
+        sq = self.elementwise(z, np.square, lambda x: 2 * x, lambda lo, hi: (np.full_like(lo, 2.0), np.full_like(lo, 2.0)))
         n = z.c.shape[-1]
         s = self.linear(sq, np.full((1, n), 1.0))
         s = self._out(Z(s.c / n + eps, s.G / n, up(s.r / n + TAU * (np.abs(s.c) / n + s.rad / n + eps)), s.extra / n))
         inv = self.elementwise(s, lambda x: x ** -0.5, lambda x: -0.5 * x ** -1.5,
-                               lambda lo, hi: 0.75 * np.maximum(lo, eps) ** -2.5)
+                               lambda lo, hi: widen(0.75 * hi ** -2.5, 0.75 * np.maximum(lo, eps) ** -2.5))
         return self.scale(self.mul(z, inv), w)
 
     def ssm(self, delta, v, B, C, A, Dv, u):

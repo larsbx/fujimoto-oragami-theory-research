@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from mamba_zonotope import PointOps, Z, ZOps, certify, forward, forward_twopass, layer, margin_lower, rival_q
+from mamba_zonotope import curv_silu, curv_softplus, sigmoid, PointOps, Z, ZOps, certify, forward, forward_twopass, layer, margin_lower, rival_q
 
 CFG = dict(num_hidden_layers=3, intermediate_size=8, state_size=4, time_step_rank=2, layer_norm_epsilon=1e-5)
 
@@ -75,6 +75,24 @@ class Primitives(Enclosure):
         ops, pts = ZOps(0), PointOps(None)
         for name in ("silu", "softplus"):
             self.check_op(name, getattr(ops, name), getattr(pts, name), [(3, 4)], scale=3.0)
+
+    def test_silu_in_negative_curvature_region(self):
+        """Centres in |x| > 2.4 where silu'' < 0, wide private radius, points at the vertices."""
+        c = np.array([3.0, 4.0, -4.5, 5.0])
+        out = ZOps(0).silu(Z(c, np.zeros((4, 0)), np.full(4, 1.5)))
+        for sgn in (-1.0, 1.0):
+            self.assertInside(out, PointOps.silu(c + sgn * 1.5), "silu, negative curvature")
+
+    def test_curvature_intervals_enclose_dense_samples(self):
+        g = np.random.default_rng(13)
+        for _ in range(2000):
+            c, w = g.normal(0, 6), abs(g.normal(0, 1)) * g.choice([1e-3, 0.1, 1, 5])
+            xs = np.linspace(c - w, c + w, 2001)
+            bell = sigmoid(xs) * sigmoid(-xs)
+            for curv, true in ((curv_silu, bell * (2 - xs * np.tanh(xs / 2))), (curv_softplus, bell)):
+                lo, hi = curv(np.array(c - w), np.array(c + w))
+                self.assertLessEqual(lo, true.min())
+                self.assertGreaterEqual(hi, true.max())
 
     def test_rmsnorm(self):
         w = np.array([1.0, -2.0, 0.5, 3.0])
