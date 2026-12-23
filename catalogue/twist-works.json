@@ -1,0 +1,3195 @@
+{
+ "source": "Fujimoto, Twist Origami I (page numbers = book pages)",
+ "finishes": {
+  "1": "windmill",
+  "2": "petals",
+  "3": "thorns",
+  "4": "scissors",
+  "5": "hemp-leaf",
+  "6": "water-wheel",
+  "7": "manji",
+  "8": "centre-split",
+  "9": "centre-split-hemp-leaf",
+  "10": "large-thorns",
+  "11": "mixed"
+ },
+ "trends": {
+  "rim_protrusion_deg": {
+   "page": 20,
+   "data": {
+    "4": 45,
+    "5": 18,
+    "6": 0
+   },
+   "sign_for_n_ge_7": "inside"
+  },
+  "gear_teeth": {
+   "page": 32,
+   "data": {
+    "5": "inside",
+    "6": "on-edge",
+    "7": "outside"
+   }
+  }
+ },
+ "works": [
+  {
+   "key": "A.1/2:1",
+   "no": 1,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Windmill",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "windmill",
+   "finish_no": 1,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:2",
+   "no": 2,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Petals",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "petals",
+   "finish_no": 2,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:3",
+   "no": 3,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Thorns",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "thorns",
+   "finish_no": 3,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:4",
+   "no": 4,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Scissors",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "scissors",
+   "finish_no": 4,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:5",
+   "no": 5,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Hemp leaf",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "hemp-leaf",
+   "finish_no": 5,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:6",
+   "no": 6,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Water wheel",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:7",
+   "no": 7,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Manji",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "manji",
+   "finish_no": 7,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:8",
+   "no": 8,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Centre split",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "centre-split",
+   "finish_no": 8,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:9",
+   "no": 9,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Centre-split hemp leaf",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "centre-split-hemp-leaf",
+   "finish_no": 9,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:10",
+   "no": 10,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Centre split, large thorns",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "large-thorns",
+   "finish_no": 10,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:11",
+   "no": 11,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 6,
+   "name": "Mixed",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "mixed",
+   "finish_no": 11,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/2:12",
+   "no": 12,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 8,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [],
+   "notes": [
+    "listed as 'others', not drawn"
+   ]
+  },
+  {
+   "key": "A.1/2:13",
+   "no": 13,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 8,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [],
+   "notes": [
+    "listed as 'others', not drawn"
+   ]
+  },
+  {
+   "key": "A.1/2:14",
+   "no": 14,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 8,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [],
+   "notes": [
+    "listed as 'others', not drawn"
+   ]
+  },
+  {
+   "key": "A.1/2:15",
+   "no": 15,
+   "family": "A.1/2",
+   "class": "I",
+   "page": 8,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [],
+   "notes": [
+    "listed as 'others', not drawn"
+   ]
+  },
+  {
+   "key": "A.1/2:4-1",
+   "no": "4-1",
+   "family": "A.1/2",
+   "class": "I",
+   "page": 7,
+   "name": "Thinning-out",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "scissors",
+   "finish_no": 4,
+   "modifiers": [
+    "thinning"
+   ],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/3:16",
+   "no": 16,
+   "family": "A.1/3",
+   "class": "I",
+   "page": 9,
+   "name": "1/3 base",
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/3:17",
+   "no": 17,
+   "family": "A.1/3",
+   "class": "I",
+   "page": 9,
+   "name": "Narcissus",
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "windmill",
+   "finish_no": 1,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/3:18",
+   "no": 18,
+   "family": "A.1/3",
+   "class": "I",
+   "page": 9,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "petals",
+   "finish_no": 2,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/3:19",
+   "no": 19,
+   "family": "A.1/3",
+   "class": "I",
+   "page": 9,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "thorns",
+   "finish_no": 3,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/3:20",
+   "no": 20,
+   "family": "A.1/3",
+   "class": "I",
+   "page": 9,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "scissors",
+   "finish_no": 4,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/3:21",
+   "no": 21,
+   "family": "A.1/3",
+   "class": "I",
+   "page": 9,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "hemp-leaf",
+   "finish_no": 5,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/3:22",
+   "no": 22,
+   "family": "A.1/3",
+   "class": "I",
+   "page": 9,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/3-star:23",
+   "no": 23,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "centre-split",
+   "finish_no": 8,
+   "modifiers": [
+    "inside-fold"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "star variant of the 1/3 unit"
+   ]
+  },
+  {
+   "key": "A.1/3-star:24",
+   "no": 24,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "centre-split-hemp-leaf",
+   "finish_no": 9,
+   "modifiers": [
+    "inside-fold"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "star variant of the 1/3 unit"
+   ]
+  },
+  {
+   "key": "A.1/3-star:25",
+   "no": 25,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "large-thorns",
+   "finish_no": 10,
+   "modifiers": [
+    "inside-fold"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "star variant of the 1/3 unit"
+   ]
+  },
+  {
+   "key": "A.1/3-star:26",
+   "no": 26,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "mixed",
+   "finish_no": 11,
+   "modifiers": [
+    "inside-fold"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "star variant of the 1/3 unit"
+   ]
+  },
+  {
+   "key": "A.1/3-star:27",
+   "no": 27,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "windmill",
+   "finish_no": 1,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:28",
+   "no": 28,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "petals",
+   "finish_no": 2,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:29",
+   "no": 29,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "thorns",
+   "finish_no": 3,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:30",
+   "no": 30,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "scissors",
+   "finish_no": 4,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:31",
+   "no": 31,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "hemp-leaf",
+   "finish_no": 5,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:32",
+   "no": 32,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:33",
+   "no": 33,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "centre-split",
+   "finish_no": 8,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:34",
+   "no": 34,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "centre-split-hemp-leaf",
+   "finish_no": 9,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:35",
+   "no": 35,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "large-thorns",
+   "finish_no": 10,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:36",
+   "no": 36,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": "mixed",
+   "finish_no": 11,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "No. 36 = No. 26 folded outside"
+   ]
+  },
+  {
+   "key": "A.1/3-star:37",
+   "no": 37,
+   "family": "A.1/3-star",
+   "class": "I",
+   "page": 10,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/3",
+    "offset": false
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit"
+   ],
+   "notes": [
+    "shown only in another publication"
+   ]
+  },
+  {
+   "key": "A.1/2-offset:38",
+   "no": 38,
+   "family": "A.1/2-offset",
+   "class": "I",
+   "page": 11,
+   "name": "Snow flower",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:39",
+   "no": 39,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": "Omodaka",
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "windmill",
+   "finish_no": 1,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:40",
+   "no": 40,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "petals",
+   "finish_no": 2,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:41",
+   "no": 41,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "thorns",
+   "finish_no": 3,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:42",
+   "no": 42,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "scissors",
+   "finish_no": 4,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:43",
+   "no": 43,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "hemp-leaf",
+   "finish_no": 5,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:44",
+   "no": 44,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:45",
+   "no": 45,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": "Centre-split omodaka",
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "centre-split",
+   "finish_no": 8,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:46",
+   "no": 46,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "centre-split-hemp-leaf",
+   "finish_no": 9,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:47",
+   "no": 47,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "large-thorns",
+   "finish_no": 10,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.3/8-offset:48",
+   "no": 48,
+   "family": "A.3/8-offset",
+   "class": "I",
+   "page": 12,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": "mixed",
+   "finish_no": 11,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:49",
+   "no": 49,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": "1/4 base",
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:50",
+   "no": 50,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": "Handle",
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": "windmill",
+   "finish_no": 1,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:51",
+   "no": 51,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": "petals",
+   "finish_no": 2,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:52",
+   "no": 52,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": "thorns",
+   "finish_no": 3,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:53",
+   "no": 53,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": "scissors",
+   "finish_no": 4,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:54",
+   "no": 54,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": "hemp-leaf",
+   "finish_no": 5,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:55",
+   "no": 55,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:56",
+   "no": 56,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": "centre-split",
+   "finish_no": 8,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4:57",
+   "no": 57,
+   "family": "A.1/4",
+   "class": "I",
+   "page": 13,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": false
+   },
+   "finish": "centre-split-hemp-leaf",
+   "finish_no": 9,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4-offset:58",
+   "no": 58,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 14,
+   "name": "Tea table",
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4-offset:59",
+   "no": 59,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 14,
+   "name": "Chrysanthemum",
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "A.1/4-offset:60",
+   "no": 60,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 17,
+   "name": "Dahlia",
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "windmill",
+   "finish_no": 1,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "number reused on p. 19 (B family)"
+   ]
+  },
+  {
+   "key": "A.1/4-offset:61",
+   "no": 61,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 17,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "petals",
+   "finish_no": 2,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "number reused on p. 19 (B family)"
+   ]
+  },
+  {
+   "key": "A.1/4-offset:62",
+   "no": 62,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 17,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "thorns",
+   "finish_no": 3,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "number reused on p. 19 (B family)"
+   ]
+  },
+  {
+   "key": "A.1/4-offset:63",
+   "no": 63,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 17,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "scissors",
+   "finish_no": 4,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "number reused on p. 19 (B family)"
+   ]
+  },
+  {
+   "key": "A.1/4-offset:64",
+   "no": 64,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 17,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "hemp-leaf",
+   "finish_no": 5,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "number reused on p. 19 (B family)"
+   ]
+  },
+  {
+   "key": "A.1/4-offset:65",
+   "no": 65,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 17,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "number reused on p. 19 (B family)"
+   ]
+  },
+  {
+   "key": "A.1/4-offset:66",
+   "no": 66,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 17,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "centre-split",
+   "finish_no": 8,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "number reused on p. 19 (B family)"
+   ]
+  },
+  {
+   "key": "A.1/4-offset:67",
+   "no": 67,
+   "family": "A.1/4-offset",
+   "class": "I",
+   "page": 17,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "centre-split-hemp-leaf",
+   "finish_no": 9,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "number reused on p. 19 (B family)"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:61",
+   "no": 61,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 19,
+   "name": "Triangle tea table",
+   "unit": {
+    "n": 3,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "as No. 58"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:62",
+   "no": 62,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 19,
+   "name": "Triangle chrysanthemum",
+   "unit": {
+    "n": 3,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "as No. 59"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:63",
+   "no": 63,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 19,
+   "name": null,
+   "unit": {
+    "n": 4,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "as No. 58"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:64",
+   "no": 64,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 19,
+   "name": null,
+   "unit": {
+    "n": 4,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "as No. 59"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:65",
+   "no": 65,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 19,
+   "name": null,
+   "unit": {
+    "n": 4,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "petals",
+   "finish_no": 2,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "as No. 60, includes finish 2"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:66",
+   "no": 66,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 19,
+   "name": null,
+   "unit": {
+    "n": 4,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "windmill",
+   "finish_no": 1,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:67",
+   "no": 67,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 19,
+   "name": null,
+   "unit": {
+    "n": 4,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:68",
+   "no": 68,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 20,
+   "name": "Star coaster",
+   "unit": {
+    "n": 5,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "as No. 58"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:69",
+   "no": 69,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 20,
+   "name": null,
+   "unit": {
+    "n": 5,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "as No. 59"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:70",
+   "no": 70,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 20,
+   "name": null,
+   "unit": {
+    "n": 5,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "thorns",
+   "finish_no": 3,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "as No. 60, includes finish 3"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:71",
+   "no": 71,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 20,
+   "name": null,
+   "unit": {
+    "n": 5,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "windmill",
+   "finish_no": 1,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:72",
+   "no": 72,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 20,
+   "name": null,
+   "unit": {
+    "n": 5,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "petals",
+   "finish_no": 2,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:73",
+   "no": 73,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 20,
+   "name": null,
+   "unit": {
+    "n": 5,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "scissors",
+   "finish_no": 4,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:74",
+   "no": 74,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 20,
+   "name": null,
+   "unit": {
+    "n": 5,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "hemp-leaf",
+   "finish_no": 5,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:75",
+   "no": 75,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 20,
+   "name": null,
+   "unit": {
+    "n": 5,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:76",
+   "no": 76,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 7,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:77",
+   "no": 77,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 7,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:78",
+   "no": 78,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 7,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": "water-wheel",
+   "finish_no": 6,
+   "modifiers": [
+    "double"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "B.1/4-offset:79",
+   "no": 79,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 8,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:80",
+   "no": 80,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 8,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:81",
+   "no": 81,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 8,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:82",
+   "no": 82,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 9,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:83",
+   "no": 83,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 9,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:84",
+   "no": 84,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 9,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:85",
+   "no": 85,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 10,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:86",
+   "no": 86,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 10,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:87",
+   "no": 87,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 10,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:88",
+   "no": 88,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 11,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:89",
+   "no": 89,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 11,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "B.1/4-offset:90",
+   "no": 90,
+   "family": "B.1/4-offset",
+   "class": "I",
+   "page": 21,
+   "name": null,
+   "unit": {
+    "n": 11,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": false,
+   "inferred": [
+    "unit.n"
+   ],
+   "notes": [
+    "three kinds per polygon up to n = 11; split by n inferred"
+   ]
+  },
+  {
+   "key": "C.handle:91",
+   "no": 91,
+   "family": "C.handle",
+   "class": "I",
+   "page": 22,
+   "name": "Handle",
+   "unit": {
+    "n": 3,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit.offset",
+    "unit.r"
+   ],
+   "notes": [
+    "base read as [1/2] offset; No. 50 is 1/4"
+   ]
+  },
+  {
+   "key": "C.handle:92",
+   "no": 92,
+   "family": "C.handle",
+   "class": "I",
+   "page": 22,
+   "name": "Handle",
+   "unit": {
+    "n": 4,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit.offset",
+    "unit.r"
+   ],
+   "notes": [
+    "base read as [1/2] offset; No. 50 is 1/4"
+   ]
+  },
+  {
+   "key": "C.handle:93",
+   "no": 93,
+   "family": "C.handle",
+   "class": "I",
+   "page": 22,
+   "name": "Handle",
+   "unit": {
+    "n": 5,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit.offset",
+    "unit.r"
+   ],
+   "notes": [
+    "base read as [1/2] offset; No. 50 is 1/4"
+   ]
+  },
+  {
+   "key": "C.handle:94",
+   "no": 94,
+   "family": "C.handle",
+   "class": "I",
+   "page": 22,
+   "name": "Handle",
+   "unit": {
+    "n": 7,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit.offset",
+    "unit.r"
+   ],
+   "notes": [
+    "base read as [1/2] offset; No. 50 is 1/4"
+   ]
+  },
+  {
+   "key": "C.handle:95",
+   "no": 95,
+   "family": "C.handle",
+   "class": "I",
+   "page": 22,
+   "name": "Handle",
+   "unit": {
+    "n": 8,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit.offset",
+    "unit.r"
+   ],
+   "notes": [
+    "base read as [1/2] offset; No. 50 is 1/4"
+   ]
+  },
+  {
+   "key": "C.handle:96",
+   "no": 96,
+   "family": "C.handle",
+   "class": "I",
+   "page": 22,
+   "name": "Handle",
+   "unit": {
+    "n": 9,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit.offset",
+    "unit.r"
+   ],
+   "notes": [
+    "base read as [1/2] offset; No. 50 is 1/4"
+   ]
+  },
+  {
+   "key": "C.handle:97",
+   "no": 97,
+   "family": "C.handle",
+   "class": "I",
+   "page": 22,
+   "name": "Handle",
+   "unit": {
+    "n": 10,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit.offset",
+    "unit.r"
+   ],
+   "notes": [
+    "base read as [1/2] offset; No. 50 is 1/4"
+   ]
+  },
+  {
+   "key": "C.snow-flower:98",
+   "no": 98,
+   "family": "C.snow-flower",
+   "class": "I",
+   "page": 22,
+   "name": "Snow flower",
+   "unit": {
+    "n": 4,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.snow-flower:99",
+   "no": 99,
+   "family": "C.snow-flower",
+   "class": "I",
+   "page": 22,
+   "name": "Snow flower",
+   "unit": {
+    "n": 5,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.snow-flower:100",
+   "no": 100,
+   "family": "C.snow-flower",
+   "class": "I",
+   "page": 22,
+   "name": "Snow flower",
+   "unit": {
+    "n": 7,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.snow-flower:101",
+   "no": 101,
+   "family": "C.snow-flower",
+   "class": "I",
+   "page": 22,
+   "name": "Snow flower",
+   "unit": {
+    "n": 8,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.snow-flower:102",
+   "no": 102,
+   "family": "C.snow-flower",
+   "class": "I",
+   "page": 22,
+   "name": "Snow flower",
+   "unit": {
+    "n": 9,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.snow-flower:103",
+   "no": 103,
+   "family": "C.snow-flower",
+   "class": "I",
+   "page": 22,
+   "name": "Snow flower",
+   "unit": {
+    "n": 10,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.snow-flower:104",
+   "no": 104,
+   "family": "C.snow-flower",
+   "class": "I",
+   "page": 22,
+   "name": "Snow flower",
+   "unit": {
+    "n": 11,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.lotus:105",
+   "no": 105,
+   "family": "C.lotus",
+   "class": "I",
+   "page": 18,
+   "name": "Lotus",
+   "unit": {
+    "n": 6,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "3d-bowl"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "n list as printed: 6,5,7,...,11; No. 105 photo is a heptagon"
+   ]
+  },
+  {
+   "key": "C.lotus:106",
+   "no": 106,
+   "family": "C.lotus",
+   "class": "I",
+   "page": 22,
+   "name": "Lotus",
+   "unit": {
+    "n": 5,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "3d-bowl"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.lotus:107",
+   "no": 107,
+   "family": "C.lotus",
+   "class": "I",
+   "page": 22,
+   "name": "Lotus",
+   "unit": {
+    "n": 7,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "3d-bowl"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.lotus:108",
+   "no": 108,
+   "family": "C.lotus",
+   "class": "I",
+   "page": 22,
+   "name": "Lotus",
+   "unit": {
+    "n": 8,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "3d-bowl"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.lotus:109",
+   "no": 109,
+   "family": "C.lotus",
+   "class": "I",
+   "page": 22,
+   "name": "Lotus",
+   "unit": {
+    "n": 9,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "3d-bowl"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.lotus:110",
+   "no": 110,
+   "family": "C.lotus",
+   "class": "I",
+   "page": 22,
+   "name": "Lotus",
+   "unit": {
+    "n": 10,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "3d-bowl"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.lotus:111",
+   "no": 111,
+   "family": "C.lotus",
+   "class": "I",
+   "page": 22,
+   "name": "Lotus",
+   "unit": {
+    "n": 11,
+    "r": "3/8",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "3d-bowl"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "C.three-leaf:112",
+   "no": 112,
+   "family": "C.three-leaf",
+   "class": "I",
+   "page": 47,
+   "name": "Three-leaf",
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [
+    "unit"
+   ],
+   "notes": []
+  },
+  {
+   "key": "D.recursive:great-flower",
+   "no": "great-flower",
+   "family": "D.recursive",
+   "class": "I",
+   "page": 17,
+   "name": "Great flower",
+   "unit": {
+    "n": 6,
+    "r": "1/4 of 1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "D.recursive:5-2",
+   "no": "5-2",
+   "family": "D.recursive",
+   "class": "I",
+   "page": 17,
+   "name": "Triple petals",
+   "unit": {
+    "n": 6,
+    "r": "1/2",
+    "offset": false
+   },
+   "finish": "hemp-leaf",
+   "finish_no": 5,
+   "modifiers": [
+    "standing"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E1",
+   "no": "E1",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E2",
+   "no": "E2",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E3",
+   "no": "E3",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E4",
+   "no": "E4",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E5",
+   "no": "E5",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E6",
+   "no": "E6",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E7",
+   "no": "E7",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E8",
+   "no": "E8",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E9",
+   "no": "E9",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E10",
+   "no": "E10",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "II.two-colour:E11",
+   "no": "E11",
+   "family": "II.two-colour",
+   "class": "II",
+   "page": [
+    23,
+    26
+   ],
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "two-colour"
+   ],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.tessellation:C1",
+   "no": "C1",
+   "family": "IV.tessellation",
+   "class": "IV",
+   "page": 33,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "tessellation",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.tessellation:C2",
+   "no": "C2",
+   "family": "IV.tessellation",
+   "class": "IV",
+   "page": 33,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "tessellation",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.tessellation:C3",
+   "no": "C3",
+   "family": "IV.tessellation",
+   "class": "IV",
+   "page": 33,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "tessellation",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.tessellation:C4",
+   "no": "C4",
+   "family": "IV.tessellation",
+   "class": "IV",
+   "page": 33,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "tessellation",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.tessellation:C5",
+   "no": "C5",
+   "family": "IV.tessellation",
+   "class": "IV",
+   "page": 33,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "tessellation",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.tessellation:C6",
+   "no": "C6",
+   "family": "IV.tessellation",
+   "class": "IV",
+   "page": 33,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "tessellation",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.chain:chain",
+   "no": "chain",
+   "family": "IV.chain",
+   "class": "IV",
+   "page": 34,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "alternating-chirality"
+   ],
+   "assembly": "chain",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.clover:clover",
+   "no": "clover",
+   "family": "IV.clover",
+   "class": "IV",
+   "page": 37,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "tessellation",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "IV.carpet:carpet",
+   "no": "carpet",
+   "family": "IV.carpet",
+   "class": "IV",
+   "page": 38,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "tessellation",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "III.stem:stem",
+   "no": "stem",
+   "family": "III.stem",
+   "class": "III",
+   "page": 16,
+   "name": null,
+   "unit": {
+    "n": 6,
+    "r": "1/4",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "stemmed",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "III.maple:maple-leaf",
+   "no": "maple-leaf",
+   "family": "III.maple",
+   "class": "III",
+   "page": 27,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "III.coaster:coaster",
+   "no": "coaster",
+   "family": "III.coaster",
+   "class": "III",
+   "page": 29,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "III.gear:chrysanthemum-gear",
+   "no": "chrysanthemum-gear",
+   "family": "III.gear",
+   "class": "III",
+   "page": 31,
+   "name": null,
+   "unit": {
+    "n": null,
+    "r": "1/2",
+    "offset": true
+   },
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "single",
+   "shown": true,
+   "inferred": [],
+   "notes": [
+    "distinct from No. 59 Chrysanthemum"
+   ]
+  },
+  {
+   "key": "V.dancer:dancer",
+   "no": "dancer",
+   "family": "V.dancer",
+   "class": "V",
+   "page": 35,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [],
+   "assembly": "solid",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  },
+  {
+   "key": "V.boxes:boxes-polyhedra",
+   "no": "boxes-polyhedra",
+   "family": "V.boxes",
+   "class": "V",
+   "page": 57,
+   "name": null,
+   "unit": null,
+   "finish": null,
+   "finish_no": null,
+   "modifiers": [
+    "twist-closure"
+   ],
+   "assembly": "solid",
+   "shown": true,
+   "inferred": [],
+   "notes": []
+  }
+ ]
+}
